@@ -1,0 +1,91 @@
+{
+  "goalId": "G008",
+  "title": "Complete verification loop and documentation",
+  "status": "complete",
+  "autonomousWorkStatus": "passed-after-badge-color-and-font-weight-polish",
+  "humanVisualApprovalStatus": "passed",
+  "completedAutonomousScope": [
+    "Fresh-original token comparison gate",
+    "Manifest validation gate",
+    "Snapshot generation gate",
+    "Viewer validation and production build gate",
+    "Approval log artifact with per-example identity",
+    "Getting-started documentation",
+    "Aggregate verification evidence",
+    "Machine-assisted viewer matrix capture and visible mismatch precheck",
+    "Human feedback follow-up for small typography and tight visual scale",
+    "Human feedback follow-up for badge-warning color match and cross-example font weight consistency",
+    "Human visual approval recorded for all manifest example/theme rows"
+  ],
+  "humanVisualApproval": {
+    "status": "passed",
+    "reviewer": "User approval",
+    "date": "2026-07-06",
+    "evidence": "docs/checklists/approval.md",
+    "rowsApproved": 8
+  },
+  "machineAssistedVisualPrecheck": {
+    "status": "completed",
+    "viewerUrl": "http://127.0.0.1:5173/",
+    "capturedFinalMatrix": [
+      "artifacts/ultragoal/G008/viewer-button-primary-neutralLight-light-badge-font-final.png",
+      "artifacts/ultragoal/G008/viewer-button-primary-neutralDark-dark-badge-font-final.png",
+      "artifacts/ultragoal/G008/viewer-badge-warning-neutralLight-light-badge-font-final.png",
+      "artifacts/ultragoal/G008/viewer-badge-warning-neutralDark-dark-badge-font-final.png",
+      "artifacts/ultragoal/G008/viewer-text-input-error-neutralLight-light-badge-font-final.png",
+      "artifacts/ultragoal/G008/viewer-text-input-error-neutralDark-dark-badge-font-final.png",
+      "artifacts/ultragoal/G008/viewer-login-card-basic-neutralLight-light-badge-font-final.png",
+      "artifacts/ultragoal/G008/viewer-login-card-basic-neutralDark-dark-badge-font-final.png"
+    ],
+    "findingsFixed": [
+      "Badge warning example no longer includes a mismatched icon between React and Swift examples.",
+      "Badge warning background now matches the theme package's .astryx-badge.warning override (#ffce2f) rather than the semantic --color-warning token.",
+      "Badge supporting text font size, weight, line height, and height now follow the original Badge base style more closely.",
+      "Field status and optional/required helper text weights were normalized to regular supporting text instead of medium/caption defaults.",
+      "Heading level fonts now use generated typography tokens and semibold weights instead of SwiftUI title/bold defaults.",
+      "Snapshot TextInput rendering no longer records native macOS editable-control artifacts.",
+      "TextInput status icon and attached status layout now better mirror the original example.",
+      "LoginCard snapshot rendering no longer records native SwiftUI Link fallback artifacts.",
+      "Viewer Swift pane no longer double-pads the full snapshot image and applies a small presentation scale-up so text and block spacing are not visually undersized.",
+      "Field label, TextInput snapshot text, Link text, and LoginCard subtitle use token-sized explicit fonts instead of smaller macOS defaults.",
+      "LoginCard example width was adjusted after human feedback so text and controls have more breathing room."
+    ]
+  },
+  "verification": [
+    { "command": "npm run tokens:verify", "result": "passed" },
+    { "command": "npm run manifest:validate", "result": "passed" },
+    { "command": "swift run AstryftSnapshotGen", "result": "passed", "details": "Rendered 8 snapshots." },
+    { "command": "swift build", "result": "passed" },
+    { "command": "swift build -c release", "result": "passed" },
+    { "command": "swift test", "result": "passed", "details": "50 XCTest tests passed." },
+    { "command": "node scripts/verify-zero-dep.mjs", "result": "passed" },
+    { "command": "cd viewer && npm run validate", "result": "passed" },
+    { "command": "cd viewer && npm run build", "result": "passed" }
+  ],
+  "latestFeedbackVerification": [
+    { "command": "swift build", "result": "passed" },
+    { "command": "swift run AstryftSnapshotGen", "result": "passed", "details": "Rendered 8 snapshots after badge color/font-weight feedback." },
+    { "command": "swift test", "result": "passed", "details": "50 XCTest tests passed." },
+    { "command": "cd viewer && npm run validate", "result": "passed" },
+    { "command": "cd viewer && npm run build", "result": "passed" }
+  ],
+  "artifacts": [
+    "docs/checklists/approval.md",
+    "docs/getting-started.md",
+    "README.md",
+    "artifacts/ultragoal/G008/g008-verification-report.json"
+  ],
+  "acceptanceCriteriaStatus": {
+    "AC1": "passed",
+    "AC2": "passed",
+    "AC3": "passed",
+    "AC4": "passed",
+    "AC5": "passed for implemented checklists with deferred non-goals documented",
+    "AC6": "passed",
+    "AC7": "passed",
+    "AC8": "passed",
+    "AC9": "passed",
+    "AC10": "passed"
+  },
+  "durableBlockers": []
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G004",
+  "title": "Swift theme model and 14 valid pairs",
+  "status": "passed",
+  "scope": [
+    "ThemeVariant and Theme.ID are generated from snapshots/tokens/themes.json and expose 14 variants for Neutral, Stone, Gothic, Matcha, Y2K, Butter, and Chocolate light/dark.",
+    "Theme.<name>Light/.<name>Dark static values are generated from the same registry and bind to each <Theme>Tokens.light/dark set.",
+    "Theme.validRenderingPairs and snapshots/manifest/theme-pairs.json contain exactly 14 valid pairs, each light variant with .light and each dark variant with .dark; no cross-products are valid."
+  ],
+  "changedFiles": [
+    "snapshots/tokens/gen-theme-model.mjs",
+    "Sources/Astryft/Theme/Token.swift",
+    "Sources/Astryft/Theme/NeutralTheme.swift",
+    "snapshots/manifest/theme-pairs.json",
+    "Tests/AstryftTests/ThemeTests.swift",
+    "Tests/AstryftTests/SnapshotManifestTests.swift"
+  ],
+  "commands": [
+    {
+      "command": "npm run tokens:generate-theme-model && npm run manifest:validate && swift test --filter ThemeTests && node -e <registry/model consistency check>",
+      "cwd": ".",
+      "status": "passed",
+      "evidence": "Generator rewrote Token.swift, NeutralTheme.swift, and theme-pairs.json; manifest validation passed; 6 ThemeTests passed; registry/model consistency check returned themes=7, variants=14, pairs=14, valid=true."
+    },
+    {
+      "command": "npm run tokens:neutral-baseline && npm run tokens:verify && npm run manifest:validate && swift build && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs",
+      "cwd": ".",
+      "status": "passed",
+      "evidence": "Prior post-cleaner full rerun in G003 passed over the same frozen theme-model change set."
+    }
+  ],
+  "model": {
+    "themes": 7,
+    "variants": 14,
+    "validPairs": 14,
+    "themeOwnsTokenVariant": true,
+    "renderingSchemeIsHint": true
+  },
+  "notes": [
+    "G004 was completed by the registry-driven implementation landed during the G003 pilot gate, then independently verified after G004 became active.",
+    "ColorScheme/RenderingScheme is not used to choose token sets; Theme.ID/ThemeVariant selects the token set and valid pairs constrain render hints."
+  ]
+}

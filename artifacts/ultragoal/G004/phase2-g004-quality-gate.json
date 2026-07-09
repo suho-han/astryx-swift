@@ -1,0 +1,165 @@
+{
+  "architectReview": {
+    "architectureStatus": "CLEAR",
+    "productStatus": "CLEAR",
+    "codeStatus": "CLEAR",
+    "recommendation": "APPROVE",
+    "evidence": "Architect review agent://22-G003ArchitectSchemaFinal approved the same registry-driven theme-model contract that satisfies G004: themes.json defines seven themes; theme-pairs.json contains 14 matching theme/rendering pairs; Token.swift and NeutralTheme.swift expose the same 14 generated ThemeVariant/Theme.ID/static Theme values and validRenderingPairs; SnapshotGen validates pairs against Theme.isValidRenderingPair before rendering. The review confirmed Theme owns token variant and RenderingScheme/ColorScheme remains a rendering hint. No blockers remained after the schema enum fix.",
+    "commands": [
+      "agent://22-G003ArchitectSchemaFinal",
+      "Read-only review of themes.json, theme-pairs.json, Token.swift, NeutralTheme.swift, SnapshotGen, examples schema/manifest, and verification artifacts"
+    ],
+    "blockers": []
+  },
+  "executorQa": {
+    "status": "passed",
+    "e2eStatus": "passed",
+    "redTeamStatus": "passed",
+    "evidence": "Executor QA/red-team agent://23-G003ExecutorQASchemaFinal passed for the same 14-pair theme-model surface. Leader verification for G004 passed: npm run tokens:generate-theme-model, npm run manifest:validate, swift test --filter ThemeTests, and a registry/model consistency script returned themes=7, variants=14, pairs=14, valid=true. Red-team coverage verified stale schema enum protection, invalid cross-product rejection, and registry pair consistency.",
+    "e2eCommands": [
+      "npm run tokens:generate-theme-model && npm run manifest:validate && swift test --filter ThemeTests && node -e <registry/model consistency check>",
+      "npm run tokens:neutral-baseline && npm run tokens:verify && npm run manifest:validate && swift build && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs"
+    ],
+    "redTeamCommands": [
+      "agent://23-G003ExecutorQASchemaFinal",
+      "Read-only adversarial inspection for stale schema enum, invalid cross-products, and registry-pair consistency"
+    ],
+    "artifactRefs": [
+      {
+        "id": "g004-verification-report",
+        "kind": "package-test-report",
+        "path": "artifacts/ultragoal/G004/phase2-g004-verification-report.json",
+        "description": "G004 theme-model verification report with generator, manifest, ThemeTests, and registry/model consistency evidence."
+      },
+      {
+        "id": "g004-cleaner-report",
+        "kind": "test-report",
+        "path": "artifacts/ultragoal/G004/phase2-g004-cleaner-report.json",
+        "description": "G004 cleaner sweep with zero blocking/advisory findings."
+      }
+    ],
+    "contractCoverage": [
+      {
+        "id": "CC-001",
+        "contractRef": "G004 generated ThemeVariant and Theme.ID",
+        "obligation": "Generate or synchronize all ThemeVariant and Theme.ID cases from themes.json.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-001", "SE-002"],
+        "adversarialCaseRefs": ["AC-001"]
+      },
+      {
+        "id": "CC-002",
+        "contractRef": "G004 per-theme Theme values",
+        "obligation": "Expose per-theme Theme.<name>Light/.<name>Dark values bound to matching generated token sets.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-002"],
+        "adversarialCaseRefs": ["AC-002"]
+      },
+      {
+        "id": "CC-003",
+        "contractRef": "G004 14 valid pairs",
+        "obligation": "Theme.validRenderingPairs and theme-pairs.json list exactly 14 light/dark-only pairs and no cross-products.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-003", "SE-004"],
+        "adversarialCaseRefs": ["AC-003"]
+      },
+      {
+        "id": "CC-004",
+        "contractRef": "G004 Theme ownership",
+        "obligation": "Theme remains the sole token-variant owner and RenderingScheme/ColorScheme remains a rendering hint.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-002", "SE-005"],
+        "adversarialCaseRefs": ["AC-004"]
+      }
+    ],
+    "surfaceEvidence": [
+      {
+        "id": "SE-001",
+        "contractRef": "G004 generator",
+        "surface": "package",
+        "invocation": "npm run tokens:generate-theme-model",
+        "verdict": "passed",
+        "artifactRefs": ["g004-verification-report"]
+      },
+      {
+        "id": "SE-002",
+        "contractRef": "G004 Swift model",
+        "surface": "package",
+        "invocation": "swift test --filter ThemeTests",
+        "verdict": "passed",
+        "artifactRefs": ["g004-verification-report"]
+      },
+      {
+        "id": "SE-003",
+        "contractRef": "G004 manifest pairs",
+        "surface": "package",
+        "invocation": "npm run manifest:validate",
+        "verdict": "passed",
+        "artifactRefs": ["g004-verification-report"]
+      },
+      {
+        "id": "SE-004",
+        "contractRef": "G004 registry/model consistency",
+        "surface": "package",
+        "invocation": "node -e registry/model consistency check",
+        "verdict": "passed",
+        "artifactRefs": ["g004-verification-report"]
+      },
+      {
+        "id": "SE-005",
+        "contractRef": "G004 integration safety",
+        "surface": "package",
+        "invocation": "swift build && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs",
+        "verdict": "passed",
+        "artifactRefs": ["g004-verification-report"]
+      }
+    ],
+    "adversarialCases": [
+      {
+        "id": "AC-001",
+        "contractRef": "G004 generated cases",
+        "scenario": "themes.json contains a light/dark variant that is absent from ThemeVariant or Theme.ID.",
+        "expectedBehavior": "Registry/model consistency check fails on the missing case.",
+        "verdict": "passed",
+        "artifactRefs": ["g004-verification-report"]
+      },
+      {
+        "id": "AC-002",
+        "contractRef": "G004 static Theme values",
+        "scenario": "A generated Theme.<variant> binds to the wrong token enum or light/dark mode.",
+        "expectedBehavior": "ThemeTests and consistency inspection fail because Theme id/variant/tokens do not match the registry mode.",
+        "verdict": "passed",
+        "artifactRefs": ["g004-verification-report"]
+      },
+      {
+        "id": "AC-003",
+        "contractRef": "G004 cross-products",
+        "scenario": "theme-pairs.json or Theme.validRenderingPairs includes stoneLight/dark or any other invalid cross-product.",
+        "expectedBehavior": "Manifest validation, ThemeTests, and consistency check reject the invalid pair set.",
+        "verdict": "passed",
+        "artifactRefs": ["g004-verification-report"]
+      },
+      {
+        "id": "AC-004",
+        "contractRef": "G004 rendering hint boundary",
+        "scenario": "ColorScheme/RenderingScheme is used to choose token sets instead of Theme.",
+        "expectedBehavior": "Architecture review blocks the change; current code selects tokens only through Theme static values.",
+        "verdict": "passed",
+        "artifactRefs": ["g004-verification-report"]
+      }
+    ],
+    "blockers": []
+  },
+  "iteration": {
+    "status": "passed",
+    "evidence": "G004 cleaner found no blocking/advisory findings. Post-cleaner verification passed: generator, manifest validation, focused ThemeTests, registry/model consistency script, and prior full integration rerun over the same frozen change set. Architect and executor QA evidence from agent://22-G003ArchitectSchemaFinal and agent://23-G003ExecutorQASchemaFinal covered the G004 14-pair theme-model contract and had no blockers.",
+    "fullRerun": true,
+    "rerunCommands": [
+      "npm run tokens:generate-theme-model && npm run manifest:validate && swift test --filter ThemeTests && node -e <registry/model consistency check>",
+      "npm run tokens:neutral-baseline && npm run tokens:verify && npm run manifest:validate && swift build && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs",
+      "agent://22-G003ArchitectSchemaFinal",
+      "agent://23-G003ExecutorQASchemaFinal"
+    ],
+    "blockers": []
+  }
+}

@@ -1,0 +1,34 @@
+# Project Status
+
+## Current execution
+
+- Phase 1 G001-G008: complete.
+- Phase 2 themes-only execution is active under Ultragoal.
+- Phase 2 G001 complete: resolved and exactly pinned Stone, Gothic, Matcha, Y2K, Butter, and Chocolate at `0.1.3`; created `snapshots/tokens/themes.json` registry with activation metadata.
+- Phase 2 G002 complete: generalized token extraction/codegen/reextract/compare to registry themes; added Neutral byte-stability gate.
+- Phase 2 G003 complete: Neutral+Stone pilot passed the full vertical through token verification, Swift theme assembly, snapshots, viewer activation, and browser evidence.
+- Phase 2 G004 complete: Swift `ThemeVariant`, `Theme.ID`, per-theme `Theme` values, `Theme.validRenderingPairs`, and `theme-pairs.json` are registry-generated and mutually consistent for 14 valid pairs.
+- Phase 2 G005 complete: existing Phase-1 examples only now generate 56 snapshots across 14 valid pairs with invalid-pair validation.
+- Phase 2 G006 complete: viewer loads all registered theme CSS, applies activation from `themes.json`, and selects matching Swift PNGs.
+- Phase 2 G007 active: docs/approval/zero-dep closeout in progress; machine precheck passed, human approval floor remains pending for non-Neutral pairs.
+- Approved Phase 2 plan: `.gjc/_session-019f37db-31ad-7000-b132-deae3f5b85f8/plans/ralplan/019f37db-31ad-7000-b132-deae3f5b85f8/pending-approval.md`.
+
+## Goal queue
+
+- Phase 1 G001-G008: complete.
+- Phase 2 G001: complete — theme registry and exact package pins.
+- Phase 2 G002: complete — registry token extraction/codegen and Neutral byte-stability.
+- Phase 2 G003: complete — Neutral+Stone pilot through viewer/browser evidence.
+- Phase 2 G004: complete — Swift theme model and 14 valid rendering pairs.
+- Phase 2 G005: complete — 56-snapshot existing-example matrix.
+- Phase 2 G006: complete — registry-driven viewer theme activation and lookup.
+- Phase 2 G007: active — docs, approval log, and closeout verification; human visual approval remains pending for non-Neutral rows.
+
+## Notes
+
+- Phase 1 remains complete and scoped to the original approved ralplan artifact.
+- Phase 2 is themes-only; Component Batch B, new templates, and extra static-state fixtures remain deferred to Phase 3.
+- Registry source of truth: `snapshots/tokens/themes.json`; derived outputs include Swift token/theme files, `snapshots/manifest/theme-pairs.json`, and the expanded `snapshots/manifest/examples.json`.
+- Phase 2 G001-G006 evidence is recorded under `artifacts/ultragoal/G001` through `artifacts/ultragoal/G006` and checkpointed in `.gjc/_session-019f3608-7243-7000-8006-3c7482b8c449/ultragoal/ledger.jsonl`.
+- Phase 2 G007 closeout docs are updated; `docs/checklists/approval.md` keeps the AC8 approval floor explicit with Neutral rows carried forward and non-Neutral rows pending human visual review.
+- Approved Phase 2 plan: `.gjc/_session-019f37db-31ad-7000-b132-deae3f5b85f8/plans/ralplan/019f37db-31ad-7000-b132-deae3f5b85f8/pending-approval.md`.

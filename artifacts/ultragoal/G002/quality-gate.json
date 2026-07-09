@@ -1,0 +1,219 @@
+{
+  "architectReview": {
+    "architectureStatus": "CLEAR",
+    "productStatus": "CLEAR",
+    "codeStatus": "CLEAR",
+    "recommendation": "APPROVE",
+    "evidence": "Final architect review approved G002. package.json pins tooling packages and makes tokens:compare run reextract-raw before compare-tokens. reextract-raw reads installed original packages directly; compare-tokens validates generated values against fresh raw resolved values, category maps, CSS-scope resolved values, positive token/CSS counts, and rejects unresolved var()/light-dark(). Token utilities enforce expected package versions and fail on missing/circular references. Theme/Token.swift and NeutralTheme.swift keep Theme as the owner of id/variant/tokens and expose only neutralLight/neutralDark plus two valid rendering pairs. Package.swift and verify-zero-dep preserve zero external SwiftPM runtime dependency for Astryft. README/docs/status are truthful for current G002 scope. Review evidence: agent://21-G002FinalReview.",
+    "commands": [
+      "architect review: agent://21-G002FinalReview"
+    ],
+    "blockers": []
+  },
+  "executorQa": {
+    "status": "passed",
+    "e2eStatus": "passed",
+    "redTeamStatus": "passed",
+    "evidence": "Executor QA/red-team passed with no blockers. It confirmed package pins, fresh compare-time re-extraction, generated Swift/JSON values, Theme-owned token variants, valid pair cross-product rejection, and docs/README verification surface. Parent final verification also passed: npm run tokens:verify; swift build; swift build -c release; swift test; node scripts/verify-zero-dep.mjs. QA evidence: agent://22-G002QaFinal.",
+    "e2eCommands": [
+      "npm run tokens:verify",
+      "swift build",
+      "swift build -c release",
+      "swift test",
+      "node scripts/verify-zero-dep.mjs"
+    ],
+    "redTeamCommands": [
+      "executor QA/red-team: agent://22-G002QaFinal",
+      "npm run tokens:verify",
+      "node scripts/verify-zero-dep.mjs"
+    ],
+    "artifactRefs": [
+      {
+        "id": "token-theme-report-G002",
+        "kind": "package-test-report",
+        "path": "artifacts/ultragoal/G002/token-theme-test-report.json",
+        "description": "Structured G002 token/theme verification report with command summaries, token counts, and review refs."
+      }
+    ],
+    "contractCoverage": [
+      {
+        "id": "C1",
+        "contractRef": "G002 pinned theme-neutral extraction",
+        "obligation": "Original package token extraction is pinned to @astryxdesign/core and @astryxdesign/theme-neutral 0.1.3.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["S1", "S2"],
+        "adversarialCaseRefs": ["R1"]
+      },
+      {
+        "id": "C2",
+        "contractRef": "G002 generated Swift tokens",
+        "obligation": "Swift neutral token sets are generated from resolved neutral tokens with stable categories and no unresolved CSS functions.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["S3", "S4"],
+        "adversarialCaseRefs": ["R2", "R3"]
+      },
+      {
+        "id": "C3",
+        "contractRef": "G002 Theme/Environment model",
+        "obligation": "Swift API exposes neutral light/dark themes, token sets, valid pair checks, and environment injection while Theme owns token variant selection.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["S5", "S6"],
+        "adversarialCaseRefs": ["R4"]
+      },
+      {
+        "id": "C4",
+        "contractRef": "G002 valid pair manifest",
+        "obligation": "Manifest and Swift model expose only neutralLight/light and neutralDark/dark; invalid cross-products are unreachable.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["S7"],
+        "adversarialCaseRefs": ["R4"]
+      },
+      {
+        "id": "C5",
+        "contractRef": "G002 non-circular compare-time raw re-extraction",
+        "obligation": "Compare-time validation re-extracts raw package data freshly and compares generated output against it without trusting generated artifacts as source of truth.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["S8", "S9"],
+        "adversarialCaseRefs": ["R5", "R6"]
+      }
+    ],
+    "surfaceEvidence": [
+      {
+        "id": "S1",
+        "contractRef": "G002 pinned theme-neutral extraction",
+        "surface": "package",
+        "invocation": "npm install; read package.json/package-lock.json; token scripts enforce expected versions",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "S2",
+        "contractRef": "G002 token extraction",
+        "surface": "package",
+        "invocation": "npm run tokens:verify",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "S3",
+        "contractRef": "G002 generated Swift tokens",
+        "surface": "package",
+        "invocation": "npm run tokens:verify; swift test ThemeTests",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "S4",
+        "contractRef": "G002 generated token count/unresolved guard",
+        "surface": "package",
+        "invocation": "swift test; compare-tokens unresolved/count checks",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "S5",
+        "contractRef": "G002 Theme/Environment model",
+        "surface": "package",
+        "invocation": "swift build && swift test",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "S6",
+        "contractRef": "G002 zero SwiftPM runtime dependency",
+        "surface": "package",
+        "invocation": "node scripts/verify-zero-dep.mjs",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "S7",
+        "contractRef": "G002 valid pair manifest",
+        "surface": "package",
+        "invocation": "read snapshots/manifest/theme-pairs.json; swift test valid pair exclusions",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "S8",
+        "contractRef": "G002 fresh raw re-extraction",
+        "surface": "package",
+        "invocation": "npm run tokens:compare",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "S9",
+        "contractRef": "G002 release build",
+        "surface": "package",
+        "invocation": "swift build -c release",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      }
+    ],
+    "adversarialCases": [
+      {
+        "id": "R1",
+        "contractRef": "G002 pinned theme-neutral extraction",
+        "scenario": "Installed original packages drift away from 0.1.3.",
+        "expectedBehavior": "Extraction/re-extraction fails instead of silently accepting drift.",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "R2",
+        "contractRef": "G002 generated Swift tokens",
+        "scenario": "A generated value still contains CSS var() or light-dark() syntax.",
+        "expectedBehavior": "Compare and Swift tests reject unresolved CSS functions; current generated artifacts contain none.",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "R3",
+        "contractRef": "G002 token count/schema",
+        "scenario": "Token extraction loses or gains tokens without updating generated Swift values.",
+        "expectedBehavior": "Compare fails on metadata count mismatch and Swift tests assert 200 generated tokens per neutral theme.",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "R4",
+        "contractRef": "G002 valid pair manifest",
+        "scenario": "Neutral light/dark themes are accidentally allowed with the opposite rendering scheme.",
+        "expectedBehavior": "Manifest and Theme.validRenderingPairs expose only neutralLight/light and neutralDark/dark; tests reject both cross-products.",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "R5",
+        "contractRef": "G002 non-circular compare-time raw re-extraction",
+        "scenario": "tokens:compare trusts a stale raw snapshot rather than re-extracting from packages.",
+        "expectedBehavior": "tokens:compare re-runs reextract-raw immediately before compare-tokens.",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      },
+      {
+        "id": "R6",
+        "contractRef": "G002 non-circular compare-time raw re-extraction",
+        "scenario": "Fresh raw is derived from generated-values or generated Swift output, making comparison circular.",
+        "expectedBehavior": "Fresh raw is derived from installed package CSS/core defaults; compare reads generated-values only as actual output and fresh raw as expected source.",
+        "verdict": "passed",
+        "artifactRefs": ["token-theme-report-G002"]
+      }
+    ],
+    "blockers": []
+  },
+  "iteration": {
+    "status": "passed",
+    "evidence": "Earlier non-blocking hardening opportunities were addressed before checkpoint: tokens:compare now owns fresh raw re-extraction, compare-tokens enforces token/CSS counts and unresolved CSS checks, Theme tests assert 200 generated tokens and no unresolved CSS functions, and ThemeVariant is separated from RenderingScheme. Full verification was rerun cleanly after these fixes and final reviews found no blockers.",
+    "fullRerun": true,
+    "rerunCommands": [
+      "npm run tokens:verify",
+      "swift build",
+      "swift build -c release",
+      "swift test",
+      "node scripts/verify-zero-dep.mjs"
+    ],
+    "blockers": []
+  }
+}

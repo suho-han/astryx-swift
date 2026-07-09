@@ -1,0 +1,102 @@
+{
+  "goalId": "G002",
+  "title": "Token pipeline generalization and Neutral hash gate",
+  "status": "quality-gate-evidence-collecting",
+  "scope": [
+    "Refactored token-utils and token scripts from Neutral-only to themes.json registry-driven processing",
+    "Added THEME=<id> filtering and loud unknown-theme diagnostics",
+    "Generated per-theme tokens.<theme>.json, generated-values.<theme>.json, raw/theme-<theme>.raw.json, and <Theme>Tokens.swift outputs",
+    "Added Neutral byte-stability baseline and npm script",
+    "Preserved non-circular compare: generated Swift values are compared to freshly re-extracted original package CSS per theme"
+  ],
+  "delegation": {
+    "implementationAgent": "agent://12-G002TokenPipeline",
+    "reason": "G002 spans 3+ tightly-coupled token pipeline files and shared registry interfaces; implementation was delegated to one executor to avoid unsafe parallel shared-file contention."
+  },
+  "changedFiles": [
+    "package.json",
+    "snapshots/tokens/token-utils.mjs",
+    "snapshots/tokens/extract-tokens.mjs",
+    "snapshots/tokens/gen-swift.mjs",
+    "snapshots/tokens/reextract-raw.mjs",
+    "snapshots/tokens/compare-tokens.mjs",
+    "snapshots/tokens/neutral-baseline.mjs",
+    "snapshots/tokens/neutral-baseline.sha256.json",
+    "snapshots/tokens/tokens.neutral.json",
+    "snapshots/tokens/tokens.stone.json",
+    "snapshots/tokens/tokens.gothic.json",
+    "snapshots/tokens/tokens.matcha.json",
+    "snapshots/tokens/tokens.y2k.json",
+    "snapshots/tokens/tokens.butter.json",
+    "snapshots/tokens/tokens.chocolate.json",
+    "snapshots/tokens/generated-values.neutral.json",
+    "snapshots/tokens/generated-values.stone.json",
+    "snapshots/tokens/generated-values.gothic.json",
+    "snapshots/tokens/generated-values.matcha.json",
+    "snapshots/tokens/generated-values.y2k.json",
+    "snapshots/tokens/generated-values.butter.json",
+    "snapshots/tokens/generated-values.chocolate.json",
+    "snapshots/tokens/raw/theme-neutral.raw.json",
+    "snapshots/tokens/raw/theme-stone.raw.json",
+    "snapshots/tokens/raw/theme-gothic.raw.json",
+    "snapshots/tokens/raw/theme-matcha.raw.json",
+    "snapshots/tokens/raw/theme-y2k.raw.json",
+    "snapshots/tokens/raw/theme-butter.raw.json",
+    "snapshots/tokens/raw/theme-chocolate.raw.json",
+    "Sources/Astryft/Theme/Generated/NeutralTokens.swift",
+    "Sources/Astryft/Theme/Generated/StoneTokens.swift",
+    "Sources/Astryft/Theme/Generated/GothicTokens.swift",
+    "Sources/Astryft/Theme/Generated/MatchaTokens.swift",
+    "Sources/Astryft/Theme/Generated/Y2KTokens.swift",
+    "Sources/Astryft/Theme/Generated/ButterTokens.swift",
+    "Sources/Astryft/Theme/Generated/ChocolateTokens.swift",
+    "artifacts/ultragoal/G002/phase2-g002-verification-report.json",
+    "artifacts/ultragoal/G002/phase2-g002-cleaner-report.md"
+  ],
+  "verification": [
+    {
+      "command": "npm run tokens:neutral-baseline",
+      "result": "passed",
+      "coverage": "Neutral baseline check passed before and after all-theme token generation for 4 artifacts."
+    },
+    {
+      "command": "npm run tokens:verify",
+      "result": "passed",
+      "coverage": "Generated and compared all seven registry themes against fresh raw CSS extraction."
+    },
+    {
+      "command": "THEME=stone npm run tokens:compare",
+      "result": "passed",
+      "coverage": "Targeted THEME filter re-extracted and compared Stone only."
+    },
+    {
+      "command": "THEME=not-a-theme npm run tokens:extract",
+      "result": "passed",
+      "coverage": "Unknown THEME failed loudly with an expected diagnostic."
+    },
+    {
+      "command": "swift build",
+      "result": "passed",
+      "coverage": "Swift package compiles with all generated <Theme>Tokens.swift files."
+    },
+    {
+      "command": "node scripts/verify-zero-dep.mjs",
+      "result": "passed",
+      "coverage": "Astryft library product still has zero external runtime dependencies after all generated token files were added."
+    },
+    {
+      "command": "AI SLOP CLEANUP REPORT — Phase 2 G002",
+      "result": "passed",
+      "coverage": "Changed-file cleanup sweep found no blocking findings; report stored at artifacts/ultragoal/G002/phase2-g002-cleaner-report.md."
+    },
+    {
+      "command": "post-cleaner rerun: npm run tokens:neutral-baseline && npm run tokens:verify && THEME=stone npm run tokens:compare && swift build && node scripts/verify-zero-dep.mjs",
+      "result": "passed",
+      "coverage": "Re-ran the focused G002 verification gate after cleaner sweep on the frozen change set."
+    }
+  ],
+  "remainingRisks": [
+    "G003 must prove the Neutral+Stone full vertical through Swift theme assemblies, theme-pairs, snapshots, and viewer activation.",
+    "G004 must wire generated token enums into public Theme values and validRenderingPairs."
+  ]
+}

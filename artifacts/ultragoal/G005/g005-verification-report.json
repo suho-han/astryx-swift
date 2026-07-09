@@ -1,0 +1,51 @@
+{
+  "goalId": "G005",
+  "title": "Implement three Astryft templates",
+  "status": "passed",
+  "scope": [
+    "LoginCard template",
+    "SettingsForm template",
+    "TwoColumnForm template",
+    "Focused template tests"
+  ],
+  "verification": [
+    {
+      "command": "swift test --filter TemplateTests",
+      "result": "passed",
+      "coverage": "Focused G005 template storage and instantiation tests; 4 selected tests passed."
+    },
+    {
+      "command": "npm run tokens:verify",
+      "result": "passed",
+      "coverage": "Token extraction, Swift generation, and fresh original-package token comparison."
+    },
+    {
+      "command": "swift build",
+      "result": "passed",
+      "coverage": "Debug Swift package build."
+    },
+    {
+      "command": "swift build -c release",
+      "result": "passed",
+      "coverage": "Release Swift package build."
+    },
+    {
+      "command": "swift test",
+      "result": "passed",
+      "coverage": "Full current package test suite; 49 XCTest tests passed."
+    },
+    {
+      "command": "node scripts/verify-zero-dep.mjs",
+      "result": "passed",
+      "coverage": "Astryft library product zero external dependency guard."
+    }
+  ],
+  "artifacts": [
+    "Sources/Astryft/Templates/Templates.swift",
+    "Tests/AstryftTests/TemplateTests.swift"
+  ],
+  "remainingRisks": [
+    "Snapshot manifest and generator remain pending under G006.",
+    "The templates intentionally use existing core components only; any richer template-specific behavior should be added through core component APIs."
+  ]
+}

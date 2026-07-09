@@ -1,0 +1,28 @@
+{
+  "name": "astryft-tooling",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tokens:extract": "node snapshots/tokens/extract-tokens.mjs",
+    "tokens:generate": "node snapshots/tokens/gen-swift.mjs",
+    "tokens:generate-theme-model": "node snapshots/tokens/gen-theme-model.mjs",
+    "tokens:reextract": "node snapshots/tokens/reextract-raw.mjs",
+    "tokens:compare": "node snapshots/tokens/reextract-raw.mjs && node snapshots/tokens/compare-tokens.mjs",
+    "tokens:verify": "npm run tokens:extract && npm run tokens:generate && npm run tokens:generate-theme-model && npm run tokens:compare",
+    "tokens:neutral-baseline": "node snapshots/tokens/neutral-baseline.mjs",
+    "manifest:validate": "node snapshots/manifest/validate-manifest.mjs"
+  },
+  "devDependencies": {
+    "@astryxdesign/core": "0.1.3",
+    "@astryxdesign/theme-butter": "0.1.3",
+    "@astryxdesign/theme-chocolate": "0.1.3",
+    "@astryxdesign/theme-gothic": "0.1.3",
+    "@astryxdesign/theme-matcha": "0.1.3",
+    "@astryxdesign/theme-neutral": "0.1.3",
+    "@astryxdesign/theme-stone": "0.1.3",
+    "@astryxdesign/theme-y2k": "0.1.3",
+    "@stylexjs/stylex": "0.18.3",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  }
+}

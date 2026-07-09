@@ -1,0 +1,64 @@
+{
+  "goalId": "G004",
+  "title": "Implement core Card, Form, Dialog, and Content component batches",
+  "status": "passed",
+  "scope": [
+    "Card components: Card, CardHeader, CardBody, CardFooter",
+    "Form components: Field, FieldLabel, FieldStatus, CheckboxInput, TextInput",
+    "Dialog components: Dialog, DialogHeader, DialogContent, DialogActions",
+    "Content atoms: Badge, Banner, Avatar, AvatarStatusDot, Heading, Link, Icon",
+    "Component checklists and focused tests"
+  ],
+  "verification": [
+    {
+      "command": "swift test --filter 'CardFormTests|DialogContentTests'",
+      "result": "passed",
+      "coverage": "Focused G004 component storage, enum, composition, and instantiation tests; 10 selected tests passed."
+    },
+    {
+      "command": "npm run tokens:verify",
+      "result": "passed",
+      "coverage": "Token extraction, Swift generation, and fresh original-package token comparison."
+    },
+    {
+      "command": "swift build",
+      "result": "passed",
+      "coverage": "Debug Swift package build."
+    },
+    {
+      "command": "swift build -c release",
+      "result": "passed",
+      "coverage": "Release Swift package build."
+    },
+    {
+      "command": "swift test",
+      "result": "passed",
+      "coverage": "Full current package test suite; 45 XCTest tests passed."
+    },
+    {
+      "command": "node scripts/verify-zero-dep.mjs",
+      "result": "passed",
+      "coverage": "Astryft library product zero external dependency guard."
+    }
+  ],
+  "artifacts": [
+    "Sources/Astryft/Card/Card.swift",
+    "Sources/Astryft/Forms/Field.swift",
+    "Sources/Astryft/Forms/TextInput.swift",
+    "Sources/Astryft/Forms/CheckboxInput.swift",
+    "Sources/Astryft/Dialog/Dialog.swift",
+    "Sources/Astryft/Content/Badge.swift",
+    "Sources/Astryft/Content/Banner.swift",
+    "Sources/Astryft/Content/Avatar.swift",
+    "Sources/Astryft/Content/Heading.swift",
+    "Sources/Astryft/Content/Link.swift",
+    "Sources/Astryft/Content/Icon.swift",
+    "Sources/Astryft/Support/ComponentVariants.swift",
+    "Tests/AstryftTests/CardFormTests.swift",
+    "Tests/AstryftTests/DialogContentTests.swift"
+  ],
+  "remainingRisks": [
+    "Deferred checklist items document web-only DOM, StyleX, async pending, router-provider, and native dialog/focus-trap parity gaps outside this SwiftUI milestone.",
+    "Templates remain pending under G005."
+  ]
+}

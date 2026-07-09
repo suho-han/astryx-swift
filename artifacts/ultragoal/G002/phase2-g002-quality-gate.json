@@ -1,0 +1,247 @@
+{
+  "architectReview": {
+    "architectureStatus": "CLEAR",
+    "productStatus": "CLEAR",
+    "codeStatus": "CLEAR",
+    "recommendation": "APPROVE",
+    "evidence": "Architect review agent://13-G002ArchitectReview approved G002. Registry-driven boundary is clear: themes.json defines seven pinned theme entries, token-utils validates registry metadata and THEME filtering, and all extract/generate/reextract/compare scripts iterate selected themes. Non-circular compare is preserved because tokens:compare runs reextract-raw before compare; reextract-raw reads installed original package CSS/core defaults; compare-tokens compares generated-values.<theme>.json against raw/theme-<theme>.raw.json with all/category/css-scope/count/unresolved-function checks. All per-theme token/generated/raw/Swift outputs exist; Neutral baseline covers tokens.neutral.json, generated-values.neutral.json, raw/theme-neutral.raw.json, and NeutralTokens.swift. G003/G004 public Theme wiring remains explicitly future scope, not hidden G002 debt.",
+    "commands": [
+      "agent://13-G002ArchitectReview",
+      "Inspected token-utils, extract, generate, reextract, compare, neutral-baseline scripts, package.json, themes.json, representative generated Stone artifacts, verification report, cleaner report, Package.swift, and current Theme files",
+      "Searched for unresolved var()/light-dark() and confirmed future G003/G004 scope separation"
+    ],
+    "blockers": []
+  },
+  "executorQa": {
+    "status": "passed",
+    "e2eStatus": "passed",
+    "redTeamStatus": "passed",
+    "evidence": "Executor QA/red-team agent://14-G002ExecutorQA passed. It verified registry metadata, all-theme outputs, Neutral baseline, current generated-vs-raw comparisons, THEME=stone compare, unknown THEME loud failure, zero-dep verifier, and frozen report evidence for swift build and post-cleaner rerun. Red-team cases covered unknown-theme fallback, missing output files, circular compare, stale/incomplete raw data, Neutral baseline weakness, and Swift compile/runtime dependency leakage.",
+    "e2eCommands": [
+      "npm run tokens:neutral-baseline",
+      "npm run tokens:verify",
+      "THEME=stone npm run tokens:compare",
+      "swift build",
+      "node scripts/verify-zero-dep.mjs"
+    ],
+    "redTeamCommands": [
+      "THEME=not-a-theme npm run tokens:extract",
+      "agent://14-G002ExecutorQA",
+      "Inspected token-utils registry validation and THEME filtering",
+      "Inspected reextract-raw and compare-tokens fresh-raw comparison boundary",
+      "Inspected neutral-baseline.mjs byte/hash assertions"
+    ],
+    "artifactRefs": [
+      {
+        "id": "g002-verification-report",
+        "kind": "package-test-report",
+        "path": "artifacts/ultragoal/G002/phase2-g002-verification-report.json",
+        "description": "G002 implementation, all-theme token verification, Neutral baseline, targeted diagnostics, Swift build, zero-dep, cleaner, and post-cleaner rerun evidence."
+      },
+      {
+        "id": "g002-cleaner-report",
+        "kind": "test-report",
+        "path": "artifacts/ultragoal/G002/phase2-g002-cleaner-report.md",
+        "description": "Changed-file cleaner sweep with zero blocking findings."
+      }
+    ],
+    "contractCoverage": [
+      {
+        "id": "CC-001",
+        "contractRef": "G002 registry iteration",
+        "obligation": "Read and validate themes.json, process all registry themes by default, and support THEME selection.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-001", "SE-002"],
+        "adversarialCaseRefs": ["AC-001"]
+      },
+      {
+        "id": "CC-002",
+        "contractRef": "G002 per-theme outputs",
+        "obligation": "Write tokens.<theme>.json, generated-values.<theme>.json, raw/theme-<theme>.raw.json, and <SwiftEnumPrefix>Tokens.swift for all seven themes.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-003", "SE-004"],
+        "adversarialCaseRefs": ["AC-002"]
+      },
+      {
+        "id": "CC-003",
+        "contractRef": "G002 non-circular compare",
+        "obligation": "Compare generated values against freshly re-extracted original CSS per theme, never against tokens.<theme>.json.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-005", "SE-006"],
+        "adversarialCaseRefs": ["AC-003", "AC-004"]
+      },
+      {
+        "id": "CC-004",
+        "contractRef": "G002 THEME diagnostics",
+        "obligation": "Support THEME=<id> filtering and fail loudly on unknown ids.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-007"],
+        "adversarialCaseRefs": ["AC-001"]
+      },
+      {
+        "id": "CC-005",
+        "contractRef": "G002 Neutral baseline",
+        "obligation": "Assert Neutral byte-stability using hashes/bytes for four Neutral artifacts.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-008"],
+        "adversarialCaseRefs": ["AC-005"]
+      },
+      {
+        "id": "CC-006",
+        "contractRef": "G002 Swift compile and zero-dep",
+        "obligation": "Generated Swift compiles and Astryft library remains zero external runtime deps.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-009", "SE-010"],
+        "adversarialCaseRefs": ["AC-006"]
+      }
+    ],
+    "surfaceEvidence": [
+      {
+        "id": "SE-001",
+        "contractRef": "G002 registry iteration",
+        "surface": "package",
+        "invocation": "read snapshots/tokens/themes.json and snapshots/tokens/token-utils.mjs",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "SE-002",
+        "contractRef": "G002 registry iteration",
+        "surface": "package",
+        "invocation": "registry/output/baseline Node QA script from agent://14-G002ExecutorQA",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "SE-003",
+        "contractRef": "G002 per-theme outputs",
+        "surface": "package",
+        "invocation": "npm run tokens:verify",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "SE-004",
+        "contractRef": "G002 per-theme outputs",
+        "surface": "package",
+        "invocation": "find/read generated token JSON/raw/Swift outputs for all seven themes",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "SE-005",
+        "contractRef": "G002 non-circular compare",
+        "surface": "package",
+        "invocation": "read reextract-raw.mjs and compare-tokens.mjs",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "SE-006",
+        "contractRef": "G002 non-circular compare",
+        "surface": "package",
+        "invocation": "npm run tokens:verify && THEME=stone npm run tokens:compare",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "SE-007",
+        "contractRef": "G002 THEME diagnostics",
+        "surface": "package",
+        "invocation": "THEME=not-a-theme npm run tokens:extract",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "SE-008",
+        "contractRef": "G002 Neutral baseline",
+        "surface": "package",
+        "invocation": "npm run tokens:neutral-baseline",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "SE-009",
+        "contractRef": "G002 Swift compile and zero-dep",
+        "surface": "package",
+        "invocation": "swift build",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "SE-010",
+        "contractRef": "G002 Swift compile and zero-dep",
+        "surface": "package",
+        "invocation": "node scripts/verify-zero-dep.mjs",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      }
+    ],
+    "adversarialCases": [
+      {
+        "id": "AC-001",
+        "contractRef": "G002 registry iteration/THEME diagnostics",
+        "scenario": "Unknown THEME silently falls back to all themes or Neutral.",
+        "expectedBehavior": "Command fails before generation and reports unknown id plus known ids.",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "AC-002",
+        "contractRef": "G002 per-theme outputs",
+        "scenario": "A registry theme lacks one or more generated outputs.",
+        "expectedBehavior": "All expected output files exist for all seven themes after tokens:verify.",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "AC-003",
+        "contractRef": "G002 non-circular compare",
+        "scenario": "Comparator trusts tokens.<theme>.json instead of fresh raw CSS, creating a circular check.",
+        "expectedBehavior": "Expected values come only from raw/theme-<theme>.raw.json generated from installed package CSS/core defaults.",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "AC-004",
+        "contractRef": "G002 non-circular compare",
+        "scenario": "Generated values contain unresolved CSS functions or token count drift.",
+        "expectedBehavior": "compare-tokens fails on category/all/cssScope/count mismatches and unresolved var()/light-dark().",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "AC-005",
+        "contractRef": "G002 Neutral baseline",
+        "scenario": "Neutral artifacts change while scripts still pass.",
+        "expectedBehavior": "tokens:neutral-baseline fails on sha256 or byte mismatch.",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      },
+      {
+        "id": "AC-006",
+        "contractRef": "G002 Swift compile and zero-dep",
+        "scenario": "Generated Swift does not compile or theme tooling leaks into runtime Swift dependencies.",
+        "expectedBehavior": "swift build and zero-dep verifier pass.",
+        "verdict": "passed",
+        "artifactRefs": ["g002-verification-report"]
+      }
+    ],
+    "blockers": []
+  },
+  "iteration": {
+    "status": "passed",
+    "evidence": "Cleaner report artifacts/ultragoal/G002/phase2-g002-cleaner-report.md found no blocking findings. Post-cleaner rerun passed: npm run tokens:neutral-baseline, npm run tokens:verify, THEME=stone npm run tokens:compare, swift build, and node scripts/verify-zero-dep.mjs. Architect and executor QA lanes both returned clean approvals with no blockers.",
+    "fullRerun": true,
+    "rerunCommands": [
+      "npm run tokens:neutral-baseline",
+      "npm run tokens:verify",
+      "THEME=stone npm run tokens:compare",
+      "swift build",
+      "node scripts/verify-zero-dep.mjs",
+      "agent://13-G002ArchitectReview",
+      "agent://14-G002ExecutorQA"
+    ],
+    "blockers": []
+  }
+}

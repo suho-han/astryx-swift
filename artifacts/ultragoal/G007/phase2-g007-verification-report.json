@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G007",
+  "title": "Approval docs and zero-dep closeout",
+  "status": "machine_verification_passed_human_approval_pending",
+  "verifiedAt": "2026-07-09T17:54:00Z",
+  "scope": [
+    "docs/checklists/approval.md AC8 floor for 4 existing examples x 14 valid theme pairs",
+    "docs/getting-started.md seven-theme usage and registry-driven viewer guidance",
+    "docs/architecture.md registry, Theme ownership, valid-pair, and Phase 3 deferral guidance",
+    "PROJECT_CONTEXT/status.md Phase 2 Ultragoal status and G007 blocker state",
+    "Full root and viewer machine verification requested by G007"
+  ],
+  "commands": [
+    { "command": "npm ci", "cwd": ".", "result": "passed", "coverage": "Root tooling dependencies installed from lockfile." },
+    { "command": "node scripts/verify-zero-dep.mjs", "cwd": ".", "result": "passed", "coverage": "Astryft library product zero external dependency guard." },
+    { "command": "npm run tokens:neutral-baseline", "cwd": ".", "result": "passed", "coverage": "Neutral byte-stability gate for 4 baseline artifacts." },
+    { "command": "npm run tokens:verify", "cwd": ".", "result": "passed", "coverage": "Registry-driven extract/generate/theme-model/fresh-raw compare for all seven themes." },
+    { "command": "swift build", "cwd": ".", "result": "passed", "coverage": "Debug Swift package build." },
+    { "command": "swift build -c release", "cwd": ".", "result": "passed", "coverage": "Release Swift package build including SnapshotGen." },
+    { "command": "swift test", "cwd": ".", "result": "passed", "coverage": "Full Swift test suite: 50 XCTest tests plus Swift Testing runner with no tests." },
+    { "command": "npm run manifest:validate", "cwd": ".", "result": "passed", "coverage": "Manifest, schema, theme registry, theme-pairs, and example filename contract." },
+    { "command": "swift run AstryftSnapshotGen", "cwd": ".", "result": "passed", "coverage": "Rendered 56 snapshots for 4 existing examples x 14 valid pairs." },
+    { "command": "npm ci", "cwd": "viewer", "result": "passed", "coverage": "Viewer dependencies installed from lockfile." },
+    { "command": "npm run validate", "cwd": "viewer", "result": "passed", "coverage": "Viewer manifest/theme/snapshot validation for 4 examples." },
+    { "command": "npm run build", "cwd": "viewer", "result": "passed", "coverage": "Vite production build with all 56 Swift PNG assets bundled." }
+  ],
+  "docsUpdated": [
+    "docs/checklists/approval.md",
+    "docs/getting-started.md",
+    "docs/architecture.md",
+    "PROJECT_CONTEXT/status.md"
+  ],
+  "approvalFloor": {
+    "examples": 4,
+    "validPairs": 14,
+    "rows": 56,
+    "neutralRowsCarriedForwardPass": 8,
+    "nonNeutralRowsPendingHumanApproval": 48,
+    "status": "pending_human_visual_approval"
+  },
+  "remainingBlocker": {
+    "classification": "human_blocked",
+    "reason": "AC8 includes a manual viewer approval floor. Machine verification passed, but the agent cannot provide the required human visual approval for the 48 non-Neutral approval rows."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G006",
+  "status": "passed",
+  "blockingFindings": [],
+  "advisoryFindings": [],
+  "filesReviewed": [
+    "viewer/package.json",
+    "viewer/package-lock.json",
+    "viewer/src/manifest.js",
+    "viewer/src/main.jsx",
+    "viewer/src/examples.jsx",
+    "snapshots/tokens/themes.json",
+    "snapshots/manifest/theme-pairs.json"
+  ],
+  "checks": [
+    "No hardcoded Neutral render-surface activation remains in viewer/src/main.jsx.",
+    "All registered theme CSS packages are imported explicitly for Vite bundling.",
+    "Viewer activation derives from themes.json activationSelector metadata and throws on malformed metadata.",
+    "Theme pair options are constrained by selectedExample.supportedPairs.",
+    "Missing snapshot behavior remains visible."
+  ],
+  "postCleanerVerification": [
+    "cd viewer && npm run validate && npm run build",
+    "browser automation on built viewer selecting stoneLight/light"
+  ]
+}

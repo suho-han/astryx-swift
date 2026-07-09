@@ -1,0 +1,24 @@
+{
+  "name": "astryft-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "validate": "node scripts/validate-viewer.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.1.3",
+    "@astryxdesign/theme-butter": "0.1.3",
+    "@astryxdesign/theme-chocolate": "0.1.3",
+    "@astryxdesign/theme-gothic": "0.1.3",
+    "@astryxdesign/theme-matcha": "0.1.3",
+    "@astryxdesign/theme-neutral": "0.1.3",
+    "@astryxdesign/theme-stone": "0.1.3",
+    "@astryxdesign/theme-y2k": "0.1.3",
+    "@vitejs/plugin-react": "latest",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "vite": "latest"
+  }
+}

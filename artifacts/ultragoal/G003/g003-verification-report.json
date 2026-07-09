@@ -1,0 +1,63 @@
+{
+  "goalId": "G003",
+  "title": "Implement core Layout and Button component batches",
+  "status": "passed",
+  "scope": [
+    "Layout components: VStack, HStack, Grid, Center, Section, Divider",
+    "Button components: Button, IconButton, ButtonGroup, ToggleButton",
+    "Component token helpers and per-component checklists",
+    "Focused component tests"
+  ],
+  "changesFinalizedThisTurn": [
+    "Qualified SwiftUI references in Section and Divider to match the approved collision-avoidance contract.",
+    "Changed ButtonGroup and ToggleButton border widths to use the theme border-width token instead of literal values."
+  ],
+  "verification": [
+    {
+      "command": "swift test --filter 'LayoutStackGridTests|SectionDividerTests|ButtonBaseTests|ButtonGroupToggleTests|ComponentTokenTests'",
+      "result": "passed",
+      "coverage": "Focused G003 component, token, and checklist contract tests; 28 selected tests passed."
+    },
+    {
+      "command": "npm run tokens:verify",
+      "result": "passed",
+      "coverage": "Token extraction, Swift generation, and non-circular fresh original-package token comparison."
+    },
+    {
+      "command": "swift build",
+      "result": "passed",
+      "coverage": "Debug Swift package build."
+    },
+    {
+      "command": "swift build -c release",
+      "result": "passed",
+      "coverage": "Release Swift package build."
+    },
+    {
+      "command": "swift test",
+      "result": "passed",
+      "coverage": "Full current package test suite."
+    },
+    {
+      "command": "node scripts/verify-zero-dep.mjs",
+      "result": "passed",
+      "coverage": "Astryft library product zero external dependency guard."
+    }
+  ],
+  "artifacts": [
+    "docs/checklists/VStack.md",
+    "docs/checklists/HStack.md",
+    "docs/checklists/Grid.md",
+    "docs/checklists/Center.md",
+    "docs/checklists/Section.md",
+    "docs/checklists/Divider.md",
+    "docs/checklists/Button.md",
+    "docs/checklists/IconButton.md",
+    "docs/checklists/ButtonGroup.md",
+    "docs/checklists/ToggleButton.md"
+  ],
+  "remainingRisks": [
+    "Deferred checklist items are documented as SwiftUI milestone non-goals and remain outside G003 completion scope.",
+    "Card/Form/Dialog/Content components remain pending under G004."
+  ]
+}

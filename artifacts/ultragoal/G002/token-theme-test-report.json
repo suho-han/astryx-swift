@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "package-test-report",
+  "goalId": "G002",
+  "title": "Implement Neutral token/theme pipeline",
+  "generatedAt": "2026-07-05T17:08:41Z",
+  "commands": [
+    {
+      "command": ["npm", "run", "tokens:verify"],
+      "cwd": ".",
+      "status": "passed",
+      "summary": "Ran extract -> generate -> compare; compare re-ran raw re-extraction and passed against fresh original-package extraction."
+    },
+    {
+      "command": ["swift", "build"],
+      "cwd": ".",
+      "status": "passed",
+      "summary": "Debug build completed successfully with generated NeutralTokens and theme model."
+    },
+    {
+      "command": ["swift", "build", "-c", "release"],
+      "cwd": ".",
+      "status": "passed",
+      "summary": "Release build completed successfully."
+    },
+    {
+      "command": ["swift", "test"],
+      "cwd": ".",
+      "status": "passed",
+      "summary": "AstryftTests and ThemeTests ran 7 XCTest cases with 0 failures; Swift Testing runner reported 0 suites and passed."
+    },
+    {
+      "command": ["node", "scripts/verify-zero-dep.mjs"],
+      "cwd": ".",
+      "status": "passed",
+      "summary": "Zero-dependency verification passed for the SwiftPM library boundary."
+    }
+  ],
+  "tokenEvidence": {
+    "cssVariableCount": 170,
+    "resolvedTokenCount": 200,
+    "rawSnapshot": "snapshots/tokens/raw/theme-neutral.raw.json",
+    "generatedValues": "snapshots/tokens/generated-values.neutral.json",
+    "generatedSwift": "Sources/Astryft/Theme/Generated/NeutralTokens.swift"
+  },
+  "reviewEvidence": {
+    "architectReview": "agent://21-G002FinalReview",
+    "executorQa": "agent://22-G002QaFinal",
+    "cleanupSummary": "AI slop cleanup/review found no blocking fake fallback, placeholder, circular token check, token ownership, docs overclaim, or dependency-boundary issue after compare hardening."
+  }
+}

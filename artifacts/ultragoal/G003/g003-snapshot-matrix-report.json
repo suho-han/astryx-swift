@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "kind": "snapshot-matrix-report",
+  "examples": 4,
+  "validPairs": 14,
+  "expectedSnapshots": 56,
+  "actualSnapshots": 56,
+  "pilotEvidence": [
+    "snapshots/out/button-primary__neutralLight__light.png",
+    "snapshots/out/button-primary__neutralDark__dark.png",
+    "snapshots/out/button-primary__stoneLight__light.png",
+    "snapshots/out/button-primary__stoneDark__dark.png",
+    "snapshots/out/badge-warning__stoneLight__light.png",
+    "snapshots/out/text-input-error__stoneLight__light.png",
+    "snapshots/out/login-card-basic__stoneLight__light.png"
+  ],
+  "matrixCommand": "node -e matrix count check",
+  "matrixCommandResult": {
+    "examples": 4,
+    "pairs": 14,
+    "expected": 56,
+    "pngs": 56,
+    "hasStonePilot": true
+  },
+  "snapshotGeneratorCommand": "swift run AstryftSnapshotGen",
+  "snapshotGeneratorResult": "Rendered 56 snapshots to snapshots/out.",
+  "verdict": "passed"
+}

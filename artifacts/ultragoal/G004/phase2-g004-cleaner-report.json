@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G004",
+  "status": "passed",
+  "blockingFindings": [],
+  "advisoryFindings": [],
+  "filesReviewed": [
+    "snapshots/tokens/gen-theme-model.mjs",
+    "Sources/Astryft/Theme/Token.swift",
+    "Sources/Astryft/Theme/NeutralTheme.swift",
+    "snapshots/manifest/theme-pairs.json",
+    "Tests/AstryftTests/ThemeTests.swift",
+    "Tests/AstryftTests/SnapshotManifestTests.swift"
+  ],
+  "checks": [
+    "No TODO/FIXME/stub/placeholder markers in G004 touched source files.",
+    "Theme model and theme-pairs manifest are generated from themes.json rather than manually duplicated per theme.",
+    "Neutral source-compatible APIs remain present.",
+    "No ColorScheme-driven token selection path was introduced.",
+    "No invalid light/dark cross-products are listed."
+  ],
+  "postCleanerVerification": [
+    "npm run tokens:generate-theme-model && npm run manifest:validate && swift test --filter ThemeTests && node -e <registry/model consistency check>",
+    "npm run tokens:neutral-baseline && npm run tokens:verify && npm run manifest:validate && swift build && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs"
+  ]
+}

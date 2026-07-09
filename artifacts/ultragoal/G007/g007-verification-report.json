@@ -1,0 +1,64 @@
+{
+  "goalId": "G007",
+  "title": "Implement Vite React comparison viewer",
+  "status": "passed",
+  "scope": [
+    "Vite React viewer under viewer/",
+    "Startup manifest validation for examples, render params, and valid theme pairs",
+    "Live React original pane using @astryxdesign/core and @astryxdesign/theme-neutral",
+    "Swift PNG pane using generated snapshots from snapshots/out",
+    "Single Neutral light/dark theme pair switch controlling both panes"
+  ],
+  "verification": [
+    {
+      "command": "cd viewer && npm run validate",
+      "result": "passed",
+      "coverage": "Viewer registry, valid pairs, and generated Swift snapshot presence for all manifest examples."
+    },
+    {
+      "command": "cd viewer && npm run build",
+      "result": "passed",
+      "coverage": "Vite production build including live React example imports and Swift PNG asset bundling."
+    },
+    {
+      "command": "npm run tokens:verify",
+      "result": "passed",
+      "coverage": "Token extraction, Swift generation, and fresh original-package token comparison."
+    },
+    {
+      "command": "npm run manifest:validate",
+      "result": "passed",
+      "coverage": "Shared manifest schema, filename contract, and valid theme pair gate."
+    },
+    {
+      "command": "swift build && swift build -c release",
+      "result": "passed",
+      "coverage": "Debug and release Swift package builds."
+    },
+    {
+      "command": "swift test",
+      "result": "passed",
+      "coverage": "Full current package test suite."
+    },
+    {
+      "command": "node scripts/verify-zero-dep.mjs",
+      "result": "passed",
+      "coverage": "Astryft library product zero external dependency guard."
+    }
+  ],
+  "artifacts": [
+    "viewer/package.json",
+    "viewer/package-lock.json",
+    "viewer/vite.config.js",
+    "viewer/index.html",
+    "viewer/src/main.jsx",
+    "viewer/src/manifest.js",
+    "viewer/src/examples.jsx",
+    "viewer/src/styles.css",
+    "viewer/scripts/validate-viewer.mjs"
+  ],
+  "remainingRisks": [
+    "Human visual approval remains pending under G008.",
+    "The viewer validates and builds; manual browser inspection is still part of final approval workflow."
+  ]
+}

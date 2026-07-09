@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-09T07:44:16.404Z",
+  "files": {
+    "snapshots/tokens/tokens.neutral.json": {
+      "sha256": "0068e0e01dd915fdfacc032e84254a920c6fba16cd689a7043ed785323d5ea4c",
+      "bytes": 46332
+    },
+    "snapshots/tokens/generated-values.neutral.json": {
+      "sha256": "addee371b252a350c18484792e2151f99975fda65d19646dbbd60a62386e685a",
+      "bytes": 34278
+    },
+    "snapshots/tokens/raw/theme-neutral.raw.json": {
+      "sha256": "a30270a1853c73d08b5a24250a8fe53120693d4de447c3d404f0f901b163a5de",
+      "bytes": 42090
+    },
+    "Sources/Astryft/Theme/Generated/NeutralTokens.swift": {
+      "sha256": "cd4b04895adf3bf008c7eceee79dc1dd2f819a50111274771c3e81b5623a3236",
+      "bytes": 39325
+    }
+  }
+}

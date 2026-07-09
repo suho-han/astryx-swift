@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "id": "button-primary",
+      "component": "Button",
+      "category": "buttons",
+      "variantTags": ["primary", "md"],
+      "stateTags": ["default"],
+      "supportedPairs": [
+        { "themeVariant": "neutralLight", "scheme": "light" },
+        { "themeVariant": "neutralDark", "scheme": "dark" },
+        { "themeVariant": "stoneLight", "scheme": "light" },
+        { "themeVariant": "stoneDark", "scheme": "dark" },
+        { "themeVariant": "gothicLight", "scheme": "light" },
+        { "themeVariant": "gothicDark", "scheme": "dark" },
+        { "themeVariant": "matchaLight", "scheme": "light" },
+        { "themeVariant": "matchaDark", "scheme": "dark" },
+        { "themeVariant": "y2kLight", "scheme": "light" },
+        { "themeVariant": "y2kDark", "scheme": "dark" },
+        { "themeVariant": "butterLight", "scheme": "light" },
+        { "themeVariant": "butterDark", "scheme": "dark" },
+        { "themeVariant": "chocolateLight", "scheme": "light" },
+        { "themeVariant": "chocolateDark", "scheme": "dark" }
+      ],
+      "expectedSnapshot": "<id>__<themeVariant>__<scheme>.png"
+    },
+    {
+      "id": "badge-warning",
+      "component": "Badge",
+      "category": "content",
+      "variantTags": ["warning"],
+      "stateTags": ["default"],
+      "supportedPairs": [
+        { "themeVariant": "neutralLight", "scheme": "light" },
+        { "themeVariant": "neutralDark", "scheme": "dark" },
+        { "themeVariant": "stoneLight", "scheme": "light" },
+        { "themeVariant": "stoneDark", "scheme": "dark" },
+        { "themeVariant": "gothicLight", "scheme": "light" },
+        { "themeVariant": "gothicDark", "scheme": "dark" },
+        { "themeVariant": "matchaLight", "scheme": "light" },
+        { "themeVariant": "matchaDark", "scheme": "dark" },
+        { "themeVariant": "y2kLight", "scheme": "light" },
+        { "themeVariant": "y2kDark", "scheme": "dark" },
+        { "themeVariant": "butterLight", "scheme": "light" },
+        { "themeVariant": "butterDark", "scheme": "dark" },
+        { "themeVariant": "chocolateLight", "scheme": "light" },
+        { "themeVariant": "chocolateDark", "scheme": "dark" }
+      ],
+      "expectedSnapshot": "<id>__<themeVariant>__<scheme>.png"
+    },
+    {
+      "id": "text-input-error",
+      "component": "TextInput",
+      "category": "forms",
+      "variantTags": ["email", "error"],
+      "stateTags": ["invalid"],
+      "supportedPairs": [
+        { "themeVariant": "neutralLight", "scheme": "light" },
+        { "themeVariant": "neutralDark", "scheme": "dark" },
+        { "themeVariant": "stoneLight", "scheme": "light" },
+        { "themeVariant": "stoneDark", "scheme": "dark" },
+        { "themeVariant": "gothicLight", "scheme": "light" },
+        { "themeVariant": "gothicDark", "scheme": "dark" },
+        { "themeVariant": "matchaLight", "scheme": "light" },
+        { "themeVariant": "matchaDark", "scheme": "dark" },
+        { "themeVariant": "y2kLight", "scheme": "light" },
+        { "themeVariant": "y2kDark", "scheme": "dark" },
+        { "themeVariant": "butterLight", "scheme": "light" },
+        { "themeVariant": "butterDark", "scheme": "dark" },
+        { "themeVariant": "chocolateLight", "scheme": "light" },
+        { "themeVariant": "chocolateDark", "scheme": "dark" }
+      ],
+      "expectedSnapshot": "<id>__<themeVariant>__<scheme>.png"
+    },
+    {
+      "id": "login-card-basic",
+      "component": "LoginCard",
+      "category": "templates",
+      "variantTags": ["card"],
+      "stateTags": ["default"],
+      "supportedPairs": [
+        { "themeVariant": "neutralLight", "scheme": "light" },
+        { "themeVariant": "neutralDark", "scheme": "dark" },
+        { "themeVariant": "stoneLight", "scheme": "light" },
+        { "themeVariant": "stoneDark", "scheme": "dark" },
+        { "themeVariant": "gothicLight", "scheme": "light" },
+        { "themeVariant": "gothicDark", "scheme": "dark" },
+        { "themeVariant": "matchaLight", "scheme": "light" },
+        { "themeVariant": "matchaDark", "scheme": "dark" },
+        { "themeVariant": "y2kLight", "scheme": "light" },
+        { "themeVariant": "y2kDark", "scheme": "dark" },
+        { "themeVariant": "butterLight", "scheme": "light" },
+        { "themeVariant": "butterDark", "scheme": "dark" },
+        { "themeVariant": "chocolateLight", "scheme": "light" },
+        { "themeVariant": "chocolateDark", "scheme": "dark" }
+      ],
+      "expectedSnapshot": "<id>__<themeVariant>__<scheme>.png"
+    }
+  ]
+}

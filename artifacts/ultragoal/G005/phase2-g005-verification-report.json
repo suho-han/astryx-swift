@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G005",
+  "title": "Existing-example snapshot matrix",
+  "status": "passed",
+  "scope": [
+    "Existing Phase-1 examples only were extended to all 14 valid theme/rendering pairs; no new component/template examples were added.",
+    "snapshots/manifest/examples.json references only pairs from snapshots/manifest/theme-pairs.json and keeps the pinned filename contract.",
+    "AstryftSnapshotGen validates unknown/invalid pair references before rendering and rendered deterministic PNGs for every existing example x valid pair."
+  ],
+  "commands": [
+    {
+      "command": "npm run manifest:validate && swift test --filter SnapshotManifestTests && swift run AstryftSnapshotGen",
+      "cwd": ".",
+      "status": "passed",
+      "evidence": "Manifest validation passed; SnapshotManifestTests passed; AstryftSnapshotGen rendered 56 snapshots."
+    },
+    {
+      "command": "node -e <snapshot matrix count check>",
+      "cwd": ".",
+      "status": "passed",
+      "evidence": "Matrix count check returned examples=4, pairs=14, expectedSnapshots=56, actualSnapshots=56, missing=[]."
+    }
+  ],
+  "matrix": {
+    "examples": 4,
+    "validPairs": 14,
+    "expectedSnapshots": 56,
+    "actualSnapshots": 56,
+    "missing": []
+  },
+  "examples": [
+    "button-primary",
+    "badge-warning",
+    "text-input-error",
+    "login-card-basic"
+  ],
+  "notes": [
+    "The failed intermediate shell node snippet was a quoting error after manifest/test/snapshot generation had already passed; the matrix count was rerun separately and passed.",
+    "Invalid pair failure is enforced by both manifest validation and SnapshotGen's Theme.ID/RenderingScheme/Theme.isValidRenderingPair checks."
+  ]
+}

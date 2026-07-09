@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "web-automation-transcript",
+  "tool": "browser",
+  "url": "http://127.0.0.1:4174/",
+  "viewport": {
+    "width": 1400,
+    "height": 1000,
+    "deviceScaleFactor": 1
+  },
+  "actions": [
+    {
+      "timestamp": "2026-07-09T08:32:00.000Z",
+      "type": "open",
+      "selector": "document",
+      "target": "http://127.0.0.1:4174/",
+      "waitUntil": "networkidle2",
+      "result": "Astryft Comparison Viewer loaded."
+    },
+    {
+      "timestamp": "2026-07-09T08:32:01.000Z",
+      "type": "observe",
+      "selector": "body",
+      "target": "page accessibility tree",
+      "result": "Example and Theme pair comboboxes were present; Theme pair listed all 14 valid pairs including stoneLight / light and stoneDark / dark."
+    },
+    {
+      "timestamp": "2026-07-09T08:32:02.000Z",
+      "type": "select",
+      "selector": "select:nth-of-type(2)",
+      "target": "Theme pair",
+      "value": "stoneLight:light",
+      "result": "Viewer selected stoneLight / light."
+    },
+    {
+      "timestamp": "2026-07-09T08:32:03.000Z",
+      "type": "inspect-dom",
+      "selector": ".render-surface, .swift-surface img",
+      "target": ".render-surface and .swift-surface img",
+      "result": {
+        "snapshot": "button-primary__stoneLight__light.png",
+        "theme": "stone",
+        "reactSurfaceAttributes": {
+          "data-astryx-theme": "stone",
+          "data-astryx-media": "light"
+        },
+        "swiftImageAlt": "button-primary Swift snapshot for stoneLight:light",
+        "swiftImageSrc": "/assets/button-primary__stoneLight__light-C7-Y9gxU.png"
+      }
+    },
+    {
+      "timestamp": "2026-07-09T08:32:04.000Z",
+      "type": "screenshot",
+      "selector": "html",
+      "target": "full page",
+      "path": "artifacts/ultragoal/G003/g003-viewer-stone-light.jpg",
+      "result": "Captured non-uniform full-page JPEG screenshot showing React and Swift panes for the Stone pilot pair."
+    }
+  ],
+  "screenshot": {
+    "path": "artifacts/ultragoal/G003/g003-viewer-stone-light.jpg",
+    "nonUniform": true,
+    "description": "Full-page browser screenshot of the Stone pilot pair."
+  },
+  "verdict": "passed"
+}

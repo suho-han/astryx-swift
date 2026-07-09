@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G005",
+  "status": "passed",
+  "blockingFindings": [],
+  "advisoryFindings": [],
+  "filesReviewed": [
+    "snapshots/manifest/examples.json",
+    "snapshots/manifest/examples.schema.json",
+    "snapshots/manifest/theme-pairs.json",
+    "snapshots/manifest/validate-manifest.mjs",
+    "Sources/AstryftSnapshotGen/main.swift",
+    "Tests/AstryftTests/SnapshotManifestTests.swift"
+  ],
+  "checks": [
+    "No new component/template examples were added beyond the four Phase-1 examples.",
+    "Each existing example uses the pinned filename contract and supportedPairs only.",
+    "Supported pairs are generated from the valid pair manifest rather than ad hoc cross-products.",
+    "SnapshotGen validates unknown/invalid pairs before rendering."
+  ],
+  "postCleanerVerification": [
+    "npm run manifest:validate && swift test --filter SnapshotManifestTests && swift run AstryftSnapshotGen",
+    "node -e <snapshot matrix count check>"
+  ]
+}

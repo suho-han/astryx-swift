@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G003",
+  "title": "Neutral plus one non-Neutral pilot checkpoint",
+  "status": "passed",
+  "scope": [
+    "Neutral plus Stone pilot passed the full vertical through exact pins, extraction, codegen, fresh compare, Swift theme assembly, theme-pairs manifest, existing-example snapshots, and viewer activation.",
+    "Implementation is registry-driven and currently exposes all seven resolved themes and 14 valid light/dark pairs, while the G003 pilot evidence explicitly covers Neutral and Stone.",
+    "Post-review fixes restored per-example pair filtering in the viewer, made registry activation helper failures explicit, and removed the stale neutral-only themeVariant enum from examples.schema.json."
+  ],
+  "changedFiles": [
+    "package.json",
+    "viewer/package.json",
+    "viewer/package-lock.json",
+    "snapshots/tokens/gen-theme-model.mjs",
+    "snapshots/manifest/examples.schema.json",
+    "snapshots/manifest/validate-manifest.mjs",
+    "snapshots/manifest/theme-pairs.json",
+    "snapshots/manifest/examples.json",
+    "Sources/Astryft/Theme/Token.swift",
+    "Sources/Astryft/Theme/NeutralTheme.swift",
+    "Sources/AstryftSnapshotGen/main.swift",
+    "viewer/src/manifest.js",
+    "viewer/src/main.jsx",
+    "Tests/AstryftTests/ThemeTests.swift",
+    "Tests/AstryftTests/SnapshotManifestTests.swift",
+    "snapshots/out/*.png"
+  ],
+  "commands": [
+    {
+      "command": "npm run tokens:neutral-baseline && npm run tokens:verify && npm run manifest:validate && swift build && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs",
+      "cwd": ".",
+      "status": "passed",
+      "evidence": "Post-viewer-fix full rerun passed: Neutral baseline, all-theme extract/generate/theme-model/fresh compare, manifest validation, Swift build, 50 XCTest tests, snapshot generation of 56 PNGs, and zero-dependency verifier."
+    },
+    {
+      "command": "npm run manifest:validate && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs",
+      "cwd": ".",
+      "status": "passed",
+      "evidence": "Post-schema-fix rerun passed: manifest validation rejects fixed themeVariant enums, Swift tests passed, snapshot generation rendered 56 PNGs, zero-dependency verifier passed."
+    },
+    {
+      "command": "cd viewer && npm run validate && npm run build",
+      "cwd": "viewer",
+      "status": "passed",
+      "evidence": "Post-schema-fix viewer validation passed for 4 examples and Vite production build succeeded with all 56 snapshot PNG assets."
+    },
+    {
+      "command": "THEME=neutral,stone npm run tokens:verify",
+      "cwd": ".",
+      "status": "passed",
+      "evidence": "Pilot-specific Neutral+Stone extraction/codegen/theme-model generation/fresh compare passed before the final all-theme rerun."
+    },
+    {
+      "command": "node -e \"matrix count check\"",
+      "cwd": ".",
+      "status": "passed",
+      "evidence": "Matrix count check returned examples=4, pairs=14, expected=56, pngs=56, hasStonePilot=true."
+    }
+  ],
+  "pilotPairs": [
+    "neutralLight:light",
+    "neutralDark:dark",
+    "stoneLight:light",
+    "stoneDark:dark"
+  ],
+  "matrix": {
+    "examples": 4,
+    "validPairs": 14,
+    "expectedSnapshots": 56,
+    "actualSnapshots": 56
+  },
+  "reviewFixes": [
+    "viewer/src/main.jsx now constrains active pair selection and disabled options by selectedExample.supportedPairs.",
+    "viewer/src/manifest.js activationAttributesForPair now throws explicit errors for missing theme metadata or malformed activationSelector.",
+    "snapshots/manifest/examples.schema.json now accepts registry-driven themeVariant strings instead of a stale neutral-only enum.",
+    "snapshots/manifest/validate-manifest.mjs and viewer/src/manifest.js now fail if examples.schema.json reintroduces a fixed themeVariant enum."
+  ],
+  "notes": [
+    "Components/templates remain unchanged and deferred per Phase 2 scope; existing Phase-1 examples only were expanded across valid pairs.",
+    "Theme remains the token variant owner; RenderingScheme/ColorScheme remains a rendering hint; no cross-products are valid."
+  ]
+}

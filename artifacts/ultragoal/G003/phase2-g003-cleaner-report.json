@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G003",
+  "status": "passed",
+  "blockingFindings": [],
+  "advisoryFindings": [],
+  "filesReviewed": [
+    "package.json",
+    "viewer/package.json",
+    "snapshots/tokens/gen-theme-model.mjs",
+    "snapshots/manifest/examples.schema.json",
+    "snapshots/manifest/validate-manifest.mjs",
+    "snapshots/manifest/theme-pairs.json",
+    "snapshots/manifest/examples.json",
+    "Sources/Astryft/Theme/Token.swift",
+    "Sources/Astryft/Theme/NeutralTheme.swift",
+    "Sources/AstryftSnapshotGen/main.swift",
+    "viewer/src/manifest.js",
+    "viewer/src/main.jsx",
+    "Tests/AstryftTests/ThemeTests.swift",
+    "Tests/AstryftTests/SnapshotManifestTests.swift"
+  ],
+  "checks": [
+    "No TODO/FIXME/stub/placeholder markers in touched source files.",
+    "No manual-token fallback path was introduced.",
+    "Registry-driven code generation avoids duplicated per-theme hand edits for the Swift theme model and theme-pairs manifest.",
+    "Examples schema no longer hardcodes Neutral-only supported theme variants.",
+    "Manifest and viewer validators fail if the schema reintroduces a fixed themeVariant enum.",
+    "Viewer activation is derived from themes.json metadata instead of a hardcoded Neutral data attribute.",
+    "Activation metadata failures now throw explicitly instead of falling back silently.",
+    "Viewer pair options are constrained by selectedExample.supportedPairs.",
+    "Snapshot generator keeps invalid pair validation before rendering and now resolves all generated Theme.ID cases."
+  ],
+  "rerunRequired": true,
+  "postCleanerVerification": [
+    "npm run tokens:neutral-baseline && npm run tokens:verify && npm run manifest:validate && swift build && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs",
+    "npm run manifest:validate && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs",
+    "cd viewer && npm run validate && npm run build",
+    "THEME=neutral,stone npm run tokens:verify"
+  ]
+}

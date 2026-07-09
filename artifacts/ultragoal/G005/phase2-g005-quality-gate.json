@@ -1,0 +1,171 @@
+{
+  "architectReview": {
+    "architectureStatus": "CLEAR",
+    "productStatus": "CLEAR",
+    "codeStatus": "CLEAR",
+    "recommendation": "APPROVE",
+    "evidence": "Architect review agent://22-G003ArchitectSchemaFinal approved the snapshot manifest and validation architecture that satisfies G005. It confirmed examples.schema.json is registry-compatible, examples.json contains the four existing Phase-1 examples each declaring the 14-pair matrix, theme-pairs.json contains exactly 14 registry pairs, and SnapshotGen validates each example pair against Theme.isValidRenderingPair before rendering. No blockers remained.",
+    "commands": [
+      "agent://22-G003ArchitectSchemaFinal",
+      "Read-only review of examples schema/manifest, theme-pairs, SnapshotGen, viewer validation, and evidence artifacts"
+    ],
+    "blockers": []
+  },
+  "executorQa": {
+    "status": "passed",
+    "e2eStatus": "passed",
+    "redTeamStatus": "passed",
+    "evidence": "Executor QA/red-team agent://23-G003ExecutorQASchemaFinal passed for the snapshot matrix surface. Leader verification passed: manifest validation, focused SnapshotManifestTests, SnapshotGen rendered 56 PNGs, and a matrix-count script verified 4 examples x 14 pairs with no missing files. Red-team coverage verified invalid cross-products, missing snapshots, and stale schema enum hazards.",
+    "e2eCommands": [
+      "npm run manifest:validate && swift test --filter SnapshotManifestTests && swift run AstryftSnapshotGen",
+      "node -e <snapshot matrix count check>"
+    ],
+    "redTeamCommands": [
+      "agent://23-G003ExecutorQASchemaFinal",
+      "Read-only adversarial inspection for invalid cross-products, missing snapshots, and stale schema enum"
+    ],
+    "artifactRefs": [
+      {
+        "id": "g005-verification-report",
+        "kind": "package-test-report",
+        "path": "artifacts/ultragoal/G005/phase2-g005-verification-report.json",
+        "description": "G005 manifest, SnapshotManifestTests, SnapshotGen, and matrix-count evidence."
+      },
+      {
+        "id": "g005-cleaner-report",
+        "kind": "test-report",
+        "path": "artifacts/ultragoal/G005/phase2-g005-cleaner-report.json",
+        "description": "G005 cleaner sweep with zero blocking/advisory findings."
+      },
+      {
+        "id": "g003-snapshot-matrix-report",
+        "kind": "test-report",
+        "path": "artifacts/ultragoal/G003/g003-snapshot-matrix-report.json",
+        "description": "Snapshot matrix report proving 56 generated PNG files for 4 existing examples x 14 valid pairs."
+      }
+    ],
+    "contractCoverage": [
+      {
+        "id": "CC-001",
+        "contractRef": "G005 existing examples only",
+        "obligation": "Extend existing Phase-1 examples only and do not add new component/template examples.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-001"],
+        "adversarialCaseRefs": ["AC-001"]
+      },
+      {
+        "id": "CC-002",
+        "contractRef": "G005 valid pairs and filename contract",
+        "obligation": "Every example supportedPair references the valid pair table and uses the pinned filename contract.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-002", "SE-003"],
+        "adversarialCaseRefs": ["AC-002"]
+      },
+      {
+        "id": "CC-003",
+        "contractRef": "G005 SnapshotGen matrix",
+        "obligation": "swift run AstryftSnapshotGen emits one deterministic PNG for every existing example x supported valid pair.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-004", "SE-005"],
+        "adversarialCaseRefs": ["AC-003"]
+      },
+      {
+        "id": "CC-004",
+        "contractRef": "G005 invalid pair failure",
+        "obligation": "Invalid pair references fail visibly before rendering.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-002", "SE-006"],
+        "adversarialCaseRefs": ["AC-002"]
+      }
+    ],
+    "surfaceEvidence": [
+      {
+        "id": "SE-001",
+        "contractRef": "G005 existing examples only",
+        "surface": "package",
+        "invocation": "Read examples.json and verification report: examples are button-primary, badge-warning, text-input-error, login-card-basic only.",
+        "verdict": "passed",
+        "artifactRefs": ["g005-verification-report"]
+      },
+      {
+        "id": "SE-002",
+        "contractRef": "G005 manifest validation",
+        "surface": "package",
+        "invocation": "npm run manifest:validate",
+        "verdict": "passed",
+        "artifactRefs": ["g005-verification-report"]
+      },
+      {
+        "id": "SE-003",
+        "contractRef": "G005 SnapshotManifestTests",
+        "surface": "package",
+        "invocation": "swift test --filter SnapshotManifestTests",
+        "verdict": "passed",
+        "artifactRefs": ["g005-verification-report"]
+      },
+      {
+        "id": "SE-004",
+        "contractRef": "G005 snapshot generation",
+        "surface": "package",
+        "invocation": "swift run AstryftSnapshotGen",
+        "verdict": "passed",
+        "artifactRefs": ["g005-verification-report", "g003-snapshot-matrix-report"]
+      },
+      {
+        "id": "SE-005",
+        "contractRef": "G005 matrix count",
+        "surface": "package",
+        "invocation": "node -e <snapshot matrix count check>",
+        "verdict": "passed",
+        "artifactRefs": ["g005-verification-report", "g003-snapshot-matrix-report"]
+      },
+      {
+        "id": "SE-006",
+        "contractRef": "G005 invalid pair checks",
+        "surface": "package",
+        "invocation": "SnapshotGen source validates Theme.ID, RenderingScheme, and Theme.isValidRenderingPair before rendering; reviewed by agent://23-G003ExecutorQASchemaFinal.",
+        "verdict": "passed",
+        "artifactRefs": ["g005-verification-report"]
+      }
+    ],
+    "adversarialCases": [
+      {
+        "id": "AC-001",
+        "contractRef": "G005 no new examples",
+        "scenario": "A new component/template example is added during themes-only Phase 2.",
+        "expectedBehavior": "Verification detects more than the approved four examples and blocks the checkpoint.",
+        "verdict": "passed",
+        "artifactRefs": ["g005-verification-report"]
+      },
+      {
+        "id": "AC-002",
+        "contractRef": "G005 invalid pair reference",
+        "scenario": "An example references stoneLight/dark or an unknown pair.",
+        "expectedBehavior": "Manifest validation and SnapshotGen validation reject the pair before rendering.",
+        "verdict": "passed",
+        "artifactRefs": ["g005-verification-report"]
+      },
+      {
+        "id": "AC-003",
+        "contractRef": "G005 missing snapshot",
+        "scenario": "A supported example/pair is missing a generated PNG.",
+        "expectedBehavior": "Matrix count and viewer validation fail because expectedSnapshots and actual files diverge.",
+        "verdict": "passed",
+        "artifactRefs": ["g005-verification-report", "g003-snapshot-matrix-report"]
+      }
+    ],
+    "blockers": []
+  },
+  "iteration": {
+    "status": "passed",
+    "evidence": "G005 cleaner found no blocking/advisory findings. Post-cleaner verification passed: manifest validation, SnapshotManifestTests, SnapshotGen rendering 56 files, and matrix-count check. Architect and executor QA reviews had no blockers for the snapshot matrix contract.",
+    "fullRerun": true,
+    "rerunCommands": [
+      "npm run manifest:validate && swift test --filter SnapshotManifestTests && swift run AstryftSnapshotGen",
+      "node -e <snapshot matrix count check>",
+      "agent://22-G003ArchitectSchemaFinal",
+      "agent://23-G003ExecutorQASchemaFinal"
+    ],
+    "blockers": []
+  }
+}

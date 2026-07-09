@@ -1,0 +1,185 @@
+{
+  "architectReview": {
+    "architectureStatus": "CLEAR",
+    "productStatus": "CLEAR",
+    "codeStatus": "CLEAR",
+    "recommendation": "APPROVE",
+    "evidence": "Architect review agent://22-G003ArchitectSchemaFinal approved the metadata-driven viewer architecture after fixes. It confirmed viewer/src/main.jsx constrains activePair to selectedExample.supportedPairs and disables unsupported options; viewer/src/manifest.js derives activation attributes from themes.json activationSelector and throws explicit metadata errors; validators reject stale fixed schema enums; and theme-pairs/examples are coherent across 14 registry pairs. No blockers remained.",
+    "commands": [
+      "agent://22-G003ArchitectSchemaFinal",
+      "Read-only review of viewer/src/manifest.js, viewer/src/main.jsx, theme registry, theme-pairs manifest, examples manifest/schema, and evidence artifacts"
+    ],
+    "blockers": []
+  },
+  "executorQa": {
+    "status": "passed",
+    "e2eStatus": "passed",
+    "redTeamStatus": "passed",
+    "evidence": "Executor QA/red-team agent://23-G003ExecutorQASchemaFinal passed the viewer metadata surface. Leader verification passed: cd viewer && npm run validate && npm run build. Browser automation loaded the built viewer, selected stoneLight/light, verified data-astryx-theme=stone and data-astryx-media=light on the React surface, verified the Swift image src/alt points to button-primary__stoneLight__light, and captured a non-uniform JPEG screenshot.",
+    "e2eCommands": [
+      "cd viewer && npm run validate && npm run build",
+      "browser automation transcript artifacts/ultragoal/G003/g003-viewer-stone-light-transcript.json"
+    ],
+    "redTeamCommands": [
+      "agent://23-G003ExecutorQASchemaFinal",
+      "Read-only adversarial inspection for registry activation mismatch, invalid pairs, missing snapshots, stale schema enum, and unsupported viewer pair selection"
+    ],
+    "artifactRefs": [
+      {
+        "id": "g006-verification-report",
+        "kind": "package-test-report",
+        "path": "artifacts/ultragoal/G006/phase2-g006-verification-report.json",
+        "description": "G006 viewer validation/build and browser evidence summary."
+      },
+      {
+        "id": "g006-cleaner-report",
+        "kind": "test-report",
+        "path": "artifacts/ultragoal/G006/phase2-g006-cleaner-report.json",
+        "description": "G006 cleaner sweep with zero blocking/advisory findings."
+      },
+      {
+        "id": "g006-viewer-transcript",
+        "kind": "web-automation-transcript",
+        "path": "artifacts/ultragoal/G003/g003-viewer-stone-light-transcript.json",
+        "description": "Browser automation transcript for the built viewer selecting the Stone pilot pair and inspecting DOM activation/snapshot state."
+      },
+      {
+        "id": "g006-viewer-screenshot",
+        "kind": "web-screenshot",
+        "path": "artifacts/ultragoal/G003/g003-viewer-stone-light.jpg",
+        "description": "Non-uniform browser JPEG screenshot of the Stone pilot pair in the React-vs-Swift viewer."
+      }
+    ],
+    "contractCoverage": [
+      {
+        "id": "CC-001",
+        "contractRef": "G006 theme CSS loading",
+        "obligation": "Viewer package/config/source load every registered theme CSS package needed for live React rendering.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-001", "SE-002"],
+        "adversarialCaseRefs": ["AC-001"]
+      },
+      {
+        "id": "CC-002",
+        "contractRef": "G006 metadata-driven activation",
+        "obligation": "React pane activation is derived from themes.json metadata, not hardcoded Neutral activation.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-003", "SE-004"],
+        "adversarialCaseRefs": ["AC-001", "AC-002"]
+      },
+      {
+        "id": "CC-003",
+        "contractRef": "G006 valid pair selection and Swift PNG lookup",
+        "obligation": "Theme switch enumerates valid pairs only, respects selected example support, and selects the matching Swift PNG.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-004", "SE-005"],
+        "adversarialCaseRefs": ["AC-003", "AC-004"]
+      },
+      {
+        "id": "CC-004",
+        "contractRef": "G006 visible failure modes",
+        "obligation": "Bad metadata, invalid pairs, schema mismatch, and missing Swift PNGs fail visibly.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-003", "SE-006"],
+        "adversarialCaseRefs": ["AC-001", "AC-003", "AC-004"]
+      }
+    ],
+    "surfaceEvidence": [
+      {
+        "id": "SE-001",
+        "contractRef": "G006 theme CSS loading",
+        "surface": "web",
+        "invocation": "viewer/src/main.jsx imports @astryxdesign/theme-neutral/stone/gothic/matcha/y2k/butter/chocolate theme.css files and viewer build succeeded.",
+        "verdict": "passed",
+        "artifactRefs": ["g006-verification-report", "g006-viewer-transcript", "g006-viewer-screenshot"]
+      },
+      {
+        "id": "SE-002",
+        "contractRef": "G006 viewer build",
+        "surface": "web",
+        "invocation": "cd viewer && npm run validate && npm run build",
+        "verdict": "passed",
+        "artifactRefs": ["g006-verification-report", "g006-viewer-transcript", "g006-viewer-screenshot"]
+      },
+      {
+        "id": "SE-003",
+        "contractRef": "G006 metadata validation",
+        "surface": "web",
+        "invocation": "validateViewerManifest validates registry fields, activationSelector format, activationScope, snapshotSuffix alignment, theme-pairs, schema enum guard, and example pairs.",
+        "verdict": "passed",
+        "artifactRefs": ["g006-verification-report", "g006-viewer-transcript", "g006-viewer-screenshot"]
+      },
+      {
+        "id": "SE-004",
+        "contractRef": "G006 live Stone activation",
+        "surface": "web",
+        "invocation": "Browser automation selected stoneLight/light and inspected React surface attributes plus Swift image src/alt.",
+        "verdict": "passed",
+        "artifactRefs": ["g006-viewer-transcript", "g006-viewer-screenshot"]
+      },
+      {
+        "id": "SE-005",
+        "contractRef": "G006 pair filtering",
+        "surface": "web",
+        "invocation": "viewer/src/main.jsx activePair clamps to selectedExample.supportedPairs and disables unsupported options; reviewed by agent://23-G003ExecutorQASchemaFinal.",
+        "verdict": "passed",
+        "artifactRefs": ["g006-verification-report", "g006-viewer-transcript", "g006-viewer-screenshot"]
+      },
+      {
+        "id": "SE-006",
+        "contractRef": "G006 missing snapshot UI",
+        "surface": "web",
+        "invocation": "viewer/src/main.jsx keeps MissingSnapshot visible surface for absent PNG URLs; reviewed by agent://23-G003ExecutorQASchemaFinal.",
+        "verdict": "passed",
+        "artifactRefs": ["g006-verification-report", "g006-viewer-transcript", "g006-viewer-screenshot"]
+      }
+    ],
+    "adversarialCases": [
+      {
+        "id": "AC-001",
+        "contractRef": "G006 registry activation mismatch",
+        "scenario": "A pair has missing theme registry metadata or malformed activationSelector.",
+        "expectedBehavior": "Viewer validation reports malformed metadata and activationAttributesForPair throws explicitly instead of using Neutral fallback.",
+        "verdict": "passed",
+        "artifactRefs": ["g006-verification-report", "g006-viewer-transcript"]
+      },
+      {
+        "id": "AC-002",
+        "contractRef": "G006 hardcoded Neutral activation",
+        "scenario": "Selecting stoneLight/light leaves React pane on data-astryx-theme=neutral.",
+        "expectedBehavior": "Browser automation observes data-astryx-theme=stone and data-astryx-media=light.",
+        "verdict": "passed",
+        "artifactRefs": ["g006-viewer-transcript", "g006-viewer-screenshot"]
+      },
+      {
+        "id": "AC-003",
+        "contractRef": "G006 invalid pair or stale schema",
+        "scenario": "theme-pairs/examples/schema drift from registry or reintroduce stale fixed themeVariant enum.",
+        "expectedBehavior": "validateViewerManifest returns ok=false and App renders a fatal Manifest validation failed panel listing errors.",
+        "verdict": "passed",
+        "artifactRefs": ["g006-verification-report"]
+      },
+      {
+        "id": "AC-004",
+        "contractRef": "G006 missing Swift PNG",
+        "scenario": "A computed Swift PNG URL is absent from imported snapshot assets.",
+        "expectedBehavior": "Viewer renders the MissingSnapshot message with the expected file name instead of silently displaying the wrong snapshot.",
+        "verdict": "passed",
+        "artifactRefs": ["g006-verification-report"]
+      }
+    ],
+    "blockers": []
+  },
+  "iteration": {
+    "status": "passed",
+    "evidence": "G006 cleaner found no blocking/advisory findings. Post-cleaner verification passed: viewer validate/build and browser automation on the built viewer. Architect and executor QA reviews had no blockers for metadata-driven activation, pair filtering, and visible failure modes.",
+    "fullRerun": true,
+    "rerunCommands": [
+      "cd viewer && npm run validate && npm run build",
+      "browser automation transcript artifacts/ultragoal/G003/g003-viewer-stone-light-transcript.json",
+      "agent://22-G003ArchitectSchemaFinal",
+      "agent://23-G003ExecutorQASchemaFinal"
+    ],
+    "blockers": []
+  }
+}

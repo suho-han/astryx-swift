@@ -1,0 +1,50 @@
+# SwiftPM and build artifacts
+.build/
+.swiftpm/
+Package.resolved
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+*.xcuserstate
+*.xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+viewer/dist/
+
+# GJC runtime and local MCP/session state
+.gjc/
+
+# Generated snapshots
+snapshots/out/*
+!snapshots/out/.gitkeep
+snapshot-output/
+GeneratedSnapshots/
+Snapshots/Generated/
+
+# Local editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.codegraph

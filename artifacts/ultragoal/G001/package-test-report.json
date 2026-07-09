@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "kind": "package-test-report",
+  "goalId": "G001",
+  "title": "Scaffold Astryft repo and zero-dependency Swift package",
+  "generatedAt": "2026-07-05T16:48:26Z",
+  "commands": [
+    {
+      "command": ["swift", "build"],
+      "cwd": ".",
+      "status": "passed",
+      "summary": "Debug build completed successfully."
+    },
+    {
+      "command": ["swift", "build", "-c", "release"],
+      "cwd": ".",
+      "status": "passed",
+      "summary": "Release build completed successfully."
+    },
+    {
+      "command": ["swift", "test"],
+      "cwd": ".",
+      "status": "passed",
+      "summary": "AstryftTests ran 1 XCTest with 0 failures; Swift Testing runner reported 0 suites and passed."
+    },
+    {
+      "command": ["node", "scripts/verify-zero-dep.mjs"],
+      "cwd": ".",
+      "status": "passed",
+      "summary": "Zero-dependency verification passed."
+    }
+  ],
+  "reviewEvidence": {
+    "architectReviews": [
+      "agent://12-SwiftPkgReviewRerun",
+      "agent://9-RepoConfigReview",
+      "agent://10-DocsContextReview"
+    ],
+    "executorQa": "agent://13-G001QaRedTeamRerun",
+    "cleanupSummary": "AI slop cleanup sweep found no blocking fake fallback, placeholder, overclaim, dead code, dependency-boundary, or scaffold-directory issue after the snapshots/out and extractor scaffold fixes."
+  }
+}

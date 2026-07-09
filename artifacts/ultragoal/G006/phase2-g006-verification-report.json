@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G006",
+  "title": "Metadata-driven viewer",
+  "status": "passed",
+  "scope": [
+    "Viewer loads all registered theme CSS packages and root dependencies include all six new theme packages.",
+    "Theme pair selector enumerates valid pairs from snapshots/manifest/theme-pairs.json and applies React CSS activation from snapshots/tokens/themes.json metadata.",
+    "Hardcoded Neutral render-surface activation was removed; selected stoneLight/light sets data-astryx-theme=stone and data-astryx-media=light.",
+    "Bad metadata and stale schema variants fail visibly through validateViewerManifest; missing Swift PNGs still render the MissingSnapshot surface."
+  ],
+  "commands": [
+    {
+      "command": "cd viewer && npm run validate && npm run build",
+      "cwd": "viewer",
+      "status": "passed",
+      "evidence": "Viewer validation passed for 4 examples and Vite production build succeeded with all 56 snapshot PNG assets."
+    },
+    {
+      "command": "browser automation on built viewer",
+      "cwd": ".",
+      "status": "passed",
+      "evidence": "Built viewer loaded, Theme pair stoneLight/light selected, React surface had data-astryx-theme=stone and data-astryx-media=light, and Swift image src/alt matched button-primary__stoneLight__light."
+    }
+  ],
+  "artifacts": [
+    "artifacts/ultragoal/G003/g003-viewer-stone-light-transcript.json",
+    "artifacts/ultragoal/G003/g003-viewer-stone-light.jpg"
+  ],
+  "notes": [
+    "The browser evidence artifact was first captured during the G003 pilot and remains current for G006 because the same built viewer assets and source are used after the final G006 validation/build rerun.",
+    "The viewer still shows only the existing Phase-1 examples per Phase 2 scope."
+  ]
+}

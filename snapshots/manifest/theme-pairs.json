@@ -1,0 +1,89 @@
+{
+  "pairs": [
+    {
+      "id": "neutral-light",
+      "renderingScheme": "light",
+      "snapshotSuffix": "neutralLight",
+      "theme": "neutralLight"
+    },
+    {
+      "id": "neutral-dark",
+      "renderingScheme": "dark",
+      "snapshotSuffix": "neutralDark",
+      "theme": "neutralDark"
+    },
+    {
+      "id": "stone-light",
+      "renderingScheme": "light",
+      "snapshotSuffix": "stoneLight",
+      "theme": "stoneLight"
+    },
+    {
+      "id": "stone-dark",
+      "renderingScheme": "dark",
+      "snapshotSuffix": "stoneDark",
+      "theme": "stoneDark"
+    },
+    {
+      "id": "gothic-light",
+      "renderingScheme": "light",
+      "snapshotSuffix": "gothicLight",
+      "theme": "gothicLight"
+    },
+    {
+      "id": "gothic-dark",
+      "renderingScheme": "dark",
+      "snapshotSuffix": "gothicDark",
+      "theme": "gothicDark"
+    },
+    {
+      "id": "matcha-light",
+      "renderingScheme": "light",
+      "snapshotSuffix": "matchaLight",
+      "theme": "matchaLight"
+    },
+    {
+      "id": "matcha-dark",
+      "renderingScheme": "dark",
+      "snapshotSuffix": "matchaDark",
+      "theme": "matchaDark"
+    },
+    {
+      "id": "y2k-light",
+      "renderingScheme": "light",
+      "snapshotSuffix": "y2kLight",
+      "theme": "y2kLight"
+    },
+    {
+      "id": "y2k-dark",
+      "renderingScheme": "dark",
+      "snapshotSuffix": "y2kDark",
+      "theme": "y2kDark"
+    },
+    {
+      "id": "butter-light",
+      "renderingScheme": "light",
+      "snapshotSuffix": "butterLight",
+      "theme": "butterLight"
+    },
+    {
+      "id": "butter-dark",
+      "renderingScheme": "dark",
+      "snapshotSuffix": "butterDark",
+      "theme": "butterDark"
+    },
+    {
+      "id": "chocolate-light",
+      "renderingScheme": "light",
+      "snapshotSuffix": "chocolateLight",
+      "theme": "chocolateLight"
+    },
+    {
+      "id": "chocolate-dark",
+      "renderingScheme": "dark",
+      "snapshotSuffix": "chocolateDark",
+      "theme": "chocolateDark"
+    }
+  ],
+  "schemaVersion": 1
+}

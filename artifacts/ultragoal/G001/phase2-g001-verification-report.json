@@ -1,0 +1,74 @@
+{
+  "goalId": "G001",
+  "title": "Theme package resolution and registry",
+  "status": "quality-gate-evidence-collecting",
+  "scope": [
+    "Resolved and pinned @astryxdesign theme packages for Stone, Gothic, Matcha, Y2K, Butter, and Chocolate at 0.1.3",
+    "Preserved @astryxdesign/core and @astryxdesign/theme-neutral at 0.1.3",
+    "Added snapshots/tokens/themes.json registry for Neutral plus six new themes with viewer activation metadata",
+    "Verified each registry cssImportPath resolves to an installed theme.css entrypoint"
+  ],
+  "changedFiles": [
+    "package.json",
+    "package-lock.json",
+    "astryx-pins.json",
+    "snapshots/tokens/themes.json",
+    "artifacts/ultragoal/G001/phase2-g001-verification-report.json",
+    "artifacts/ultragoal/G001/phase2-g001-cleaner-report.md",
+    "PROJECT_CONTEXT/status.md"
+  ],
+  "packageResolution": {
+    "@astryxdesign/theme-stone": "0.1.3",
+    "@astryxdesign/theme-gothic": "0.1.3",
+    "@astryxdesign/theme-matcha": "0.1.3",
+    "@astryxdesign/theme-y2k": "0.1.3",
+    "@astryxdesign/theme-butter": "0.1.3",
+    "@astryxdesign/theme-chocolate": "0.1.3"
+  },
+  "verification": [
+    {
+      "command": "npm view @astryxdesign/theme-<name>@0.1.3 name version peerDependencies exports --json",
+      "result": "passed",
+      "coverage": "Confirmed all six requested theme packages exist at 0.1.3, peer @astryxdesign/core@0.1.3, and export ./theme.css."
+    },
+    {
+      "command": "npm install --save-dev --save-exact @astryxdesign/theme-stone@0.1.3 @astryxdesign/theme-gothic@0.1.3 @astryxdesign/theme-matcha@0.1.3 @astryxdesign/theme-y2k@0.1.3 @astryxdesign/theme-butter@0.1.3 @astryxdesign/theme-chocolate@0.1.3",
+      "result": "passed",
+      "coverage": "Updated package.json and package-lock.json with exact devDependency pins."
+    },
+    {
+      "command": "npm ci",
+      "result": "passed",
+      "coverage": "Reproduced dependency install from package-lock.json."
+    },
+    {
+      "command": "node registry validation script resolving each cssImportPath",
+      "result": "passed",
+      "coverage": "Resolved all seven theme.css entrypoints from snapshots/tokens/themes.json and verified installed package name/version match registry."
+    },
+    {
+      "command": "npm run tokens:verify",
+      "result": "passed",
+      "coverage": "Existing Neutral token extraction/generation/fresh compare gate still passes after dependency changes."
+    },
+    {
+      "command": "node scripts/verify-zero-dep.mjs",
+      "result": "passed",
+      "coverage": "Astryft library product still has zero external runtime dependencies."
+    },
+    {
+      "command": "AI SLOP CLEANUP REPORT — Phase 2 G001",
+      "result": "passed",
+      "coverage": "Changed-file cleanup sweep found no blocking findings; report stored at artifacts/ultragoal/G001/phase2-g001-cleaner-report.md."
+    },
+    {
+      "command": "post-cleaner rerun: npm ci && registry validation && npm run tokens:verify && node scripts/verify-zero-dep.mjs",
+      "result": "passed",
+      "coverage": "Re-ran the focused G001 verification gate after cleaner sweep on the frozen change set."
+    }
+  ],
+  "remainingRisks": [
+    "G002 must generalize the token pipeline to consume themes.json; current token scripts are still Neutral-specific by design.",
+    "G003 must prove the first non-Neutral full vertical before bulk scale-out."
+  ]
+}

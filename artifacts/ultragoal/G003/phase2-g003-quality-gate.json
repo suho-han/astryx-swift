@@ -1,0 +1,213 @@
+{
+  "architectReview": {
+    "architectureStatus": "CLEAR",
+    "productStatus": "CLEAR",
+    "codeStatus": "CLEAR",
+    "recommendation": "APPROVE",
+    "evidence": "Final architect review agent://22-G003ArchitectSchemaFinal approved G003 after the schema blocker fix. The review confirmed examples.schema.json no longer hardcodes a Neutral-only themeVariant enum; root and viewer validators reject a fixed themeVariant enum; themes.json, theme-pairs.json, Token.swift, NeutralTheme.swift, SnapshotGen validation, examples.json, and viewer activation are coherent across the 14 valid registry pairs. Prior advisories were resolved: viewer pair selection is constrained by selectedExample.supportedPairs and activationAttributesForPair throws explicit metadata errors instead of silently falling back.",
+    "commands": [
+      "agent://22-G003ArchitectSchemaFinal",
+      "Read-only review of snapshots/manifest/examples.schema.json, snapshots/manifest/validate-manifest.mjs, viewer/src/manifest.js, viewer/src/main.jsx, Sources/AstryftSnapshotGen/main.swift, theme-pairs/examples manifests, and G003 evidence artifacts"
+    ],
+    "blockers": []
+  },
+  "executorQa": {
+    "status": "passed",
+    "e2eStatus": "passed",
+    "redTeamStatus": "passed",
+    "evidence": "Executor QA/red-team agent://23-G003ExecutorQASchemaFinal passed. QA verified stale schema enum removal and guards, registry-derived valid pair enforcement, 56 expected snapshots for 4 examples x 14 pairs, explicit registry activation errors, viewer supported-pair filtering, and recorded post-fix command evidence. Browser automation additionally loaded the built viewer, selected stoneLight/light, verified the React pane data-astryx-theme=stone and data-astryx-media=light, verified the Swift image points at button-primary__stoneLight__light, and captured a non-uniform screenshot.",
+    "e2eCommands": [
+      "npm run tokens:neutral-baseline && npm run tokens:verify && npm run manifest:validate && swift build && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs",
+      "npm run manifest:validate && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs",
+      "cd viewer && npm run validate && npm run build",
+      "THEME=neutral,stone npm run tokens:verify",
+      "browser automation transcript artifacts/ultragoal/G003/g003-viewer-stone-light-transcript.json"
+    ],
+    "redTeamCommands": [
+      "agent://23-G003ExecutorQASchemaFinal",
+      "Read-only adversarial inspection for stale schema enum, invalid cross-products, missing snapshots, registry activation mismatch, and viewer pair filtering"
+    ],
+    "artifactRefs": [
+      {
+        "id": "g003-verification-report",
+        "kind": "package-test-report",
+        "path": "artifacts/ultragoal/G003/phase2-g003-verification-report.json",
+        "description": "G003 post-fix verification report with command evidence, pilot pairs, matrix counts, and review fixes."
+      },
+      {
+        "id": "g003-cleaner-report",
+        "kind": "test-report",
+        "path": "artifacts/ultragoal/G003/phase2-g003-cleaner-report.json",
+        "description": "Changed-file cleaner sweep with zero blocking/advisory findings and required rerun evidence."
+      },
+      {
+        "id": "g003-viewer-transcript",
+        "kind": "web-automation-transcript",
+        "path": "artifacts/ultragoal/G003/g003-viewer-stone-light-transcript.json",
+        "description": "Browser automation transcript for the built viewer selecting the Stone pilot pair and inspecting DOM activation/snapshot state."
+      },
+      {
+        "id": "g003-viewer-screenshot",
+        "kind": "web-screenshot",
+        "path": "artifacts/ultragoal/G003/g003-viewer-stone-light.jpg",
+        "description": "Non-uniform browser JPEG screenshot of the Stone pilot pair in the React-vs-Swift viewer."
+      },
+      {
+        "id": "g003-snapshot-matrix-report",
+        "kind": "test-report",
+        "path": "artifacts/ultragoal/G003/g003-snapshot-matrix-report.json",
+        "description": "Snapshot matrix report proving 56 generated PNG files for 4 existing examples x 14 valid theme/rendering pairs."
+      }
+    ],
+    "contractCoverage": [
+      {
+        "id": "CC-001",
+        "contractRef": "G003 Neutral+Stone pilot vertical",
+        "obligation": "Neutral plus Stone must pass pin, extract, codegen, fresh compare, Swift theme assembly, theme-pairs, snapshots, and viewer activation.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-001", "SE-002", "SE-003", "SE-004"],
+        "adversarialCaseRefs": ["AC-001", "AC-002", "AC-004"]
+      },
+      {
+        "id": "CC-002",
+        "contractRef": "Valid pair ownership",
+        "obligation": "Theme owns token variant; RenderingScheme/ColorScheme is a rendering hint; only registry light/light and dark/dark pairs are valid.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-002", "SE-005"],
+        "adversarialCaseRefs": ["AC-001"]
+      },
+      {
+        "id": "CC-003",
+        "contractRef": "Schema and manifest coherence",
+        "obligation": "examples.schema.json, theme-pairs.json, examples.json, manifest validators, and SnapshotGen validation must be mutually consistent for registry-driven variants.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-005", "SE-006"],
+        "adversarialCaseRefs": ["AC-003"]
+      },
+      {
+        "id": "CC-004",
+        "contractRef": "Viewer live surface",
+        "obligation": "Selecting a Stone pair updates the React activation metadata and Swift PNG lookup without hidden Neutral fallback.",
+        "status": "covered",
+        "surfaceEvidenceRefs": ["SE-004", "SE-007"],
+        "adversarialCaseRefs": ["AC-004", "AC-005"]
+      }
+    ],
+    "surfaceEvidence": [
+      {
+        "id": "SE-001",
+        "contractRef": "Token pipeline pilot verification",
+        "surface": "package",
+        "invocation": "THEME=neutral,stone npm run tokens:verify plus all-theme tokens:verify recorded in phase2-g003-verification-report.json",
+        "verdict": "passed",
+        "artifactRefs": ["g003-verification-report"]
+      },
+      {
+        "id": "SE-002",
+        "contractRef": "Swift theme assembly and pair validation",
+        "surface": "package",
+        "invocation": "swift build && swift test and SnapshotManifestTests/ThemeTests recorded in phase2-g003-verification-report.json",
+        "verdict": "passed",
+        "artifactRefs": ["g003-verification-report"]
+      },
+      {
+        "id": "SE-003",
+        "contractRef": "Snapshot matrix generation",
+        "surface": "package",
+        "invocation": "swift run AstryftSnapshotGen rendered 56 snapshots; matrix count check confirmed 4 examples x 14 pairs and Stone pilot files",
+        "verdict": "passed",
+        "artifactRefs": ["g003-verification-report", "g003-snapshot-matrix-report"]
+      },
+      {
+        "id": "SE-004",
+        "contractRef": "Viewer validation/build",
+        "surface": "web",
+        "invocation": "cd viewer && npm run validate && npm run build; built viewer served locally and exercised with browser automation selecting stoneLight/light",
+        "verdict": "passed",
+        "artifactRefs": ["g003-verification-report", "g003-viewer-transcript", "g003-viewer-screenshot"]
+      },
+      {
+        "id": "SE-005",
+        "contractRef": "Invalid pair rejection",
+        "surface": "package",
+        "invocation": "Manifest validator and SnapshotGen source inspected by agent://23-G003ExecutorQASchemaFinal; both reject non-registry/cross-product pairs before render/use",
+        "verdict": "passed",
+        "artifactRefs": ["g003-verification-report"]
+      },
+      {
+        "id": "SE-006",
+        "contractRef": "Schema stale enum guard",
+        "surface": "package",
+        "invocation": "npm run manifest:validate passed after schema fix; validators reject reintroduced fixed supportedPairs.themeVariant enum",
+        "verdict": "passed",
+        "artifactRefs": ["g003-verification-report"]
+      },
+      {
+        "id": "SE-007",
+        "contractRef": "Live Stone React activation",
+        "surface": "web",
+        "invocation": "Browser automation selected Theme pair stoneLight / light and inspected .render-surface attributes",
+        "verdict": "passed",
+        "artifactRefs": ["g003-viewer-transcript", "g003-viewer-screenshot"]
+      }
+    ],
+    "adversarialCases": [
+      {
+        "id": "AC-001",
+        "contractRef": "Invalid cross-products",
+        "scenario": "A manifest or theme-pairs entry attempts stoneLight/dark, stoneDark/light, or an unregistered variant.",
+        "expectedBehavior": "Registry-derived manifest validation and Swift Theme.isValidRenderingPair reject the invalid pair before viewer or snapshot rendering.",
+        "verdict": "passed",
+        "artifactRefs": ["g003-verification-report"]
+      },
+      {
+        "id": "AC-002",
+        "contractRef": "Missing snapshots",
+        "scenario": "A supported example/pair lacks a generated PNG.",
+        "expectedBehavior": "Viewer validation/build and matrix count fail; if a runtime asset is absent, the viewer renders an explicit MissingSnapshot message.",
+        "verdict": "passed",
+        "artifactRefs": ["g003-verification-report", "g003-viewer-transcript"]
+      },
+      {
+        "id": "AC-003",
+        "contractRef": "Stale schema enum",
+        "scenario": "examples.schema.json reintroduces a fixed themeVariant enum that omits non-Neutral variants.",
+        "expectedBehavior": "Root manifest validation and viewer validation fail on the fixed enum guard.",
+        "verdict": "passed",
+        "artifactRefs": ["g003-verification-report"]
+      },
+      {
+        "id": "AC-004",
+        "contractRef": "Registry activation mismatch",
+        "scenario": "A selected pair lacks a theme registry entry or has malformed activationSelector metadata.",
+        "expectedBehavior": "Viewer validation reports malformed metadata and activationAttributesForPair throws explicitly rather than applying a Neutral fallback.",
+        "verdict": "passed",
+        "artifactRefs": ["g003-viewer-transcript", "g003-verification-report"]
+      },
+      {
+        "id": "AC-005",
+        "contractRef": "Unsupported viewer pair selection",
+        "scenario": "A user carries a selected pair that is unsupported by the selected example.",
+        "expectedBehavior": "activePair falls back to the selected example default and unsupported options are disabled in the selector.",
+        "verdict": "passed",
+        "artifactRefs": ["g003-verification-report"]
+      }
+    ],
+    "blockers": []
+  },
+  "iteration": {
+    "status": "passed",
+    "evidence": "Cleaner report artifacts/ultragoal/G003/phase2-g003-cleaner-report.json found no blocking or advisory findings. Post-cleaner and post-review reruns passed: Neutral baseline, all-theme token verification, manifest validation, Swift build/test, snapshot generation, zero-dep, viewer validation/build, pilot THEME=neutral,stone verification, and browser automation for Stone. Architect final approval agent://22-G003ArchitectSchemaFinal and executor QA final agent://23-G003ExecutorQASchemaFinal both passed with no blockers.",
+    "fullRerun": true,
+    "rerunCommands": [
+      "npm run tokens:neutral-baseline && npm run tokens:verify && npm run manifest:validate && swift build && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs",
+      "npm run manifest:validate && swift test && swift run AstryftSnapshotGen && node scripts/verify-zero-dep.mjs",
+      "cd viewer && npm run validate && npm run build",
+      "THEME=neutral,stone npm run tokens:verify",
+      "browser automation: artifacts/ultragoal/G003/g003-viewer-stone-light-transcript.json",
+      "agent://22-G003ArchitectSchemaFinal",
+      "agent://23-G003ExecutorQASchemaFinal"
+    ],
+    "blockers": []
+  }
+}

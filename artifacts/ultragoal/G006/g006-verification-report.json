@@ -1,0 +1,64 @@
+{
+  "goalId": "G006",
+  "title": "Implement snapshot manifest and Swift snapshot generator",
+  "status": "passed",
+  "scope": [
+    "examples.schema.json",
+    "examples.json",
+    "render-params.json",
+    "manifest validation script",
+    "AstryftSnapshotGen ImageRenderer PNG generator",
+    "snapshot manifest tests"
+  ],
+  "verification": [
+    {
+      "command": "npm run manifest:validate",
+      "result": "passed",
+      "coverage": "Schema/manifest/render params consistency, duplicate id guard, filename contract, and valid theme pair checks."
+    },
+    {
+      "command": "swift test --filter SnapshotManifestTests",
+      "result": "passed",
+      "coverage": "Swift-side manifest pair and filename contract validation."
+    },
+    {
+      "command": "swift run AstryftSnapshotGen",
+      "result": "passed",
+      "coverage": "Validated manifest and rendered 8 PNGs to snapshots/out for 4 examples across 2 valid theme pairs."
+    },
+    {
+      "command": "npm run tokens:verify",
+      "result": "passed",
+      "coverage": "Token extraction, Swift generation, and fresh original-package token comparison."
+    },
+    {
+      "command": "swift build && swift build -c release",
+      "result": "passed",
+      "coverage": "Debug and release Swift package builds including AstryftSnapshotGen."
+    },
+    {
+      "command": "swift test",
+      "result": "passed",
+      "coverage": "Full current package test suite; 50 XCTest tests passed."
+    },
+    {
+      "command": "node scripts/verify-zero-dep.mjs",
+      "result": "passed",
+      "coverage": "Astryft library product zero external dependency guard."
+    }
+  ],
+  "generatedSnapshots": [
+    "snapshots/out/button-primary__neutralLight__light.png",
+    "snapshots/out/button-primary__neutralDark__dark.png",
+    "snapshots/out/badge-warning__neutralLight__light.png",
+    "snapshots/out/badge-warning__neutralDark__dark.png",
+    "snapshots/out/text-input-error__neutralLight__light.png",
+    "snapshots/out/text-input-error__neutralDark__dark.png",
+    "snapshots/out/login-card-basic__neutralLight__light.png",
+    "snapshots/out/login-card-basic__neutralDark__dark.png"
+  ],
+  "remainingRisks": [
+    "Viewer integration remains pending under G007.",
+    "Human visual approval remains pending under G008."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G007",
+  "kind": "ai-slop-cleaner-report",
+  "status": "passed_with_human_blocker_out_of_scope",
+  "checkedAt": "2026-07-09T17:54:00Z",
+  "changedFilesReviewed": [
+    "docs/checklists/approval.md",
+    "docs/getting-started.md",
+    "docs/architecture.md",
+    "PROJECT_CONTEXT/status.md"
+  ],
+  "blockingFindings": [],
+  "advisoryFindings": [],
+  "notes": [
+    "Docs reflect the Phase 2 themes-only boundary and Phase 3 deferrals.",
+    "Approval log intentionally leaves 48 non-Neutral rows pending because AC8 requires human visual approval.",
+    "Machine verification passed separately in phase2-g007-verification-report.json."
+  ]
+}

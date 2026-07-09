@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    {
+      "id": "neutral",
+      "displayName": "Neutral",
+      "packageName": "@astryxdesign/theme-neutral",
+      "version": "0.1.3",
+      "swiftEnumPrefix": "Neutral",
+      "lightVariant": "neutralLight",
+      "darkVariant": "neutralDark",
+      "cssPackage": "@astryxdesign/theme-neutral",
+      "cssImportPath": "@astryxdesign/theme-neutral/theme.css",
+      "activationSelector": "data-astryx-theme=\"neutral\"",
+      "activationScope": ":scope",
+      "snapshotSuffix": {
+        "light": "neutralLight",
+        "dark": "neutralDark"
+      }
+    },
+    {
+      "id": "stone",
+      "displayName": "Stone",
+      "packageName": "@astryxdesign/theme-stone",
+      "version": "0.1.3",
+      "swiftEnumPrefix": "Stone",
+      "lightVariant": "stoneLight",
+      "darkVariant": "stoneDark",
+      "cssPackage": "@astryxdesign/theme-stone",
+      "cssImportPath": "@astryxdesign/theme-stone/theme.css",
+      "activationSelector": "data-astryx-theme=\"stone\"",
+      "activationScope": ":scope",
+      "snapshotSuffix": {
+        "light": "stoneLight",
+        "dark": "stoneDark"
+      }
+    },
+    {
+      "id": "gothic",
+      "displayName": "Gothic",
+      "packageName": "@astryxdesign/theme-gothic",
+      "version": "0.1.3",
+      "swiftEnumPrefix": "Gothic",
+      "lightVariant": "gothicLight",
+      "darkVariant": "gothicDark",
+      "cssPackage": "@astryxdesign/theme-gothic",
+      "cssImportPath": "@astryxdesign/theme-gothic/theme.css",
+      "activationSelector": "data-astryx-theme=\"gothic\"",
+      "activationScope": ":scope",
+      "snapshotSuffix": {
+        "light": "gothicLight",
+        "dark": "gothicDark"
+      }
+    },
+    {
+      "id": "matcha",
+      "displayName": "Matcha",
+      "packageName": "@astryxdesign/theme-matcha",
+      "version": "0.1.3",
+      "swiftEnumPrefix": "Matcha",
+      "lightVariant": "matchaLight",
+      "darkVariant": "matchaDark",
+      "cssPackage": "@astryxdesign/theme-matcha",
+      "cssImportPath": "@astryxdesign/theme-matcha/theme.css",
+      "activationSelector": "data-astryx-theme=\"matcha\"",
+      "activationScope": ":scope",
+      "snapshotSuffix": {
+        "light": "matchaLight",
+        "dark": "matchaDark"
+      }
+    },
+    {
+      "id": "y2k",
+      "displayName": "Y2K",
+      "packageName": "@astryxdesign/theme-y2k",
+      "version": "0.1.3",
+      "swiftEnumPrefix": "Y2K",
+      "lightVariant": "y2kLight",
+      "darkVariant": "y2kDark",
+      "cssPackage": "@astryxdesign/theme-y2k",
+      "cssImportPath": "@astryxdesign/theme-y2k/theme.css",
+      "activationSelector": "data-astryx-theme=\"y2k\"",
+      "activationScope": ":scope",
+      "snapshotSuffix": {
+        "light": "y2kLight",
+        "dark": "y2kDark"
+      }
+    },
+    {
+      "id": "butter",
+      "displayName": "Butter",
+      "packageName": "@astryxdesign/theme-butter",
+      "version": "0.1.3",
+      "swiftEnumPrefix": "Butter",
+      "lightVariant": "butterLight",
+      "darkVariant": "butterDark",
+      "cssPackage": "@astryxdesign/theme-butter",
+      "cssImportPath": "@astryxdesign/theme-butter/theme.css",
+      "activationSelector": "data-astryx-theme=\"butter\"",
+      "activationScope": ":scope",
+      "snapshotSuffix": {
+        "light": "butterLight",
+        "dark": "butterDark"
+      }
+    },
+    {
+      "id": "chocolate",
+      "displayName": "Chocolate",
+      "packageName": "@astryxdesign/theme-chocolate",
+      "version": "0.1.3",
+      "swiftEnumPrefix": "Chocolate",
+      "lightVariant": "chocolateLight",
+      "darkVariant": "chocolateDark",
+      "cssPackage": "@astryxdesign/theme-chocolate",
+      "cssImportPath": "@astryxdesign/theme-chocolate/theme.css",
+      "activationSelector": "data-astryx-theme=\"chocolate\"",
+      "activationScope": ":scope",
+      "snapshotSuffix": {
+        "light": "chocolateLight",
+        "dark": "chocolateDark"
+      }
+    }
+  ]
+}

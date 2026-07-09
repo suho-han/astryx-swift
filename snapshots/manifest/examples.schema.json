@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Astryft snapshot examples",
+  "type": "object",
+  "required": ["schemaVersion", "examples"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "examples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "component", "category", "variantTags", "stateTags", "supportedPairs", "expectedSnapshot"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "component": { "type": "string", "minLength": 1 },
+          "category": { "type": "string", "minLength": 1 },
+          "variantTags": { "type": "array", "items": { "type": "string" } },
+          "stateTags": { "type": "array", "items": { "type": "string" } },
+          "supportedPairs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["themeVariant", "scheme"],
+              "additionalProperties": false,
+              "properties": {
+                "themeVariant": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+                "scheme": { "enum": ["light", "dark"] }
+              }
+            }
+          },
+          "expectedSnapshot": { "type": "string", "const": "<id>__<themeVariant>__<scheme>.png" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "packages": {
+    "@astryxdesign/core": {
+      "packageName": "@astryxdesign/core",
+      "version": "0.1.3",
+      "sourceUrl": "https://astryx.atmeta.com/docs/core",
+      "officialSourceUrl": "https://astryx.atmeta.com/docs/core"
+    },
+    "@astryxdesign/theme-neutral": {
+      "packageName": "@astryxdesign/theme-neutral",
+      "version": "0.1.3",
+      "sourceUrl": "https://astryx.atmeta.com/docs/theme",
+      "officialSourceUrl": "https://astryx.atmeta.com/docs/theme"
+    },
+    "@astryxdesign/theme-stone": {
+      "packageName": "@astryxdesign/theme-stone",
+      "version": "0.1.3",
+      "sourceUrl": "https://astryx.atmeta.com/docs/theme",
+      "officialSourceUrl": "https://astryx.atmeta.com/docs/theme"
+    },
+    "@astryxdesign/theme-gothic": {
+      "packageName": "@astryxdesign/theme-gothic",
+      "version": "0.1.3",
+      "sourceUrl": "https://astryx.atmeta.com/docs/theme",
+      "officialSourceUrl": "https://astryx.atmeta.com/docs/theme"
+    },
+    "@astryxdesign/theme-matcha": {
+      "packageName": "@astryxdesign/theme-matcha",
+      "version": "0.1.3",
+      "sourceUrl": "https://astryx.atmeta.com/docs/theme",
+      "officialSourceUrl": "https://astryx.atmeta.com/docs/theme"
+    },
+    "@astryxdesign/theme-y2k": {
+      "packageName": "@astryxdesign/theme-y2k",
+      "version": "0.1.3",
+      "sourceUrl": "https://astryx.atmeta.com/docs/theme",
+      "officialSourceUrl": "https://astryx.atmeta.com/docs/theme"
+    },
+    "@astryxdesign/theme-butter": {
+      "packageName": "@astryxdesign/theme-butter",
+      "version": "0.1.3",
+      "sourceUrl": "https://astryx.atmeta.com/docs/theme",
+      "officialSourceUrl": "https://astryx.atmeta.com/docs/theme"
+    },
+    "@astryxdesign/theme-chocolate": {
+      "packageName": "@astryxdesign/theme-chocolate",
+      "version": "0.1.3",
+      "sourceUrl": "https://astryx.atmeta.com/docs/theme",
+      "officialSourceUrl": "https://astryx.atmeta.com/docs/theme"
+    }
+  }
+}
