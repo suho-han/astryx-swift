@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G009",
+  "title": "Finalize G007 after human visual approval",
+  "status": "passed",
+  "verifiedAt": "2026-07-09T12:57:15Z",
+  "purpose": "Replacement closeout subgoal added because G007 had already entered durable blocked state for a human-only approval gate before the user accepted that gate.",
+  "coveredOriginalGoal": "G007 Approval docs and zero-dep closeout",
+  "humanApproval": {
+    "status": "accepted",
+    "acceptedAt": "2026-07-09",
+    "source": "user message: accept",
+    "approvalLog": "docs/checklists/approval.md",
+    "summary": "56 approval rows total; 8 Neutral carried-forward Pass rows; 48 non-Neutral user-approved Pass rows dated 2026-07-09 after G008 contrast fix."
+  },
+  "machineVerification": {
+    "status": "passed",
+    "commands": [
+      "npm ci",
+      "node scripts/verify-zero-dep.mjs",
+      "npm run tokens:neutral-baseline",
+      "npm run tokens:verify",
+      "swift build",
+      "swift build -c release",
+      "swift test",
+      "npm run manifest:validate",
+      "swift run AstryftSnapshotGen",
+      "npm --prefix viewer ci",
+      "npm --prefix viewer run validate",
+      "npm --prefix viewer run build"
+    ],
+    "summary": "Full G007 closeout suite reran successfully after acceptance."
+  },
+  "reviewEvidence": {
+    "architect": "agent://29-G007CloseoutReview2 CLEAR/APPROVE with no blockers",
+    "executorQa": "agent://30-G007CloseoutQA2 pass with no blockers"
+  },
+  "artifactRefs": [
+    "docs/checklists/approval.md",
+    "PROJECT_CONTEXT/status.md",
+    "artifacts/ultragoal/G007/phase2-g007-verification-report.json",
+    "artifacts/ultragoal/G007/phase2-g007-cleaner-report.json",
+    "artifacts/ultragoal/G007/phase2-g007-quality-gate.json",
+    "artifacts/ultragoal/G008/phase2-g008-verification-report.json",
+    "artifacts/ultragoal/G008/phase2-g008-contrast-smoke-grid.jpg"
+  ],
+  "result": "ready_for_checkpoint"
+}

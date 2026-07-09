@@ -33,15 +33,51 @@
     "docs/checklists/approval.md"
   ],
   "commands": [
-    { "command": "npm run tokens:neutral-baseline", "status": "passed", "evidence": "Neutral baseline check passed for 4 artifacts." },
-    { "command": "npm run tokens:verify", "status": "passed", "evidence": "All registered theme token extraction, Swift generation, reextract, and compare passed." },
-    { "command": "node scripts/verify-zero-dep.mjs", "status": "passed", "evidence": "Zero-dependency verification passed." },
-    { "command": "npm run manifest:validate", "status": "passed", "evidence": "Manifest validation passed for 4 examples." },
-    { "command": "swift build", "status": "passed", "evidence": "Build complete." },
-    { "command": "swift test", "status": "passed", "evidence": "50 XCTest tests passed with 0 failures." },
-    { "command": "swift run AstryftSnapshotGen", "status": "passed", "evidence": "Rendered 56 snapshots to snapshots/out." },
-    { "command": "cd viewer && npm run validate", "status": "passed", "evidence": "Viewer validation passed for 4 examples." },
-    { "command": "cd viewer && npm run build", "status": "passed", "evidence": "Vite production build passed." }
+    {
+      "command": "npm run tokens:neutral-baseline",
+      "status": "passed",
+      "evidence": "Neutral baseline check passed for 4 artifacts."
+    },
+    {
+      "command": "npm run tokens:verify",
+      "status": "passed",
+      "evidence": "All registered theme token extraction, Swift generation, reextract, and compare passed."
+    },
+    {
+      "command": "node scripts/verify-zero-dep.mjs",
+      "status": "passed",
+      "evidence": "Zero-dependency verification passed."
+    },
+    {
+      "command": "npm run manifest:validate",
+      "status": "passed",
+      "evidence": "Manifest validation passed for 4 examples."
+    },
+    {
+      "command": "swift build",
+      "status": "passed",
+      "evidence": "Build complete."
+    },
+    {
+      "command": "swift test",
+      "status": "passed",
+      "evidence": "50 XCTest tests passed with 0 failures."
+    },
+    {
+      "command": "swift run AstryftSnapshotGen",
+      "status": "passed",
+      "evidence": "Rendered 56 snapshots to snapshots/out."
+    },
+    {
+      "command": "cd viewer && npm run validate",
+      "status": "passed",
+      "evidence": "Viewer validation passed for 4 examples."
+    },
+    {
+      "command": "cd viewer && npm run build",
+      "status": "passed",
+      "evidence": "Vite production build passed."
+    }
   ],
   "visualEvidence": [
     {
@@ -69,6 +105,7 @@
       "description": "Viewer evidence for dark custom login-card text/background visibility."
     }
   ],
-  "result": "machine-precheck-passed-human-approval-still-required",
-  "remainingHumanGate": "G007 AC8 still requires human visual approval of the 48 non-Neutral rows in docs/checklists/approval.md."
+  "result": "contrast-fix-complete-human-approval-accepted",
+  "humanGateResolution": "G007 AC8 human visual approval for the 48 non-Neutral rows was accepted by the user on 2026-07-09 after this contrast fix.",
+  "updatedAt": "2026-07-09T12:49:39Z"
 }

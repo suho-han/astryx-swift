@@ -1,0 +1,309 @@
+{
+  "architectReview": {
+    "architectureStatus": "CLEAR",
+    "productStatus": "CLEAR",
+    "codeStatus": "CLEAR",
+    "recommendation": "APPROVE",
+    "evidence": "Architect review agent://29-G007CloseoutReview2 approved the final G007 closeout artifacts. It found docs/checklists/approval.md, PROJECT_CONTEXT/status.md, G007 verification report, and G008 verification report consistent: 56 approval rows, 8 Neutral carried-forward Pass rows, 48 non-Neutral user-approved Pass rows dated 2026-07-09 after G008 contrast fix, zero pending human-approval blockers.",
+    "commands": [
+      "agent://29-G007CloseoutReview2",
+      "Read-only architecture/product/code review of G007 docs/status/report closeout artifacts"
+    ],
+    "blockers": []
+  },
+  "executorQa": {
+    "status": "passed",
+    "e2eStatus": "passed",
+    "redTeamStatus": "passed",
+    "evidence": "Leader reran the full G007 machine closeout suite after human approval acceptance: npm ci; node scripts/verify-zero-dep.mjs; npm run tokens:neutral-baseline; npm run tokens:verify; swift build; swift build -c release; swift test; npm run manifest:validate; swift run AstryftSnapshotGen; npm --prefix viewer ci; npm --prefix viewer run validate; npm --prefix viewer run build. Executor QA agent://30-G007CloseoutQA2 passed read-only red-team review of the scoped docs/status/report artifacts, including row-count parsing, stale-pending string scan, date/reviewer mismatch checks, and cross-artifact consistency checks. Human approval was provided by the user message `accept` and recorded in docs/checklists/approval.md.",
+    "e2eCommands": [
+      "npm ci",
+      "node scripts/verify-zero-dep.mjs",
+      "npm run tokens:neutral-baseline",
+      "npm run tokens:verify",
+      "swift build",
+      "swift build -c release",
+      "swift test",
+      "npm run manifest:validate",
+      "swift run AstryftSnapshotGen",
+      "npm --prefix viewer ci",
+      "npm --prefix viewer run validate",
+      "npm --prefix viewer run build"
+    ],
+    "redTeamCommands": [
+      "agent://30-G007CloseoutQA2",
+      "Read-only adversarial QA over approval row counts, no-pending terms, date/reviewer consistency, and cross-artifact agreement"
+    ],
+    "artifactRefs": [
+      {
+        "id": "g007-verification-report",
+        "kind": "package-test-report",
+        "path": "artifacts/ultragoal/G007/phase2-g007-verification-report.json",
+        "description": "G007 post-acceptance machine verification and approval-floor report."
+      },
+      {
+        "id": "g007-cleaner-report",
+        "kind": "test-report",
+        "path": "artifacts/ultragoal/G007/phase2-g007-cleaner-report.json",
+        "description": "G007 cleanup sweep report with zero blocking findings."
+      },
+      {
+        "id": "approval-log",
+        "kind": "test-report",
+        "path": "docs/checklists/approval.md",
+        "description": "AC8 approval floor log with 56 Pass rows after user acceptance."
+      },
+      {
+        "id": "g008-verification-report",
+        "kind": "package-test-report",
+        "path": "artifacts/ultragoal/G008/phase2-g008-verification-report.json",
+        "description": "G008 contrast-fix report recording that the G007 human gate was accepted after the fix."
+      },
+      {
+        "id": "g008-viewer-transcript",
+        "kind": "browser-automation-transcript",
+        "path": "artifacts/ultragoal/G008/phase2-g008-viewer-transcript.json",
+        "description": "Browser automation transcript for focused post-fix contrast cases used before human approval."
+      },
+      {
+        "id": "g008-contrast-grid",
+        "kind": "browser-screenshot",
+        "path": "artifacts/ultragoal/G008/phase2-g008-contrast-smoke-grid.jpg",
+        "description": "Non-uniform 48-image non-Neutral contrast smoke grid supporting the accepted visual approval floor."
+      }
+    ],
+    "contractCoverage": [
+      {
+        "id": "CC-001",
+        "contractRef": "G007 AC8 visual approval floor",
+        "obligation": "Approval log covers 4 existing examples x 14 valid theme pairs with no Phase 3 expansion.",
+        "status": "covered",
+        "surfaceEvidenceRefs": [
+          "SE-001",
+          "SE-002"
+        ],
+        "adversarialCaseRefs": [
+          "AC-001",
+          "AC-002"
+        ]
+      },
+      {
+        "id": "CC-002",
+        "contractRef": "G007 human approval acceptance",
+        "obligation": "Neutral rows remain Phase 1 carried-forward Pass and all 48 non-Neutral rows are user-approved Pass after G008 contrast fix.",
+        "status": "covered",
+        "surfaceEvidenceRefs": [
+          "SE-003",
+          "SE-004"
+        ],
+        "adversarialCaseRefs": [
+          "AC-003",
+          "AC-004"
+        ]
+      },
+      {
+        "id": "CC-003",
+        "contractRef": "G007 full machine closeout",
+        "obligation": "Root and viewer closeout verification commands pass after final approval acceptance.",
+        "status": "covered",
+        "surfaceEvidenceRefs": [
+          "SE-005",
+          "SE-006"
+        ],
+        "adversarialCaseRefs": [
+          "AC-005"
+        ]
+      },
+      {
+        "id": "CC-004",
+        "contractRef": "G007 docs/status/report consistency",
+        "obligation": "docs, project context, G007 report, and G008 report agree there is no active human-approval blocker.",
+        "status": "covered",
+        "surfaceEvidenceRefs": [
+          "SE-007",
+          "SE-008"
+        ],
+        "adversarialCaseRefs": [
+          "AC-006"
+        ]
+      }
+    ],
+    "surfaceEvidence": [
+      {
+        "id": "SE-001",
+        "contractRef": "G007 AC8 visual approval floor",
+        "surface": "package",
+        "invocation": "docs/checklists/approval.md table inspection and parser in agent://30-G007CloseoutQA2",
+        "verdict": "passed",
+        "artifactRefs": [
+          "approval-log"
+        ]
+      },
+      {
+        "id": "SE-002",
+        "contractRef": "G007 AC8 visual approval floor",
+        "surface": "web",
+        "invocation": "G008 browser automation and 48-image non-Neutral contrast smoke grid reviewed before human acceptance.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-viewer-transcript",
+          "g008-contrast-grid"
+        ]
+      },
+      {
+        "id": "SE-003",
+        "contractRef": "G007 human approval acceptance",
+        "surface": "package",
+        "invocation": "User message `accept` recorded into docs/checklists/approval.md and phase2-g007-verification-report.json.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "approval-log",
+          "g007-verification-report"
+        ]
+      },
+      {
+        "id": "SE-004",
+        "contractRef": "G007 human approval acceptance",
+        "surface": "web",
+        "invocation": "Human visual approval performed through the local viewer after the viewer was served at http://127.0.0.1:5173/.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "approval-log",
+          "g008-contrast-grid",
+          "g008-viewer-transcript"
+        ]
+      },
+      {
+        "id": "SE-005",
+        "contractRef": "G007 full machine closeout",
+        "surface": "package",
+        "invocation": "npm ci && node scripts/verify-zero-dep.mjs && npm run tokens:neutral-baseline && npm run tokens:verify && swift build && swift build -c release && swift test && npm run manifest:validate && swift run AstryftSnapshotGen",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g007-verification-report"
+        ]
+      },
+      {
+        "id": "SE-006",
+        "contractRef": "G007 full machine closeout",
+        "surface": "package",
+        "invocation": "npm --prefix viewer ci && npm --prefix viewer run validate && npm --prefix viewer run build (viewer dependency validation/build treated as package/build surface; live visual surface covered by G008 browser transcript and contrast grid).",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g007-verification-report"
+        ]
+      },
+      {
+        "id": "SE-007",
+        "contractRef": "G007 docs/status/report consistency",
+        "surface": "package",
+        "invocation": "Read-only architecture review agent://29-G007CloseoutReview2",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g007-verification-report",
+          "g008-verification-report"
+        ]
+      },
+      {
+        "id": "SE-008",
+        "contractRef": "G007 docs/status/report consistency",
+        "surface": "package",
+        "invocation": "Read-only QA red-team agent://30-G007CloseoutQA2",
+        "verdict": "passed",
+        "artifactRefs": [
+          "approval-log",
+          "g007-verification-report",
+          "g008-verification-report"
+        ]
+      }
+    ],
+    "adversarialCases": [
+      {
+        "id": "AC-001",
+        "contractRef": "G007 AC8 visual approval floor",
+        "scenario": "Approval matrix loses rows or silently drops an example/theme pair.",
+        "expectedBehavior": "56 data rows remain: 4 examples x 14 valid pairs.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "approval-log",
+          "g007-verification-report"
+        ]
+      },
+      {
+        "id": "AC-002",
+        "contractRef": "G007 AC8 visual approval floor",
+        "scenario": "Phase 3 components/templates are added to close out Phase 2.",
+        "expectedBehavior": "Approval floor remains existing Phase-1 examples only.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g007-verification-report"
+        ]
+      },
+      {
+        "id": "AC-003",
+        "contractRef": "G007 human approval acceptance",
+        "scenario": "Machine smoke evidence is treated as human approval without a user decision.",
+        "expectedBehavior": "Rows are marked Pass only after user acceptance; user message `accept` is recorded as the source.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "approval-log",
+          "g007-verification-report"
+        ]
+      },
+      {
+        "id": "AC-004",
+        "contractRef": "G007 human approval acceptance",
+        "scenario": "Some non-Neutral rows keep stale Pending/date/reviewer values after acceptance.",
+        "expectedBehavior": "All 48 non-Neutral rows are Pass, dated 2026-07-09, reviewer User approval (Phase 2 new-theme floor).",
+        "verdict": "passed",
+        "artifactRefs": [
+          "approval-log"
+        ]
+      },
+      {
+        "id": "AC-005",
+        "contractRef": "G007 full machine closeout",
+        "scenario": "Final approval docs mutate generated token/snapshot/viewer outputs or break the zero-dependency guard.",
+        "expectedBehavior": "Full closeout command suite passes after doc/report updates.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g007-verification-report"
+        ]
+      },
+      {
+        "id": "AC-006",
+        "contractRef": "G007 docs/status/report consistency",
+        "scenario": "Stale report artifacts still claim human approval is pending or blocked.",
+        "expectedBehavior": "Search finds no active pending-human-approval blocker terms across scoped docs/status/report artifacts.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g007-verification-report",
+          "g008-verification-report"
+        ]
+      }
+    ],
+    "blockers": []
+  },
+  "iteration": {
+    "status": "passed",
+    "evidence": "G007 cleaner report has zero blocking findings. After the user accepted the visual approval floor, approval docs/status/G007 report/G008 report were synced, stale pending-human-approval terms were removed, full machine closeout verification was rerun, architect review returned CLEAR/APPROVE, and executor QA/red-team returned pass with no blockers.",
+    "fullRerun": true,
+    "rerunCommands": [
+      "npm ci",
+      "node scripts/verify-zero-dep.mjs",
+      "npm run tokens:neutral-baseline",
+      "npm run tokens:verify",
+      "swift build",
+      "swift build -c release",
+      "swift test",
+      "npm run manifest:validate",
+      "swift run AstryftSnapshotGen",
+      "npm --prefix viewer ci",
+      "npm --prefix viewer run validate",
+      "npm --prefix viewer run build",
+      "agent://29-G007CloseoutReview2",
+      "agent://30-G007CloseoutQA2"
+    ],
+    "blockers": []
+  }
+}
