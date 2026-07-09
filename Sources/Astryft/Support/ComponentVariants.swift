@@ -9,9 +9,9 @@ public enum AstryftStatus: String, CaseIterable, Equatable, Hashable, Sendable {
     var foregroundToken: String {
         switch self {
         case .info: "--color-text-blue"
-        case .warning: "--color-warning"
-        case .error: "--color-error"
-        case .success: "--color-success"
+        case .warning: "--color-text-yellow"
+        case .error: "--color-text-red"
+        case .success: "--color-text-green"
         }
     }
 
@@ -55,5 +55,36 @@ public enum AstryftNamedColor: String, CaseIterable, Equatable, Hashable, Sendab
 extension Theme {
     func astryftBorderWidth(fallback: CGFloat = 1) -> CGFloat {
         astryftSize("--border-width", fallback: fallback)
+    }
+}
+enum AstryftThemeFamily: String, Equatable, Sendable {
+    case neutral
+    case stone
+    case gothic
+    case matcha
+    case y2k
+    case butter
+    case chocolate
+}
+
+
+extension Theme {
+    var astryftThemeFamily: AstryftThemeFamily {
+        switch id {
+        case .neutralLight, .neutralDark:
+            return .neutral
+        case .stoneLight, .stoneDark:
+            return .stone
+        case .gothicLight, .gothicDark:
+            return .gothic
+        case .matchaLight, .matchaDark:
+            return .matcha
+        case .y2kLight, .y2kDark:
+            return .y2k
+        case .butterLight, .butterDark:
+            return .butter
+        case .chocolateLight, .chocolateDark:
+            return .chocolate
+        }
     }
 }

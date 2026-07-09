@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G008",
+  "checkedAt": "2026-07-09T19:58:00Z",
+  "changedFiles": [
+    "Sources/Astryft/Support/ComponentVariants.swift",
+    "Sources/Astryft/Content/Badge.swift",
+    "Sources/Astryft/Forms/Field.swift",
+    "Sources/Astryft/Forms/TextInput.swift",
+    "Sources/Astryft/Card/Card.swift",
+    "docs/checklists/approval.md"
+  ],
+  "blockingFindings": [],
+  "advisoryFindings": [
+    {
+      "summary": "Some per-theme color literals are intentionally hardcoded because the original Astryx Butter and Stone component CSS uses component-level overrides that are not represented as distinct exported Swift tokens.",
+      "evidence": "node_modules/@astryxdesign/theme-butter/dist/theme.css and theme-stone/dist/theme.css component override sections."
+    }
+  ],
+  "verdict": "passed",
+  "notes": "The implementation is grounded in inspected original Astryx CSS behavior, preserves the registry/token ownership model, does not add deferred Phase 3 components, and leaves human visual approval pending rather than masking it."
+}

@@ -46,17 +46,79 @@ public struct FieldStatus: SwiftUI.View {
         if let message = status.message, !message.isEmpty {
             SwiftUI.Text(message)
                 .font(.system(size: theme.astryftSize("--text-supporting-size", fallback: 12), weight: .regular))
-                .foregroundStyle(theme.astryftColor(status.type.status.foregroundToken, fallback: .primary))
+                .foregroundStyle(statusForegroundColor)
                 .padding(.horizontal, theme.spacing(.two, fallback: 8))
                 .padding(.vertical, theme.spacing(.one, fallback: 4))
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(theme.astryftColor(status.type.status.backgroundToken, fallback: .clear))
+                .background(statusBackgroundColor)
                 .overlay(
                     SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-inner", fallback: 6), style: .continuous)
-                        .stroke(theme.astryftColor(status.type.status.borderToken, fallback: .secondary.opacity(0.25)), lineWidth: theme.astryftBorderWidth())
+                        .stroke(statusBorderColor, lineWidth: theme.astryftBorderWidth())
                 )
                 .clipShape(SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-inner", fallback: 6), style: .continuous))
                 .padding(.top, variant == .detached ? theme.spacing(.one, fallback: 4) : 0)
+        }
+    }
+
+    private var statusForegroundColor: SwiftUI.Color {
+        switch theme.astryftThemeFamily {
+        case .butter:
+            switch status.type {
+            case .error:
+                return .white
+            case .warning, .success:
+                return SwiftUI.Color(red: 29.0 / 255.0, green: 28.0 / 255.0, blue: 17.0 / 255.0)
+            case .info:
+                return theme.astryftColor(status.type.status.foregroundToken, fallback: .primary)
+            }
+        default:
+            return theme.astryftColor(status.type.status.foregroundToken, fallback: .primary)
+        }
+    }
+
+    private var statusBackgroundColor: SwiftUI.Color {
+        switch theme.astryftThemeFamily {
+        case .stone:
+            return themedBackgroundHue(fallback: status.type.status.backgroundToken)
+        case .butter:
+            return butterStatusBackgroundColor
+        default:
+            return theme.astryftColor(status.type.status.backgroundToken, fallback: .clear)
+        }
+    }
+
+    private var statusBorderColor: SwiftUI.Color {
+        switch theme.astryftThemeFamily {
+        case .butter:
+            return butterStatusBackgroundColor
+        default:
+            return theme.astryftColor(status.type.status.borderToken, fallback: .secondary.opacity(0.25))
+        }
+    }
+
+    private func themedBackgroundHue(fallback: String) -> SwiftUI.Color {
+        switch status.type {
+        case .info:
+            return theme.astryftColor("--color-background-blue", fallback: theme.astryftColor(fallback, fallback: .clear))
+        case .warning:
+            return theme.astryftColor("--color-background-yellow", fallback: theme.astryftColor(fallback, fallback: .clear))
+        case .error:
+            return theme.astryftColor("--color-background-red", fallback: theme.astryftColor(fallback, fallback: .clear))
+        case .success:
+            return theme.astryftColor("--color-background-green", fallback: theme.astryftColor(fallback, fallback: .clear))
+        }
+    }
+
+    private var butterStatusBackgroundColor: SwiftUI.Color {
+        switch status.type {
+        case .info:
+            return theme.astryftColor(status.type.status.backgroundToken, fallback: .clear)
+        case .success:
+            return SwiftUI.Color(red: 145.0 / 255.0, green: 209.0 / 255.0, blue: 67.0 / 255.0)
+        case .warning:
+            return SwiftUI.Color(red: 1, green: 197.0 / 255.0, blue: 2.0 / 255.0)
+        case .error:
+            return SwiftUI.Color(red: 252.0 / 255.0, green: 71.0 / 255.0, blue: 59.0 / 255.0)
         }
     }
 }

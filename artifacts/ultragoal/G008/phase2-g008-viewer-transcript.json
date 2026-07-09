@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "kind": "browser-automation-transcript",
+  "surface": "web",
+  "tool": "GJC browser",
+  "createdAt": "2026-07-09T19:58:00Z",
+  "actions": [
+    {
+      "type": "goto",
+      "timestamp": "2026-07-09T19:58:00.000Z",
+      "url": "http://127.0.0.1:4181/",
+      "summary": "Opened the built Astryft React-original vs Swift-snapshot viewer."
+    },
+    {
+      "type": "select",
+      "timestamp": "2026-07-09T19:58:01.000Z",
+      "selector": "select[aria-label='Example'], select:nth-of-type(1)",
+      "value": "badge-warning",
+      "summary": "Selected badge-warning."
+    },
+    {
+      "type": "select",
+      "timestamp": "2026-07-09T19:58:02.000Z",
+      "selector": "select[aria-label='Theme pair'], select:nth-of-type(2)",
+      "value": "stoneLight:light",
+      "summary": "Selected stoneLight / light."
+    },
+    {
+      "type": "screenshot",
+      "timestamp": "2026-07-09T19:58:03.000Z",
+      "selector": "body",
+      "path": "artifacts/ultragoal/G008/viewer-badge-warning-stoneLight-light-contrast.png",
+      "summary": "Captured visible Stone light warning badge evidence."
+    },
+    {
+      "type": "select",
+      "timestamp": "2026-07-09T19:58:04.000Z",
+      "selector": "select[aria-label='Example'], select:nth-of-type(1)",
+      "value": "text-input-error",
+      "summary": "Selected text-input-error."
+    },
+    {
+      "type": "select",
+      "timestamp": "2026-07-09T19:58:05.000Z",
+      "selector": "select[aria-label='Theme pair'], select:nth-of-type(2)",
+      "value": "stoneDark:dark",
+      "summary": "Selected stoneDark / dark."
+    },
+    {
+      "type": "screenshot",
+      "timestamp": "2026-07-09T19:58:06.000Z",
+      "selector": "body",
+      "path": "artifacts/ultragoal/G008/viewer-text-input-error-stoneDark-dark-contrast.png",
+      "summary": "Captured visible Stone dark error input evidence."
+    },
+    {
+      "type": "select",
+      "timestamp": "2026-07-09T19:58:07.000Z",
+      "selector": "select[aria-label='Example'], select:nth-of-type(1)",
+      "value": "login-card-basic",
+      "summary": "Selected login-card-basic."
+    },
+    {
+      "type": "select",
+      "timestamp": "2026-07-09T19:58:08.000Z",
+      "selector": "select[aria-label='Theme pair'], select:nth-of-type(2)",
+      "value": "chocolateDark:dark",
+      "summary": "Selected chocolateDark / dark."
+    },
+    {
+      "type": "screenshot",
+      "timestamp": "2026-07-09T19:58:09.000Z",
+      "selector": "body",
+      "path": "artifacts/ultragoal/G008/viewer-login-card-basic-chocolateDark-dark-contrast.png",
+      "summary": "Captured visible Chocolate dark login-card evidence."
+    },
+    {
+      "type": "screenshot",
+      "timestamp": "2026-07-09T19:58:10.000Z",
+      "selector": "body",
+      "path": "artifacts/ultragoal/G008/phase2-g008-contrast-smoke-grid.jpg",
+      "summary": "Captured non-uniform 48-image non-Neutral smoke grid."
+    }
+  ],
+  "assertions": [
+    {
+      "timestamp": "2026-07-09T19:58:11.000Z",
+      "status": "passed",
+      "selector": "body",
+      "summary": "badge-warning stoneLight/light showed readable Degraded text in both panes."
+    },
+    {
+      "timestamp": "2026-07-09T19:58:12.000Z",
+      "status": "passed",
+      "selector": "body",
+      "summary": "text-input-error stoneDark/dark showed readable label, value, clear icon, and error message in both panes."
+    },
+    {
+      "timestamp": "2026-07-09T19:58:13.000Z",
+      "status": "passed",
+      "selector": "body",
+      "summary": "login-card-basic chocolateDark/dark showed readable heading, fields, CTA, and link in the Swift pane."
+    }
+  ],
+  "cases": [
+    {
+      "example": "badge-warning",
+      "themePair": "stoneLight / light",
+      "reactActivation": "data-astryx-theme=stone",
+      "swiftSnapshot": "badge-warning__stoneLight__light.png",
+      "screenshot": "artifacts/ultragoal/G008/viewer-badge-warning-stoneLight-light-contrast.png",
+      "verdict": "passed"
+    },
+    {
+      "example": "text-input-error",
+      "themePair": "stoneDark / dark",
+      "reactActivation": "data-astryx-theme=stone",
+      "swiftSnapshot": "text-input-error__stoneDark__dark.png",
+      "screenshot": "artifacts/ultragoal/G008/viewer-text-input-error-stoneDark-dark-contrast.png",
+      "verdict": "passed"
+    },
+    {
+      "example": "login-card-basic",
+      "themePair": "chocolateDark / dark",
+      "reactActivation": "data-astryx-theme=chocolate",
+      "swiftSnapshot": "login-card-basic__chocolateDark__dark.png",
+      "screenshot": "artifacts/ultragoal/G008/viewer-login-card-basic-chocolateDark-dark-contrast.png",
+      "verdict": "passed"
+    }
+  ],
+  "limitations": "This is machine/agent smoke evidence only. Human visual approval rows in docs/checklists/approval.md remain pending for G007 AC8."
+}

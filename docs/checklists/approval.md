@@ -7,6 +7,7 @@ This log records the deterministic Phase 2 visual approval floor for the React-o
 - Snapshot command: `swift run AstryftSnapshotGen`
 - Viewer command: `cd viewer && npm run build` or `cd viewer && npm run dev`
 - Machine precheck (2026-07-09 passed): `npm ci`, `node scripts/verify-zero-dep.mjs`, `npm run tokens:neutral-baseline`, `npm run tokens:verify`, `swift build`, `swift build -c release`, `swift test`, `npm run manifest:validate`, `swift run AstryftSnapshotGen`, `cd viewer && npm ci && npm run validate && npm run build`
+- Contrast-fix machine precheck (2026-07-09 passed after G008): original Astryx CSS reviewed for semantic badge/field/text-input/card overrides; `swift build`, `swift test`, `swift run AstryftSnapshotGen`, `npm run manifest:validate`, `npm run tokens:neutral-baseline`, `npm run tokens:verify`, `node scripts/verify-zero-dep.mjs`, `cd viewer && npm run validate && npm run build`; focused viewer smoke evidence is under `artifacts/ultragoal/G008/`.
 - Anomaly rule: any machine-precheck or human-review anomaly expands review to all existing examples in the affected category and component family for that theme, both schemes.
 - Human approval status: pending for Phase 2 new-theme floor until the reviewer inspects the viewer rows below.
 

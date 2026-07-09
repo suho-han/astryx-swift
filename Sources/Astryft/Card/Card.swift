@@ -47,6 +47,7 @@ public struct Card<Content: SwiftUI.View>: SwiftUI.View {
 
     public var body: some SwiftUI.View {
         content
+            .foregroundStyle(theme.astryftColor("--color-text-primary", fallback: .primary))
             .padding(theme.spacing(padding, fallback: 16))
             .frame(width: width, height: height)
             .frame(maxWidth: maxWidth, minHeight: minHeight)

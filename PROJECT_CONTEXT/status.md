@@ -10,7 +10,8 @@
 - Phase 2 G004 complete: Swift `ThemeVariant`, `Theme.ID`, per-theme `Theme` values, `Theme.validRenderingPairs`, and `theme-pairs.json` are registry-generated and mutually consistent for 14 valid pairs.
 - Phase 2 G005 complete: existing Phase-1 examples only now generate 56 snapshots across 14 valid pairs with invalid-pair validation.
 - Phase 2 G006 complete: viewer loads all registered theme CSS, applies activation from `themes.json`, and selects matching Swift PNGs.
-- Phase 2 G007 active: docs/approval/zero-dep closeout in progress; machine precheck passed, human approval floor remains pending for non-Neutral pairs.
+- Phase 2 G007 blocked: docs/approval/zero-dep closeout machine precheck passed, but human approval floor remains pending for non-Neutral pairs.
+- Phase 2 G008 complete: fixed user-reported non-Neutral contrast mismatches by aligning Swift Badge, FieldStatus/TextInput, and Card behavior with original Astryx component CSS; regenerated snapshots and captured focused viewer smoke evidence.
 - Approved Phase 2 plan: `.gjc/_session-019f37db-31ad-7000-b132-deae3f5b85f8/plans/ralplan/019f37db-31ad-7000-b132-deae3f5b85f8/pending-approval.md`.
 
 ## Goal queue
@@ -22,7 +23,8 @@
 - Phase 2 G004: complete — Swift theme model and 14 valid rendering pairs.
 - Phase 2 G005: complete — 56-snapshot existing-example matrix.
 - Phase 2 G006: complete — registry-driven viewer theme activation and lookup.
-- Phase 2 G007: active — docs, approval log, and closeout verification; human visual approval remains pending for non-Neutral rows.
+- Phase 2 G007: blocked — docs, approval log, and closeout verification; human visual approval remains pending for non-Neutral rows.
+- Phase 2 G008: complete — non-Neutral contrast parity fix and focused verification.
 
 ## Notes
 
@@ -30,5 +32,6 @@
 - Phase 2 is themes-only; Component Batch B, new templates, and extra static-state fixtures remain deferred to Phase 3.
 - Registry source of truth: `snapshots/tokens/themes.json`; derived outputs include Swift token/theme files, `snapshots/manifest/theme-pairs.json`, and the expanded `snapshots/manifest/examples.json`.
 - Phase 2 G001-G006 evidence is recorded under `artifacts/ultragoal/G001` through `artifacts/ultragoal/G006` and checkpointed in `.gjc/_session-019f3608-7243-7000-8006-3c7482b8c449/ultragoal/ledger.jsonl`.
-- Phase 2 G007 closeout docs are updated; `docs/checklists/approval.md` keeps the AC8 approval floor explicit with Neutral rows carried forward and non-Neutral rows pending human visual review.
+- Phase 2 G007 closeout docs are updated; `docs/checklists/approval.md` keeps the AC8 approval floor explicit with Neutral rows carried forward and non-Neutral rows pending human visual review after the G008 contrast-fix machine precheck.
+- Phase 2 G008 evidence is recorded under `artifacts/ultragoal/G008/` and checkpointed in `.gjc/_session-019f3608-7243-7000-8006-3c7482b8c449/ultragoal/ledger.jsonl`.
 - Approved Phase 2 plan: `.gjc/_session-019f37db-31ad-7000-b132-deae3f5b85f8/plans/ralplan/019f37db-31ad-7000-b132-deae3f5b85f8/pending-approval.md`.

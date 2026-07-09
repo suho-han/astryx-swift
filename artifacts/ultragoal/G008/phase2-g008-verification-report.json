@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G008",
+  "title": "Fix Phase 2 theme contrast mismatches",
+  "verifiedAt": "2026-07-09T19:58:00Z",
+  "scope": "Existing Phase-1 examples only across Phase 2 non-Neutral themes; no Phase 3 components or templates added.",
+  "sourceEvidence": [
+    {
+      "kind": "original-css-inspection",
+      "summary": "Original Astryx theme CSS uses per-theme overrides for semantic badges, field status surfaces, text-input status border colors, and card text inheritance.",
+      "refs": [
+        "node_modules/@astryxdesign/core/src/Badge/Badge.tsx",
+        "node_modules/@astryxdesign/core/src/FieldStatus/FieldStatus.tsx",
+        "node_modules/@astryxdesign/theme-stone/dist/theme.css",
+        "node_modules/@astryxdesign/theme-butter/dist/theme.css"
+      ]
+    }
+  ],
+  "implementation": [
+    "Mapped semantic status foreground tokens to original Astryx text hue tokens.",
+    "Added Theme.astryftThemeFamily for registry-derived theme-family branching in component adaptations.",
+    "Aligned Badge semantic variants with original per-theme behavior for Stone/Gothic/Y2K and Butter, with Neutral preserved separately.",
+    "Aligned FieldStatus backgrounds/foregrounds for Stone and Butter to original theme overrides.",
+    "Aligned TextInput status borders to original semantic status color behavior and Stone/Butter component overrides.",
+    "Applied Card text inheritance so login-card content remains visible on custom/dark card surfaces."
+  ],
+  "changedFiles": [
+    "Sources/Astryft/Support/ComponentVariants.swift",
+    "Sources/Astryft/Content/Badge.swift",
+    "Sources/Astryft/Forms/Field.swift",
+    "Sources/Astryft/Forms/TextInput.swift",
+    "Sources/Astryft/Card/Card.swift",
+    "docs/checklists/approval.md"
+  ],
+  "commands": [
+    { "command": "npm run tokens:neutral-baseline", "status": "passed", "evidence": "Neutral baseline check passed for 4 artifacts." },
+    { "command": "npm run tokens:verify", "status": "passed", "evidence": "All registered theme token extraction, Swift generation, reextract, and compare passed." },
+    { "command": "node scripts/verify-zero-dep.mjs", "status": "passed", "evidence": "Zero-dependency verification passed." },
+    { "command": "npm run manifest:validate", "status": "passed", "evidence": "Manifest validation passed for 4 examples." },
+    { "command": "swift build", "status": "passed", "evidence": "Build complete." },
+    { "command": "swift test", "status": "passed", "evidence": "50 XCTest tests passed with 0 failures." },
+    { "command": "swift run AstryftSnapshotGen", "status": "passed", "evidence": "Rendered 56 snapshots to snapshots/out." },
+    { "command": "cd viewer && npm run validate", "status": "passed", "evidence": "Viewer validation passed for 4 examples." },
+    { "command": "cd viewer && npm run build", "status": "passed", "evidence": "Vite production build passed." }
+  ],
+  "visualEvidence": [
+    {
+      "id": "contrast-smoke-grid",
+      "kind": "web-gui-screenshot",
+      "path": "artifacts/ultragoal/G008/phase2-g008-contrast-smoke-grid.jpg",
+      "description": "48-image non-Neutral smoke grid covering four Phase-1 examples across Stone, Gothic, Matcha, Y2K, Butter, and Chocolate light/dark snapshots."
+    },
+    {
+      "id": "viewer-badge-stone-light",
+      "kind": "web-gui-screenshot",
+      "path": "artifacts/ultragoal/G008/viewer-badge-warning-stoneLight-light-contrast.png",
+      "description": "Viewer evidence for the user-reported Stone light warning badge contrast issue."
+    },
+    {
+      "id": "viewer-text-input-stone-dark",
+      "kind": "web-gui-screenshot",
+      "path": "artifacts/ultragoal/G008/viewer-text-input-error-stoneDark-dark-contrast.png",
+      "description": "Viewer evidence for Stone dark text-input error visibility in React and Swift panes."
+    },
+    {
+      "id": "viewer-login-card-chocolate-dark",
+      "kind": "web-gui-screenshot",
+      "path": "artifacts/ultragoal/G008/viewer-login-card-basic-chocolateDark-dark-contrast.png",
+      "description": "Viewer evidence for dark custom login-card text/background visibility."
+    }
+  ],
+  "result": "machine-precheck-passed-human-approval-still-required",
+  "remainingHumanGate": "G007 AC8 still requires human visual approval of the 48 non-Neutral rows in docs/checklists/approval.md."
+}

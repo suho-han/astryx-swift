@@ -1,0 +1,286 @@
+{
+  "architectReview": {
+    "architectureStatus": "CLEAR",
+    "productStatus": "CLEAR",
+    "codeStatus": "CLEAR",
+    "recommendation": "APPROVE",
+    "evidence": "Architect re-review agent://26-G008ArchitectureRereview approved the scoped contrast fix after replacing string theme-family dispatch with typed AstryftThemeFamily. It found no blockers: remaining literal colors are narrowly scoped original-Astryx CSS parity overrides for component-specific values not exposed through reusable Swift tokens; Card text inheritance uses theme tokens.",
+    "commands": [
+      "agent://26-G008ArchitectureRereview",
+      "Read-only architecture/product/code review of ComponentVariants, Badge, Field, TextInput, and Card"
+    ],
+    "blockers": []
+  },
+  "executorQa": {
+    "status": "passed",
+    "e2eStatus": "passed",
+    "redTeamStatus": "passed",
+    "evidence": "Executor visual QA agent://25-G008VisualQA passed the focused red-team smoke review. Leader verification passed: npm run tokens:neutral-baseline; npm run tokens:verify; node scripts/verify-zero-dep.mjs; npm run manifest:validate; swift build; swift test; swift run AstryftSnapshotGen; cd viewer && npm run validate && npm run build. Browser automation captured viewer evidence for stoneLight warning badge, stoneDark error input, chocolateDark login card, and a 48-image non-Neutral snapshot grid. Human approval remains required for G007 AC8 rows.",
+    "e2eCommands": [
+      "npm run tokens:neutral-baseline",
+      "npm run tokens:verify",
+      "node scripts/verify-zero-dep.mjs",
+      "npm run manifest:validate",
+      "swift build",
+      "swift test",
+      "swift run AstryftSnapshotGen",
+      "cd viewer && npm run validate && npm run build",
+      "browser automation transcript artifacts/ultragoal/G008/phase2-g008-viewer-transcript.json"
+    ],
+    "redTeamCommands": [
+      "agent://25-G008VisualQA",
+      "Read-only adversarial visual inspection for remaining invisible content in dark themes, stone warning badge, stone error input, and chocolate dark login card"
+    ],
+    "artifactRefs": [
+      {
+        "id": "g008-verification-report",
+        "kind": "package-test-report",
+        "path": "artifacts/ultragoal/G008/phase2-g008-verification-report.json",
+        "description": "G008 implementation and command verification report."
+      },
+      {
+        "id": "g008-cleaner-report",
+        "kind": "test-report",
+        "path": "artifacts/ultragoal/G008/phase2-g008-cleaner-report.json",
+        "description": "G008 cleanup sweep with zero blocking findings."
+      },
+      {
+        "id": "g008-viewer-transcript",
+        "kind": "browser-automation-transcript",
+        "path": "artifacts/ultragoal/G008/phase2-g008-viewer-transcript.json",
+        "description": "Browser automation transcript for focused contrast cases."
+      },
+      {
+        "id": "g008-contrast-grid",
+        "kind": "browser-screenshot",
+        "path": "artifacts/ultragoal/G008/phase2-g008-contrast-smoke-grid.jpg",
+        "description": "Non-uniform 48-image non-Neutral contrast smoke grid."
+      }
+    ],
+    "contractCoverage": [
+      {
+        "id": "CC-001",
+        "contractRef": "G008 original Astryx color parity",
+        "obligation": "Use original Astryx theme behavior to fix non-Neutral semantic badge, field status, text input, and card text/background contrast mismatches.",
+        "status": "covered",
+        "surfaceEvidenceRefs": [
+          "SE-001",
+          "SE-002",
+          "SE-003"
+        ],
+        "adversarialCaseRefs": [
+          "AC-001",
+          "AC-002",
+          "AC-003"
+        ]
+      },
+      {
+        "id": "CC-002",
+        "contractRef": "G008 existing-example scope",
+        "obligation": "Regenerate and verify the existing Phase-1 example matrix only; do not add Phase 3 components or templates.",
+        "status": "covered",
+        "surfaceEvidenceRefs": [
+          "SE-004",
+          "SE-005"
+        ],
+        "adversarialCaseRefs": [
+          "AC-004"
+        ]
+      },
+      {
+        "id": "CC-003",
+        "contractRef": "G008 Neutral and registry safety",
+        "obligation": "Preserve Neutral byte-stability and registry-driven token/theme pipeline while applying scoped component parity fixes.",
+        "status": "covered",
+        "surfaceEvidenceRefs": [
+          "SE-006",
+          "SE-007"
+        ],
+        "adversarialCaseRefs": [
+          "AC-005"
+        ]
+      },
+      {
+        "id": "CC-004",
+        "contractRef": "G007 human approval remains explicit",
+        "obligation": "Do not mark human visual approval complete automatically; keep G007 AC8 rows pending for reviewer approval.",
+        "status": "covered",
+        "surfaceEvidenceRefs": [
+          "SE-008"
+        ],
+        "adversarialCaseRefs": [
+          "AC-006"
+        ]
+      }
+    ],
+    "surfaceEvidence": [
+      {
+        "id": "SE-001",
+        "contractRef": "G008 original Astryx color parity",
+        "surface": "package",
+        "invocation": "Original package CSS/source inspection of @astryxdesign core/theme Badge, FieldStatus, TextInput, Stone, and Butter overrides; summarized in phase2-g008-verification-report.json.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-verification-report"
+        ]
+      },
+      {
+        "id": "SE-002",
+        "contractRef": "G008 original Astryx color parity",
+        "surface": "web",
+        "invocation": "Browser automation selected badge-warning stoneLight/light and captured React-vs-Swift viewer evidence.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-viewer-transcript",
+          "g008-contrast-grid"
+        ]
+      },
+      {
+        "id": "SE-003",
+        "contractRef": "G008 original Astryx color parity",
+        "surface": "web",
+        "invocation": "Browser automation selected text-input-error stoneDark/dark and login-card-basic chocolateDark/dark and captured React-vs-Swift viewer evidence.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-viewer-transcript",
+          "g008-contrast-grid"
+        ]
+      },
+      {
+        "id": "SE-004",
+        "contractRef": "G008 existing-example scope",
+        "surface": "package",
+        "invocation": "swift run AstryftSnapshotGen",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-verification-report"
+        ]
+      },
+      {
+        "id": "SE-005",
+        "contractRef": "G008 existing-example scope",
+        "surface": "web",
+        "invocation": "48-image non-Neutral contrast smoke grid assembled from snapshots/out after regeneration.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-viewer-transcript",
+          "g008-contrast-grid"
+        ]
+      },
+      {
+        "id": "SE-006",
+        "contractRef": "G008 Neutral and registry safety",
+        "surface": "package",
+        "invocation": "npm run tokens:neutral-baseline && npm run tokens:verify && npm run manifest:validate",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-verification-report"
+        ]
+      },
+      {
+        "id": "SE-007",
+        "contractRef": "G008 build and unit tests",
+        "surface": "package",
+        "invocation": "node scripts/verify-zero-dep.mjs && swift build && swift test && cd viewer && npm run validate && npm run build",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-verification-report"
+        ]
+      },
+      {
+        "id": "SE-008",
+        "contractRef": "G007 human approval remains explicit",
+        "surface": "package",
+        "invocation": "docs/checklists/approval.md updated with G008 contrast-fix machine precheck while non-Neutral rows remain Pending human approval.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-verification-report"
+        ]
+      }
+    ],
+    "adversarialCases": [
+      {
+        "id": "AC-001",
+        "contractRef": "G008 stone warning badge",
+        "scenario": "Stone light warning badge text disappears on pale warning background.",
+        "expectedBehavior": "Badge uses original Astryx Stone background/text hue token pair so text remains visible.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-contrast-grid",
+          "g008-viewer-transcript"
+        ]
+      },
+      {
+        "id": "AC-002",
+        "contractRef": "G008 dark error field",
+        "scenario": "Stone dark error input label/value/icon/message disappear into dark or error surfaces.",
+        "expectedBehavior": "TextInput and FieldStatus use original Astryx status color behavior and remain visible.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-contrast-grid",
+          "g008-viewer-transcript"
+        ]
+      },
+      {
+        "id": "AC-003",
+        "contractRef": "G008 dark login card",
+        "scenario": "Chocolate dark login-card text inherits an invisible color on custom card surfaces.",
+        "expectedBehavior": "Card content inherits theme text primary and all login-card labels, text, CTA, and link remain visible.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-contrast-grid",
+          "g008-viewer-transcript"
+        ]
+      },
+      {
+        "id": "AC-004",
+        "contractRef": "G008 no Phase 3 expansion",
+        "scenario": "Contrast fix adds new component/template examples outside Phase 2 scope.",
+        "expectedBehavior": "Manifest validation still reports exactly 4 examples and SnapshotGen renders 56 snapshots.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-verification-report"
+        ]
+      },
+      {
+        "id": "AC-005",
+        "contractRef": "G008 Neutral byte stability",
+        "scenario": "Contrast fix mutates generated Neutral token artifacts while addressing non-Neutral themes.",
+        "expectedBehavior": "npm run tokens:neutral-baseline passes for the pinned Neutral artifacts.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-verification-report"
+        ]
+      },
+      {
+        "id": "AC-006",
+        "contractRef": "G007 human approval remains explicit",
+        "scenario": "Machine smoke evidence is incorrectly treated as human AC8 approval.",
+        "expectedBehavior": "G007 rows remain Pending human approval; G008 checkpoint only resolves code-level contrast blocker.",
+        "verdict": "passed",
+        "artifactRefs": [
+          "g008-verification-report"
+        ]
+      }
+    ],
+    "blockers": []
+  },
+  "iteration": {
+    "status": "passed",
+    "evidence": "G008 cleaner found zero blocking findings. After addressing the architecture review WATCH item with typed AstryftThemeFamily, final architect re-review returned CLEAR/APPROVE and visual QA returned passed with no blockers. Full rerun evidence includes token baseline/verify, zero-dep, manifest validation, Swift build/test, SnapshotGen, viewer validate/build, and browser automation screenshots/transcript.",
+    "fullRerun": true,
+    "rerunCommands": [
+      "npm run tokens:neutral-baseline",
+      "npm run tokens:verify",
+      "node scripts/verify-zero-dep.mjs",
+      "npm run manifest:validate",
+      "swift build",
+      "swift test",
+      "swift run AstryftSnapshotGen",
+      "cd viewer && npm run validate && npm run build",
+      "agent://26-G008ArchitectureRereview",
+      "agent://25-G008VisualQA"
+    ],
+    "blockers": []
+  }
+}

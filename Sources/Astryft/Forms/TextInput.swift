@@ -230,7 +230,50 @@ public struct TextInput: SwiftUI.View {
         guard let status else {
             return theme.astryftColor("--color-border", fallback: .secondary.opacity(0.25))
         }
-        return theme.astryftColor(status.type.status.borderToken, fallback: .secondary.opacity(0.25))
+
+        return statusInputColor(for: status.type)
+    }
+
+    private func statusInputColor(for type: FieldStatusType) -> SwiftUI.Color {
+        switch theme.astryftThemeFamily {
+        case .stone:
+            switch type {
+            case .success:
+                return theme.astryftColor("--color-success", fallback: .secondary.opacity(0.25))
+            case .warning:
+                return theme.id == .stoneDark
+                    ? SwiftUI.Color(red: 187.0 / 255.0, green: 170.0 / 255.0, blue: 129.0 / 255.0)
+                    : SwiftUI.Color(red: 159.0 / 255.0, green: 143.0 / 255.0, blue: 104.0 / 255.0)
+            case .error:
+                return theme.id == .stoneDark
+                    ? SwiftUI.Color(red: 192.0 / 255.0, green: 165.0 / 255.0, blue: 161.0 / 255.0)
+                    : SwiftUI.Color(red: 165.0 / 255.0, green: 139.0 / 255.0, blue: 134.0 / 255.0)
+            case .info:
+                return theme.astryftColor("--color-accent", fallback: .secondary.opacity(0.25))
+            }
+        case .butter:
+            switch type {
+            case .success:
+                return SwiftUI.Color(red: 145.0 / 255.0, green: 209.0 / 255.0, blue: 67.0 / 255.0)
+            case .warning:
+                return SwiftUI.Color(red: 1, green: 197.0 / 255.0, blue: 2.0 / 255.0)
+            case .error:
+                return SwiftUI.Color(red: 252.0 / 255.0, green: 71.0 / 255.0, blue: 59.0 / 255.0)
+            case .info:
+                return theme.astryftColor("--color-accent", fallback: .secondary.opacity(0.25))
+            }
+        default:
+            switch type {
+            case .info:
+                return theme.astryftColor("--color-accent", fallback: .secondary.opacity(0.25))
+            case .warning:
+                return theme.astryftColor("--color-warning", fallback: .secondary.opacity(0.25))
+            case .error:
+                return theme.astryftColor("--color-error", fallback: .secondary.opacity(0.25))
+            case .success:
+                return theme.astryftColor("--color-success", fallback: .secondary.opacity(0.25))
+            }
+        }
     }
 
     private func clearValue() {
