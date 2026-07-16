@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-07-16T17:41:00Z",
+  "team_task": "task-3",
+  "lane": "lane-c",
+  "overall_readiness": "UNVERIFIED",
+  "readiness_pass": false,
+  "publish_deferred": true,
+  "publish_executed": false,
+  "required_pass_condition": "Both iOS 17.x and macOS 14 consumer smoke results must pass with build success, canonical remote SHA, existing PNG evidence, positive dimensions, and non-degraded pixel evidence.",
+  "failure_policy": {
+    "layout_only_passes": false,
+    "degraded_evidence_passes": false,
+    "missing_png_passes": false,
+    "zero_dimension_passes": false,
+    "missing_platform_passes": false
+  },
+  "remote": {
+    "status": "pass",
+    "command": "git ls-remote https://github.com/suho-han/astryx-swift.git main",
+    "canonical_url": "https://github.com/suho-han/astryx-swift.git",
+    "remote_main_sha": "ca06c470a072d43341af86867bf50206290c9005",
+    "local_head_sha": "ca06c470a072d43341af86867bf50206290c9005",
+    "matches_local_head": true
+  },
+  "docs": {
+    "status": "fail",
+    "checked_command": "node -e docs readiness check",
+    "ci_badge_present": false,
+    "canonical_url_present": false,
+    "placeholder_install_url_absent": false,
+    "exact_button_example_present": false,
+    "neutral_light_theme_present": true
+  },
+  "consumer_smoke": {
+    "status": "fail",
+    "ios17": {
+      "status": "missing",
+      "build_success": false,
+      "remote_sha_recorded": false,
+      "non_degraded_pixel_evidence": false
+    },
+    "macos14": {
+      "status": "missing",
+      "build_success": false,
+      "remote_sha_recorded": false,
+      "non_degraded_pixel_evidence": false
+    },
+    "commands": [
+      {
+        "command": "node scripts/consumer-smoke.mjs",
+        "status": "fail",
+        "exit_code": 1,
+        "summary": "scripts/consumer-smoke.mjs is missing; Node reported MODULE_NOT_FOUND."
+      },
+      {
+        "command": "node scripts/consumer-smoke.mjs --self-test",
+        "status": "fail",
+        "exit_code": 1,
+        "summary": "Aggregator self-test is unavailable because scripts/consumer-smoke.mjs is missing."
+      }
+    ]
+  },
+  "landing": {
+    "status": "fail",
+    "validate_landing_script_present": false,
+    "command": "cd viewer && npm run validate:landing",
+    "summary": "npm reported Missing script: validate:landing."
+  },
+  "deployment_config": {
+    "status": "pass",
+    "workflow_path": ".github/workflows/deploy-viewer.yml",
+    "trigger": "workflow_dispatch",
+    "vite_public_base": "/astryx-swift/",
+    "copies_404_fallback": true,
+    "uploads_pages_artifact": true,
+    "publishes_pages": false,
+    "review_command": "node -e deploy workflow review",
+    "review_passed": true
+  },
+  "static_pages_smoke": {
+    "status": "fail",
+    "build_command": "cd viewer && VITE_PUBLIC_BASE=/astryx-swift/ npm run build",
+    "build_status": "pass",
+    "fallback_copy_check": "pass",
+    "base_asset_check": "fail",
+    "observed_index_asset_prefixes": [
+      "/assets/index-CO4Rjw36.js",
+      "/assets/index-p8x-EBbG.css"
+    ],
+    "expected_asset_prefix": "/astryx-swift/assets/",
+    "summary": "The current viewer build does not yet honor VITE_PUBLIC_BASE; project-site asset URLs remain root-relative."
+  },
+  "commands": [
+    {"command": "node scripts/verify-zero-dep.mjs", "status": "pass", "summary": "Zero-dependency verification passed."},
+    {"command": "swift build", "status": "pass", "summary": "Build complete."},
+    {"command": "swift test", "status": "pass", "summary": "Executed 50 XCTest tests with 0 failures; Swift Testing reported 0 tests in 0 suites passed."},
+    {"command": "npm run manifest:validate", "status": "pass", "summary": "Manifest validation passed for 4 examples."},
+    {"command": "cd viewer && npm ci", "status": "pass", "summary": "Viewer dependencies installed; npm warned fsevents install script was blocked."},
+    {"command": "cd viewer && npm run build", "status": "pass", "summary": "Vite production build completed."},
+    {"command": "cd viewer && npm run validate", "status": "fail", "summary": "Viewer validation failed because generated Swift snapshots are absent from snapshots/out."},
+    {"command": "npm run visual:qa -- --example button-primary --themeVariant neutralLight --scheme light --no-build", "status": "fail", "summary": "npm reported Missing script: visual:qa."}
+  ],
+  "status_doc": "CONTEXT/status.md"
+}
