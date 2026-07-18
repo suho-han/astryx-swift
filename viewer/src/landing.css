@@ -1,0 +1,155 @@
+.landing-skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  transform: translateY(-180%);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-4);
+  color: var(--viewer-page);
+  background: var(--viewer-text);
+  font-weight: 700;
+}
+
+.landing-skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.landing-main {
+  display: grid;
+  gap: var(--space-7);
+  padding: var(--space-14) 0 var(--space-10);
+}
+
+.landing-hero {
+  max-width: var(--hero-width);
+}
+
+.landing-kicker {
+  margin: 0 0 var(--space-3);
+  color: var(--viewer-accent);
+  text-transform: uppercase;
+  font-size: var(--type-label);
+  font-weight: 800;
+}
+
+.landing-hero h1 {
+  margin: 0;
+  font-size: var(--type-display);
+  line-height: 0.9;
+}
+
+.landing-summary {
+  max-width: var(--summary-width);
+  margin: var(--space-6) 0 0;
+  color: var(--viewer-soft);
+  font-size: var(--type-body-lg);
+  line-height: 1.55;
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+}
+
+.landing-button {
+  display: inline-flex;
+  min-height: var(--button-height);
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width) solid var(--viewer-border-strong);
+  border-radius: var(--radius-pill);
+  padding: var(--space-3) var(--type-title);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.landing-button-primary {
+  color: var(--viewer-page);
+  background: var(--viewer-text);
+}
+
+.landing-button-secondary {
+  color: var(--viewer-text);
+  background: var(--viewer-control);
+}
+
+.landing-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.landing-card,
+.landing-links {
+  padding: var(--space-6);
+}
+
+.landing-card h2,
+.landing-links h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--type-title);
+  font-weight: 800;
+}
+
+.landing-card p,
+.landing-links p,
+.landing-footer p {
+  margin: 0;
+  color: var(--viewer-muted);
+  line-height: 1.5;
+}
+
+.landing-code {
+  max-width: 100%;
+  margin: var(--space-4) 0 0;
+  overflow-x: auto;
+  border-radius: var(--radius-code);
+  padding: var(--space-4);
+  color: var(--viewer-page);
+  background: var(--viewer-text);
+}
+
+.landing-code code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 700 var(--type-label) / 1.6 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+.landing-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.landing-footer {
+  margin-bottom: var(--space-6);
+  padding: var(--type-title) var(--space-6);
+}
+
+@media (max-width: 760px) {
+  .landing-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .landing-nav {
+    justify-content: flex-start;
+  }
+
+  .landing-main {
+    padding-top: var(--space-7);
+  }
+
+  .landing-summary {
+    font-size: var(--type-title);
+  }
+
+  .landing-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
