@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-16T18:05:00Z",
+  "generated_at": "2026-07-18T06:38:55Z",
   "team_run": "execute-the-approved-ralplan-p-a21979f9",
   "overall_readiness": "UNVERIFIED",
   "readiness_pass": false,
@@ -14,12 +14,12 @@
     "missing_platform_passes": false
   },
   "remote": {
-    "status": "failed",
+    "status": "passed",
     "command": "git ls-remote https://github.com/suho-han/astryx-swift.git main",
     "canonical_url": "https://github.com/suho-han/astryx-swift.git",
-    "remote_main_sha": "ca06c470a072d43341af86867bf50206290c9005",
-    "local_head_sha": "f0575307a86743195e5ad33ead1af177099165e9",
-    "matches_local_head": false
+    "remote_main_sha": "39ddeb12b09ac977bce224c78305c7b9e89af40d",
+    "local_head_sha": "39ddeb12b09ac977bce224c78305c7b9e89af40d",
+    "matches_local_head": true
   },
   "docs": {
     "status": "passed",
@@ -40,7 +40,7 @@
       "status": "unavailable",
       "build_success": false,
       "non_degraded_pixel_evidence": false,
-      "reason": "No available iOS 17.x simulator was found."
+      "reason": "no available iOS 17.x simulator was found"
     },
     "macos14": {
       "status": "environment_mismatch",
@@ -75,17 +75,56 @@
     "publishes_pages": false
   },
   "commands": [
-    {"command": "node --check scripts/consumer-smoke.mjs && node --check viewer/scripts/validate-landing.mjs", "status": "passed"},
-    {"command": "node scripts/consumer-smoke.mjs --self-test", "status": "passed"},
-    {"command": "node scripts/consumer-smoke.mjs", "status": "failed_expected_unverified", "summary": "Remote SHA mismatch, no iOS 17 simulator, and host is macOS 26.6 instead of macOS 14.x; macOS smoke build/test and non-degraded pixel evidence passed."},
-    {"command": "swift test", "status": "passed", "summary": "Executed 61 XCTest tests with 0 failures; Swift Testing reported 0 tests in 0 suites passed."},
-    {"command": "node scripts/verify-zero-dep.mjs", "status": "passed"},
-    {"command": "npm run manifest:validate", "status": "passed", "summary": "Manifest validation passed for 198 examples."},
-    {"command": "cd viewer && npm run build", "status": "passed"},
-    {"command": "cd viewer && npm run validate", "status": "passed", "summary": "Viewer validation passed for 198 examples."},
-    {"command": "cd viewer && npm run validate:landing", "status": "passed", "summary": "Landing validation passed with 24 checks."},
-    {"command": "cd viewer && VITE_PUBLIC_BASE=/astryx-swift/ npm run build", "status": "passed"},
-    {"command": "cd viewer && npm run validate:landing", "status": "passed", "summary": "Pages-base landing validation passed with 24 checks."}
+    {
+      "command": "node --check scripts/consumer-smoke.mjs && node --check viewer/scripts/validate-landing.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/consumer-smoke.mjs --self-test",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/consumer-smoke.mjs",
+      "status": "failed_expected_unverified",
+      "summary": "Canonical remote SHA matched local HEAD and macOS smoke build/test plus non-degraded pixel evidence passed; readiness remains unverified because no iOS 17 simulator is available and host is macOS 26.6 instead of macOS 14.x."
+    },
+    {
+      "command": "swift test",
+      "status": "passed",
+      "summary": "Executed 61 XCTest tests with 0 failures; Swift Testing reported 0 tests in 0 suites passed."
+    },
+    {
+      "command": "node scripts/verify-zero-dep.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "npm run manifest:validate",
+      "status": "passed",
+      "summary": "Manifest validation passed for 198 examples."
+    },
+    {
+      "command": "cd viewer && npm run build",
+      "status": "passed"
+    },
+    {
+      "command": "cd viewer && npm run validate",
+      "status": "passed",
+      "summary": "Viewer validation passed for 198 examples."
+    },
+    {
+      "command": "cd viewer && npm run validate:landing",
+      "status": "passed",
+      "summary": "Landing validation passed with 24 checks."
+    },
+    {
+      "command": "cd viewer && VITE_PUBLIC_BASE=/astryx-swift/ npm run build",
+      "status": "passed"
+    },
+    {
+      "command": "cd viewer && npm run validate:landing",
+      "status": "passed",
+      "summary": "Pages-base landing validation passed with 24 checks."
+    }
   ],
   "status_doc": {
     "path": "CONTEXT/status.md",

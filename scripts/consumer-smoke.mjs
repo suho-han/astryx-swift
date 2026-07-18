@@ -138,6 +138,7 @@ function xcodebuildList() {
 function resolvePackages(remoteHead) {
   rmrf(path.join(scratchRoot, 'DerivedData'));
   rmrf(path.join(scratchRoot, 'SourcePackages'));
+  rmrf(path.join(smokeRoot, 'Package.resolved'));
   mkdirp(scratchRoot);
 
   const result = run('xcodebuild', [
@@ -145,6 +146,7 @@ function resolvePackages(remoteHead) {
     '-scheme', REQUIRED_SCHEME,
     '-derivedDataPath', path.join(scratchRoot, 'DerivedData'),
     '-clonedSourcePackagesDirPath', path.join(scratchRoot, 'SourcePackages'),
+    '-disablePackageRepositoryCache',
   ], { cwd: smokeRoot, timeout: 600_000 });
 
   const report = {
@@ -299,6 +301,7 @@ function runPlatformSmoke(platform, destination, extra = {}) {
     '-scheme', REQUIRED_SCHEME,
     '-derivedDataPath', path.join(scratchRoot, 'DerivedData'),
     '-clonedSourcePackagesDirPath', path.join(scratchRoot, 'SourcePackages'),
+    '-disablePackageRepositoryCache',
     '-resultBundlePath', resultBundle,
     '-destination', destination,
   ];

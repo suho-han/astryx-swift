@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-16T18:02:36.354Z",
+  "generatedAt": "2026-07-18T06:37:54.979Z",
   "canonicalRemote": "https://github.com/suho-han/astryx-swift.git",
   "branch": "main",
   "remote": {
     "schemaVersion": 1,
     "repository": "https://github.com/suho-han/astryx-swift.git",
     "branch": "main",
-    "checkedAt": "2026-07-16T18:02:20.838Z",
-    "localHead": "f0575307a86743195e5ad33ead1af177099165e9",
-    "remoteHead": "ca06c470a072d43341af86867bf50206290c9005",
-    "status": "failed",
+    "checkedAt": "2026-07-18T06:37:37.344Z",
+    "localHead": "39ddeb12b09ac977bce224c78305c7b9e89af40d",
+    "remoteHead": "39ddeb12b09ac977bce224c78305c7b9e89af40d",
+    "status": "passed",
     "checks": {
       "unauthenticatedLsRemote": true,
       "localHeadAvailable": true,
-      "remoteMatchesLocalHead": false
+      "remoteMatchesLocalHead": true
     },
     "commands": {
       "remote": {
@@ -22,7 +22,7 @@
         "ok": true,
         "status": 0,
         "signal": null,
-        "stdout": "ca06c470a072d43341af86867bf50206290c9005\trefs/heads/main",
+        "stdout": "39ddeb12b09ac977bce224c78305c7b9e89af40d\trefs/heads/main",
         "stderr": ""
       },
       "local": {
@@ -30,7 +30,7 @@
         "ok": true,
         "status": 0,
         "signal": null,
-        "stdout": "f0575307a86743195e5ad33ead1af177099165e9",
+        "stdout": "39ddeb12b09ac977bce224c78305c7b9e89af40d",
         "stderr": ""
       }
     }
@@ -54,11 +54,11 @@
   "packageResolution": {
     "status": "passed",
     "command": {
-      "command": "xcodebuild -resolvePackageDependencies -scheme ConsumerSmoke-Package -derivedDataPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData -clonedSourcePackagesDirPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/SourcePackages",
+      "command": "xcodebuild -resolvePackageDependencies -scheme ConsumerSmoke-Package -derivedDataPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData -clonedSourcePackagesDirPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/SourcePackages -disablePackageRepositoryCache",
       "ok": true,
       "status": 0,
       "signal": null,
-      "stdout": "Command line invocation:\n    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -scheme ConsumerSmoke-Package -derivedDataPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData -clonedSourcePackagesDirPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/SourcePackages\n\nResolve Package Graph\n\nFetching from https://github.com/suho-han/astryx-swift.git (cached)\n\nCreating working copy of package ‘astryx-swift’\n\nChecking out main (ca06c47) of package ‘astryx-swift’\n\nResolve Package Graph\n\n\nResolved source packages:\n  ConsumerSmoke: /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke\n  Astryft: https://github.com/suho-han/astryx-swift.git @ main (ca06c47)\n\nresolved source packages: ConsumerSmoke, Astryft",
+      "stdout": "Command line invocation:\n    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -scheme ConsumerSmoke-Package -derivedDataPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData -clonedSourcePackagesDirPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/SourcePackages -disablePackageRepositoryCache\n\nResolve Package Graph\n\nFetching from https://github.com/suho-han/astryx-swift.git\n\nCreating working copy of package ‘astryx-swift’\n\nChecking out main (39ddeb1) of package ‘astryx-swift’\n\nResolve Package Graph\n\n\nResolved source packages:\n  ConsumerSmoke: /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke\n  Astryft: https://github.com/suho-han/astryx-swift.git @ main (39ddeb1)\n\nresolved source packages: ConsumerSmoke, Astryft",
       "stderr": ""
     },
     "resolvedFile": "SmokeTests/ConsumerSmoke/Package.resolved",
@@ -67,7 +67,7 @@
       "kind": "remoteSourceControl",
       "location": "https://github.com/suho-han/astryx-swift.git",
       "branch": "main",
-      "revision": "ca06c470a072d43341af86867bf50206290c9005"
+      "revision": "39ddeb12b09ac977bce224c78305c7b9e89af40d"
     },
     "errors": []
   },
@@ -123,11 +123,11 @@
       "buildSuccess": true,
       "testSuccess": true,
       "command": {
-        "command": "xcodebuild test -scheme ConsumerSmoke-Package -derivedDataPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData -clonedSourcePackagesDirPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/SourcePackages -resultBundlePath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/ResultBundles/macos.xcresult -destination platform=macOS",
+        "command": "xcodebuild test -scheme ConsumerSmoke-Package -derivedDataPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData -clonedSourcePackagesDirPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/SourcePackages -disablePackageRepositoryCache -resultBundlePath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/ResultBundles/macos.xcresult -destination platform=macOS",
         "ok": true,
         "status": 0,
         "signal": null,
-        "stdout": "Command line invocation:\n    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -scheme ConsumerSmoke-Package -derivedDataPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData -clonedSourcePackagesDirPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/SourcePackages -resultBundlePath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/ResultBundles/macos.xcresult -destination platform=macOS\n\nResolve Package Graph\n\n\nResolved source packages:\n  Astryft: https://github.com/suho-han/astryx-swift.git @ main (ca06c47)\n  ConsumerSmoke: /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke\n\nWriting result bundle at path:\n\t/Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/ResultBundles/macos.xcresult\n\nComputePackagePrebuildTargetDependencyGraph\n\nPrepare packages\n\nCreateBuildRequest\n\nSendProjectDescription\n\nCreateBuildOperation\n\nComputeTargetDependencyGraph\nnote: Building targets in dependency order\nnote: Target dependency graph (3 targets)\n    Target 'ConsumerSmokeTests' in project 'ConsumerSmoke'\n        ➜ Explicit dependency on target 'Astryft' in project 'Astryft'\n    Target 'Astryft' in project 'Astryft'\n        ➜ Explicit dependency on target 'Astryft' in project 'Astryft'\n    Target 'Astryft' in project 'Astryft' (no dependencies)\n\nGatherProvisioningInputs\n\nCreateBuildDescription\n\nExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -x c -c /dev/null\n\nExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version\n\nExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details\n\nBuild description signature: be26a6df45dfa299118e0f4acaa119b4\nBuild description path: /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex/XCBuildData/be26a6df45dfa299118e0f4acaa119b4.xcbuilddata\nClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-e082c4a02f00227109f4ed75e425c832.sdkstatcache\n    cd /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.swiftpm/xcode\n    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -o /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-e082c4a02f00227109f4ed75e425c832.sdkstatcache\n\nCreateBuildDirectory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Products\n    cd /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.swiftpm/xcode\n    builtin-create-build-directory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Products\n\nCreateBuildDirectory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex\n    cd /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.swiftpm/xcode\n    builtin-create-build-directory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex\n\nCreateBuildDirectory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules\n    cd /Users/suhohan/Projects/astry",
+        "stdout": "Command line invocation:\n    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -scheme ConsumerSmoke-Package -derivedDataPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData -clonedSourcePackagesDirPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/SourcePackages -disablePackageRepositoryCache -resultBundlePath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/ResultBundles/macos.xcresult -destination platform=macOS\n\nResolve Package Graph\n\n\nResolved source packages:\n  Astryft: https://github.com/suho-han/astryx-swift.git @ main (39ddeb1)\n  ConsumerSmoke: /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke\n\nWriting result bundle at path:\n\t/Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/ResultBundles/macos.xcresult\n\nComputePackagePrebuildTargetDependencyGraph\n\nPrepare packages\n\nCreateBuildRequest\n\nSendProjectDescription\n\nCreateBuildOperation\n\nComputeTargetDependencyGraph\nnote: Building targets in dependency order\nnote: Target dependency graph (3 targets)\n    Target 'ConsumerSmokeTests' in project 'ConsumerSmoke'\n        ➜ Explicit dependency on target 'Astryft' in project 'Astryft'\n    Target 'Astryft' in project 'Astryft'\n        ➜ Explicit dependency on target 'Astryft' in project 'Astryft'\n    Target 'Astryft' in project 'Astryft' (no dependencies)\n\nGatherProvisioningInputs\n\nCreateBuildDescription\n\nExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -x c -c /dev/null\n\nExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version\n\nExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details\n\nBuild description signature: 90f850bdd15b6ff19681f7fb61c4c3e5\nBuild description path: /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex/XCBuildData/90f850bdd15b6ff19681f7fb61c4c3e5.xcbuilddata\nClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-e082c4a02f00227109f4ed75e425c832.sdkstatcache\n    cd /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.swiftpm/xcode\n    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -o /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-e082c4a02f00227109f4ed75e425c832.sdkstatcache\n\nCreateBuildDirectory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Products\n    cd /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.swiftpm/xcode\n    builtin-create-build-directory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Products\n\nCreateBuildDirectory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex\n    cd /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.swiftpm/xcode\n    builtin-create-build-directory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex\n\nCreateBuildDirectory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules\n    c",
         "stderr": ""
       },
       "resultBundle": "SmokeTests/ConsumerSmoke/.smoke-scratch/ResultBundles/macos.xcresult",
@@ -153,7 +153,6 @@
   "readiness": {
     "status": "unverified",
     "errors": [
-      "public remote gate did not pass",
       "ios smoke did not pass with non-degraded pixel evidence",
       "macOS smoke host must be macOS 14.x for readiness, got 26.6"
     ]
