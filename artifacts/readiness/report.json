@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-07-18T08:35:41Z",
+  "generated_at": "2026-07-18T08:43:49Z",
   "team_run": "execute-the-approved-ralplan-p-a21979f9",
   "overall_readiness": "PASSED",
   "readiness_pass": true,
-  "publish_deferred": true,
-  "publish_executed": false,
+  "publish_deferred": false,
+  "publish_executed": true,
   "required_pass_condition": "macOS 26.x host consumer smoke must pass with build success, canonical remote SHA, existing PNG evidence, positive dimensions, and non-degraded pixel evidence.",
   "failure_policy": {
     "layout_only_passes": false,
@@ -66,7 +66,9 @@
     "vite_config_reads_public_base_env": true,
     "copies_404_fallback": true,
     "uploads_pages_artifact": true,
-    "publishes_pages": false
+    "publishes_pages": true,
+    "workflow_name": "Viewer Pages Deploy",
+    "deploy_action": "actions/deploy-pages@v4"
   },
   "commands": [
     {

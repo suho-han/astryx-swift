@@ -1,4 +1,4 @@
-name: Viewer Pages Artifact
+name: Viewer Pages Deploy
 
 on:
   workflow_dispatch:
@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-pages-artifact:
-    name: Build viewer Pages artifact
+  build-and-deploy-pages:
+    name: Build and deploy viewer Pages
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -47,7 +47,11 @@ jobs:
       - name: Add SPA fallback
         run: cp viewer/dist/index.html viewer/dist/404.html
 
-      - name: Upload Pages artifact without publishing
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: viewer/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

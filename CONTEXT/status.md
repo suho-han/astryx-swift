@@ -47,4 +47,4 @@
 - Readiness execution for the approved ralplan plan is integrated under team run `execute-the-approved-ralplan-p-a21979f9`.
 - Overall readiness is **PASSED** for the current macOS-only gate: public remote `main` matches local HEAD (`d6cc3667fb47ccaf1f111bf72127841e211e5157`), and the required smoke host is the current macOS 26.x environment.
 - macOS 26.6 consumer smoke builds/tests successfully against the canonical public remote SHA and produces non-degraded `Astryft.Button(label: "Continue", action: {})` pixel evidence through `imageRenderer`; see `artifacts/readiness/consumer-smoke/report.json`. iOS simulator coverage is intentionally no longer part of the readiness gate.
-- GitHub Pages deployment is configuration-only with base `/astryx-swift/`; actual publish remains deferred pending separate manual approval.
+- GitHub Pages deployment is enabled through `.github/workflows/deploy-viewer.yml` with base `/astryx-swift/`; the workflow now uploads the Pages artifact and publishes it via `actions/deploy-pages@v4`.
