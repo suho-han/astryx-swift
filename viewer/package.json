@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "npm run validate",
     "dev": "vite --host 127.0.0.1",
+    "prebuild": "npm run validate",
     "build": "vite build",
     "validate": "node scripts/validate-viewer.mjs",
     "validate:landing": "node scripts/validate-landing.mjs",
