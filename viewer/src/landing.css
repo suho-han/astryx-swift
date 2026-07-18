@@ -1,5 +1,6 @@
 body[data-astryft-route="landing"],
-body[data-astryft-route="compare"] {
+body[data-astryft-route="compare"],
+body[data-astryft-route="docs"] {
   margin: 0;
   background: #f7f3ec;
 }
@@ -104,6 +105,7 @@ body[data-astryft-route="compare"] {
   font-size: clamp(44px, 8vw, 88px);
   line-height: 0.9;
   letter-spacing: -0.075em;
+  font-weight: 700;
 }
 
 .landing-summary {
@@ -183,14 +185,84 @@ body[data-astryft-route="compare"] {
   overflow-x: auto;
   margin: 16px 0 0;
   border-radius: 16px;
-  padding: 16px;
+  padding: 38px 16px 16px;
+  position: relative;
   background: #171717;
   color: #fffaf2;
 }
 
 .landing-code code {
-  font: 700 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font: 400 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   white-space: pre;
+}
+
+.landing-code::before {
+  content: attr(data-language);
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  color: rgb(255 250 242 / 62%);
+  font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.code-copy-button {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  min-height: 26px;
+  border: 1px solid rgb(255 250 242 / 24%);
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: rgb(255 250 242 / 8%);
+  color: #fffaf2;
+  font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  cursor: pointer;
+}
+
+.code-copy-button:hover {
+  background: rgb(255 250 242 / 16%);
+}
+
+.code-copy-button:focus-visible {
+  outline: 3px solid #c73a46;
+  outline-offset: 2px;
+}
+
+.code-copy-button[data-state="copied"] {
+  border-color: #86efac;
+  color: #86efac;
+}
+
+.code-copy-button[data-state="failed"] {
+  border-color: #ffb4ab;
+  color: #ffb4ab;
+}
+
+.landing-code .token-keyword,
+.landing-code .token-attribute {
+  color: #ffb4ab;
+}
+
+.landing-code .token-type {
+  color: #93c5fd;
+}
+
+.landing-code .token-property {
+  color: #fcd34d;
+}
+
+.landing-code .token-string {
+  color: #86efac;
+}
+
+.landing-code .token-number {
+  color: #c4b5fd;
+}
+
+.landing-code .token-comment {
+  color: #a3a3a3;
 }
 
 .landing-links ul {

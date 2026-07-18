@@ -1,43 +1,56 @@
 # Astryft
-[![CI](https://github.com/suho-han/astryx-swift/actions/workflows/ci.yml/badge.svg)](https://github.com/suho-han/astryx-swift/actions/workflows/ci.yml)
 
-Astryft is a SwiftUI port of Meta's astryx design system. The package name and public module are `Astryft`, imported by consumers with:
+Astryft is a SwiftUI package that brings Meta's astryx design system to native Apple apps.
 
 ```swift
 import Astryft
 ```
 
-## Phase 1 scope
+## What is included
 
-Phase 1 establishes the first SwiftUI foundation for astryx parity:
+Astryft currently provides:
 
-- Neutral light and dark token/theme system.
-- Approximately 25 core components using the original astryx type names.
-- Three templates composed from core components.
-- Snapshot generation with a web comparison viewer for React-original vs Swift-rendered output.
-- Getting-started documentation after the scaffold is in place.
+- A zero-runtime-dependency `Astryft` Swift library product.
+- SwiftUI components that follow astryx naming and design vocabulary.
+- Theme variants for Neutral, Stone, Gothic, Matcha, Y2K, Butter, and Chocolate.
+- Snapshot tooling and a web comparison viewer for checking Swift output against the React reference.
+- Getting-started documentation for package consumers.
 
-The shipped `Astryft` library target is constrained to zero external runtime dependencies. Tooling and comparison surfaces live outside the library product boundary.
+Tooling and viewer code live outside the shipped Swift library boundary.
 
-## Install from SwiftPM
+## Install
 
-Use the canonical public repository URL while Astryft is pre-release:
+Add the package from the public repository:
 
 ```swift
 .package(url: "https://github.com/suho-han/astryx-swift.git", branch: "main")
 ```
 
-Then depend on the `Astryft` product:
+Then depend on the product:
 
 ```swift
 .product(name: "Astryft", package: "astryx-swift")
 ```
 
-`0.0.0` remains the pre-release milestone version; no semver tag is required for this branch-pinned readiness milestone.
+Astryft is still pre-release, so use the `main` branch until a semver tag is available.
 
-## Basic verification commands
+## First use
 
-These commands cover the current Phase 1 token, component, snapshot, and viewer surfaces:
+```swift
+import SwiftUI
+import Astryft
+
+struct ContentView: View {
+    var body: some View {
+        Astryft.Button(label: "Continue", action: {})
+            .astryftTheme(.neutralLight)
+    }
+}
+```
+
+For more setup details, read `docs/getting-started.md` or open the docs page in the viewer.
+
+## Verify locally
 
 ```sh
 npm install

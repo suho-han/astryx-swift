@@ -1,15 +1,9 @@
 import React from 'react';
 import './landing.css';
+import {SharedHeader, docsPathFor, pathFor, repoURL} from './shared.jsx';
+import {CodeBlock} from './code-highlight.jsx';
 
 const canonicalPackageURL = 'https://github.com/suho-han/astryx-swift.git';
-const gettingStartedURL = 'https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md';
-const readmeURL = 'https://github.com/suho-han/astryx-swift/blob/main/README.md';
-const packageURL = 'https://github.com/suho-han/astryx-swift';
-
-function withBase(basePath, targetPath) {
-  const normalizedBase = basePath.endsWith('/') ? basePath : `${basePath}/`;
-  return `${normalizedBase}${targetPath.replace(/^\//, '')}`;
-}
 
 const buttonExample = `import SwiftUI
 import Astryft
@@ -22,19 +16,13 @@ struct ContentView: View {
 }`;
 
 export default function Landing({basePath = '/'}) {
-  const compareHref = withBase(basePath, '/compare');
+  const compareHref = pathFor(basePath, '/compare');
+  const gettingStartedHref = docsPathFor(basePath, 'getting-started');
 
   return (
     <div className="landing-page">
       <a className="landing-skip-link" href="#landing-main">Skip to main content</a>
-      <header className="landing-header">
-        <a className="landing-brand" href={withBase(basePath, '/')}>Astryft</a>
-        <nav className="landing-nav" aria-label="Primary">
-          <a href={gettingStartedURL}>Getting started</a>
-          <a href={readmeURL}>README</a>
-          <a href={compareHref}>Compare</a>
-        </nav>
-      </header>
+      <SharedHeader basePath={basePath} activeRoute="/" />
 
       <main id="landing-main" className="landing-main">
         <section className="landing-hero" aria-labelledby="landing-title">
@@ -44,7 +32,7 @@ export default function Landing({basePath = '/'}) {
             Add the package from GitHub, render your first Astryft button, and compare SwiftUI output against the React source of truth.
           </p>
           <div className="landing-actions" aria-label="Primary actions">
-            <a className="landing-button landing-button-primary" href={gettingStartedURL}>Read the setup guide</a>
+            <a className="landing-button landing-button-primary" href={gettingStartedHref}>Read the setup guide</a>
             <a className="landing-button landing-button-secondary" href={compareHref}>Open comparison viewer</a>
           </div>
         </section>
@@ -53,22 +41,20 @@ export default function Landing({basePath = '/'}) {
           <article className="landing-card">
             <h2>SwiftPM branch install</h2>
             <p>Pin the public repository to <code>main</code> for this readiness milestone.</p>
-            <pre className="landing-code"><code>{`.package(url: "${canonicalPackageURL}", branch: "main")`}</code></pre>
+            <CodeBlock className="landing-code" language="swift">{`.package(url: "${canonicalPackageURL}", branch: "main")`}</CodeBlock>
           </article>
 
           <article className="landing-card">
             <h2>First component</h2>
             <p>Render a SwiftUI-native Astryft button with the Neutral light theme.</p>
-            <pre className="landing-code"><code>{buttonExample}</code></pre>
+            <CodeBlock className="landing-code" language="swift">{buttonExample}</CodeBlock>
           </article>
         </section>
 
         <section className="landing-links" aria-labelledby="landing-links-title">
           <h2 id="landing-links-title">Project links</h2>
           <ul>
-            <li><a href={packageURL}>GitHub repository</a></li>
-            <li><a href={gettingStartedURL}>GitHub getting-started docs</a></li>
-            <li><a href={readmeURL}>GitHub README</a></li>
+            <li><a href={repoURL}>GitHub repository</a></li>
           </ul>
         </section>
       </main>

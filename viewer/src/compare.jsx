@@ -1,4 +1,5 @@
 import React, {Component, useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {useFillIds} from '@lobehub/icons/es/hooks/useFillId.js';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
 import '@astryxdesign/theme-neutral/theme.css';
@@ -10,16 +11,10 @@ import '@astryxdesign/theme-butter/theme.css';
 import '@astryxdesign/theme-chocolate/theme.css';
 import './landing.css';
 import './styles.css';
+import {SharedHeader} from './shared.jsx';
 import {activationAttributesForPair, examplesManifest, getDefaultPair, snapshotFileName, themeForPair, themePairs, validateViewerManifest} from './manifest.js';
 import {reactExamples} from './examples.jsx';
 
-const gettingStartedURL = 'https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md';
-const readmeURL = 'https://github.com/suho-han/astryx-swift/blob/main/README.md';
-
-function withBase(basePath, targetPath) {
-  const normalizedBase = basePath.endsWith('/') ? basePath : `${basePath}/`;
-  return `${normalizedBase}${targetPath.replace(/^\//, '')}`;
-}
 
 const snapshotUrls = import.meta.glob('../../snapshots/out/*.png', {
   eager: true,
@@ -89,10 +84,10 @@ export default function CompareApp({basePath = '/'} = {}) {
   return (
     <CompareFrame basePath={basePath}>
       <main id="compare-main" className="landing-main compare-main viewer-shell">
-        <section className="viewer-header" aria-labelledby="compare-title">
-          <p className="eyebrow">Astryft Phase 3</p>
-          <h1 id="compare-title">React original vs Swift snapshot</h1>
-          <p>One validated manifest drives the live React pane and generated Swift PNG lookup.</p>
+        <section className="landing-hero compare-hero" aria-labelledby="compare-title">
+          <p className="landing-kicker">Astryft Phase 3</p>
+          <h1 id="compare-title">Compare React and Swift output.</h1>
+          <p className="landing-summary">One validated manifest drives the live React pane and generated Swift PNG lookup.</p>
         </section>
 
         <section className="viewer-layout" aria-label="Comparison workspace">
@@ -123,14 +118,19 @@ export default function CompareApp({basePath = '/'} = {}) {
 
             <section className="comparison-grid">
               <article className="pane">
-                <div className="pane-title">React original live render</div>
-                <div className="render-surface" {...activationAttributes}>
-                  {ReactExample ? <ReactExample /> : <MissingExample id={selectedExample.id} />}
+                <PaneTitle label="Astryx" icons={<><TypeScriptLogo /><ReactLogo /></>} />
+                <div className="render-surface react-render-surface" {...activationAttributes}>
+                  <ExamplePageComponent
+                    Example={ReactExample}
+                    activePair={activePair}
+                    exampleID={selectedExample.id}
+                    density="full"
+                  />
                 </div>
               </article>
 
               <article className="pane">
-                <div className="pane-title">Swift ImageRenderer snapshot</div>
+                <PaneTitle label="Astryft" icons={<SwiftLogo />} />
                 <div className="render-surface swift-surface" data-scheme={activePair.scheme}>
                   {swiftSnapshotURL ? (
                     <img src={swiftSnapshotURL} alt={`${selectedExample.id} Swift snapshot for ${pairKey(activePair)}`} />
@@ -148,20 +148,11 @@ export default function CompareApp({basePath = '/'} = {}) {
 }
 
 function CompareFrame({basePath, children}) {
-  const homeHref = withBase(basePath, '/');
-  const compareHref = withBase(basePath, '/compare');
 
   return (
     <div className="landing-page compare-page">
       <a className="landing-skip-link" href="#compare-main">Skip to main content</a>
-      <header className="landing-header">
-        <a className="landing-brand" href={homeHref}>Astryft</a>
-        <nav className="landing-nav" aria-label="Primary">
-          <a href={gettingStartedURL}>Getting started</a>
-          <a href={readmeURL}>README</a>
-          <a href={compareHref} aria-current="page">Compare</a>
-        </nav>
-      </header>
+      <SharedHeader basePath={basePath} activeRoute="/compare" />
 
       {children}
 
@@ -169,6 +160,57 @@ function CompareFrame({basePath, children}) {
         <p>Comparison viewer uses generated Swift snapshots and live React fixtures from the same manifest contract.</p>
       </footer>
     </div>
+  );
+}
+
+function PaneTitle({label, icons}) {
+  return (
+    <div className="pane-title">
+      <span>{label}</span>
+      <span className="pane-title-icons" aria-hidden="true">{icons}</span>
+    </div>
+  );
+}
+
+function TypeScriptLogo({size = 22}) {
+  return (
+    <svg className="brand-logo brand-logo-typescript" width={size} height={size} viewBox="0 0 24 24" role="img" aria-label="TypeScript">
+      <rect width="24" height="24" rx="5" fill="#3178c6" />
+      <path fill="#fff" d="M13.22 10.28h-2.56v7.15H8.94v-7.15H6.38V8.86h6.84v1.42Zm.65 6.2v-1.72c.48.4 1.08.7 1.8.9.4.12.8.18 1.2.18.38 0 .68-.06.9-.2.22-.14.33-.33.33-.58a.65.65 0 0 0-.15-.44 1.4 1.4 0 0 0-.43-.34c-.18-.1-.38-.2-.62-.28l-.78-.3a3.98 3.98 0 0 1-1.57-.99 2.1 2.1 0 0 1-.52-1.45c0-.8.3-1.42.9-1.85.6-.44 1.4-.66 2.4-.66.98 0 1.7.11 2.18.34v1.6a3.76 3.76 0 0 0-2.08-.6c-.34 0-.62.06-.85.18-.22.12-.34.3-.34.53 0 .25.12.45.36.6.24.16.66.35 1.25.56.42.15.78.31 1.08.49.31.17.57.37.77.59.21.22.36.47.47.75.1.27.15.59.15.95 0 .86-.3 1.5-.92 1.9-.6.41-1.43.62-2.48.62-.34 0-.69-.03-1.05-.09-.35-.05-.69-.14-1-.25-.32-.11-.58-.25-.77-.41Z" />
+    </svg>
+  );
+}
+
+function ReactLogo({size = 22}) {
+  const [orbitA, orbitB, orbitC] = useFillIds('react-logo', 3);
+  return (
+    <svg className="brand-logo brand-logo-react" width={size} height={size} viewBox="0 0 24 24" role="img" aria-label="React">
+      <defs>
+        <linearGradient id={orbitA.id} x1="2" x2="22" y1="12" y2="12"><stop stopColor="#61dafb" /><stop offset="1" stopColor="#2f9fd7" /></linearGradient>
+        <linearGradient id={orbitB.id} x1="4" x2="20" y1="4" y2="20"><stop stopColor="#61dafb" /><stop offset="1" stopColor="#2f9fd7" /></linearGradient>
+        <linearGradient id={orbitC.id} x1="4" x2="20" y1="20" y2="4"><stop stopColor="#61dafb" /><stop offset="1" stopColor="#2f9fd7" /></linearGradient>
+      </defs>
+      <ellipse cx="12" cy="12" rx="9.4" ry="3.7" fill="none" stroke={orbitA.fill} strokeWidth="1.45" />
+      <ellipse cx="12" cy="12" rx="9.4" ry="3.7" fill="none" stroke={orbitB.fill} strokeWidth="1.45" transform="rotate(60 12 12)" />
+      <ellipse cx="12" cy="12" rx="9.4" ry="3.7" fill="none" stroke={orbitC.fill} strokeWidth="1.45" transform="rotate(120 12 12)" />
+      <circle cx="12" cy="12" r="2.25" fill="#61dafb" />
+    </svg>
+  );
+}
+
+function SwiftLogo({size = 22}) {
+  const [wing] = useFillIds('swift-logo', 1);
+  return (
+    <svg className="brand-logo brand-logo-swift" width={size} height={size} viewBox="0 0 24 24" role="img" aria-label="Swift">
+      <defs>
+        <linearGradient id={wing.id} x1="5" x2="20" y1="4" y2="20">
+          <stop stopColor="#ff8a1f" />
+          <stop offset="1" stopColor="#f05138" />
+        </linearGradient>
+      </defs>
+      <rect width="24" height="24" rx="5" fill={wing.fill} />
+      <path fill="#fff" d="M18.9 16.16c.48-1.55.16-3.38-.92-5.18a8.7 8.7 0 0 0-.71-.99c.12.58.14 1.14.06 1.68-.1.66-.34 1.29-.73 1.86.03.04.07.08.1.13-1.4-.8-3.34-1.23-5.08-1.1l-4.8-4.77 3.92 5.13-4.93-2.82 5.62 4.47c1.82 1.2 4.36 1.08 5.84-.18.06.04.12.09.18.14-.86.86-2.56 1.44-4.34 1.48-2.12.05-4.28-.6-5.95-1.73 1.36 2.18 3.66 3.83 6.2 3.83 1.52 0 2.64-.4 3.5-.97 1.03.45 1.89 1.21 2.4 2.07.24-.96.14-2.03-.36-3.05Z" />
+    </svg>
   );
 }
 
@@ -281,7 +323,7 @@ function ExamplePicker({activePair, examples, selectedExampleID, onSelectExample
     <section className="sidebar-section example-picker" aria-labelledby="example-picker-heading">
       <div className="sidebar-section-header">
         <h2 id="example-picker-heading">Examples</h2>
-        <p>Filter and select from live React previews.</p>
+        <p>Filter and select from in-page React component previews.</p>
       </div>
       <label className="filter-field">
         <span>Filter examples</span>
@@ -334,6 +376,23 @@ function ExamplePicker({activePair, examples, selectedExampleID, onSelectExample
         )}
       </div>
     </section>
+  );
+}
+
+function ExamplePageComponent({Example, activePair, exampleID, density}) {
+  const activationAttributes = activationAttributesForPair(activePair);
+  return (
+    <div
+      className={`example-page-component example-page-component-${density}`}
+      data-scheme={activePair.scheme}
+      {...activationAttributes}
+    >
+      <PreviewErrorBoundary exampleID={exampleID}>
+        <div className="example-page-component-content">
+          {Example ? <Example /> : <MissingExample id={exampleID} />}
+        </div>
+      </PreviewErrorBoundary>
+    </div>
   );
 }
 
@@ -390,9 +449,12 @@ function LazyExamplePreview({example, activePair, scrollRootRef}) {
           inert={true}
           {...activationAttributes}
         >
-          <PreviewErrorBoundary exampleID={example.id}>
-            {Example ? <Example /> : <MissingExample id={example.id} />}
-          </PreviewErrorBoundary>
+          <ExamplePageComponent
+            Example={Example}
+            activePair={activePair}
+            exampleID={example.id}
+            density="preview"
+          />
         </div>
       ) : (
         <div className="example-preview-placeholder" aria-hidden="true" />

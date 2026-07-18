@@ -29,6 +29,7 @@ function assertSourceContracts() {
   const mainSource = readText('src/main.jsx');
   const compareSource = readText('src/compare.jsx');
   const landingSource = readText('src/landing.jsx');
+  const sharedSource = readText('src/shared.jsx');
   const landingCSS = readText('src/landing.css');
   const indexHTML = readText('index.html');
 
@@ -38,8 +39,8 @@ function assertSourceContracts() {
   record('compare owns fixture imports', compareSource.includes("import {reactExamples} from './examples.jsx'") && compareSource.includes("import.meta.glob('../../snapshots/out/*.png'"), 'compare.jsx must retain examples and snapshot glob imports');
   record('landing has canonical install URL', landingSource.includes('https://github.com/suho-han/astryx-swift.git') && landingSource.includes('branch: "main"'), 'landing install snippet must use canonical branch form');
   record('landing has exact Swift Button example', landingSource.includes('Astryft.Button(label: "Continue", action: {})'), 'landing must include exact Button example');
-  record('landing has GitHub docs links', landingSource.includes('/blob/main/docs/getting-started.md') && landingSource.includes('/blob/main/README.md'), 'landing must link to GitHub docs');
-  record('landing exposes compare route link', landingSource.includes('/compare'), 'landing must link to /compare');
+  record('landing has GitHub docs links', `${landingSource}\n${sharedSource}`.includes('/blob/main/docs/getting-started.md') && `${landingSource}\n${sharedSource}`.includes('/blob/main/README.md'), 'landing must link to GitHub docs');
+  record('landing exposes compare route link', `${landingSource}\n${sharedSource}`.includes('/compare'), 'landing must link to /compare');
   record('landing CSS is scoped', landingCSS.includes('.landing-page') && landingCSS.includes('.landing-card') && landingCSS.includes(':focus-visible') && landingCSS.includes('@media (max-width: 760px)'), 'landing CSS must be scoped, responsive, and keyboard-visible');
   record('index keeps single app entry', indexHTML.includes('/src/main.jsx'), 'index.html must keep Vite app entry');
 }
@@ -319,7 +320,7 @@ async function inspectCompare(session) {
       hasSidebarListbox: Boolean(document.querySelector('.example-options[role="listbox"]')),
       hasSelectedOption: Boolean(document.querySelector('.example-option[aria-selected="true"]')),
       previewCount: previews.length,
-      hasSwiftPane: document.body.innerText.includes('Swift ImageRenderer snapshot'),
+      hasSwiftPane: Boolean(document.querySelector('.swift-surface')),
       hasFatal: document.body.innerText.includes('Manifest validation failed'),
     };
   })()`);
@@ -348,9 +349,10 @@ async function runBrowserChecks(basePath) {
         const screenshotPath = path.join(responsiveDir, `${viewport.name}.png`);
         await captureScreenshot(session, screenshotPath);
         const requiredLinks = [
-          'https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md',
-          'https://github.com/suho-han/astryx-swift/blob/main/README.md',
+          `${origin}${basePath}docs#readme`,
+          `${origin}${basePath}docs#getting-started`,
           `${origin}${basePath}compare`,
+          'https://github.com/suho-han/astryx-swift',
         ];
         const hasLinks = requiredLinks.every(link => inspection.links.includes(link));
         const hasLandmarks = Object.values(inspection.landmarks).every(Boolean);
@@ -369,9 +371,9 @@ async function runBrowserChecks(basePath) {
 
       await setViewport(session, {width: 1366, height: 900});
       await navigate(session, compareURL);
-      await waitForText(session, 'React original vs Swift snapshot');
+      await waitForText(session, 'Compare React and Swift output.');
       const compare = await inspectCompare(session);
-      record('compare route loads lazily', compare.h1 === 'React original vs Swift snapshot' && compare.headerSelectCount === 0 && compare.controlsCount === 0 && compare.hasSidebarListbox && compare.hasSelectedOption && compare.previewCount > 0 && compare.hasSwiftPane && !compare.hasFatal, JSON.stringify(compare));
+      record('compare route loads lazily', compare.h1 === 'Compare React and Swift output.' && compare.headerSelectCount === 0 && compare.controlsCount === 0 && compare.hasSidebarListbox && compare.hasSelectedOption && compare.previewCount > 0 && compare.hasSwiftPane && !compare.hasFatal, JSON.stringify(compare));
       evidence.compare = compare;
     } finally {
       session.close();

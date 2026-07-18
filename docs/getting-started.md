@@ -1,33 +1,69 @@
 # Getting started with Astryft
+
 Source route: https://astryx.atmeta.com/docs/getting-started
+Astryft is a SwiftUI package for building apps with the astryx design system. It works on iOS 17+ and macOS 14+, and the `Astryft` library itself has no external runtime dependencies.
 
+## Quick Start with AI
 
-Astryft is a SwiftUI package. Phase 2 targets iOS 17+ and macOS 14+ with a zero external runtime-dependency `Astryft` library product and seven registry-backed themes: Neutral, Stone, Gothic, Matcha, Y2K, Butter, and Chocolate.
+Use this prompt when you want an AI coding assistant to install Astryft and render a first screen:
 
-## Add the package
+```text
+Add Astryft from https://github.com/suho-han/astryx-swift.git on the main branch.
+Import SwiftUI and Astryft, then create a ContentView with a Heading and primary Button.
+Apply the neutral light theme with .astryftTheme(.neutralLight).
+Keep the Astryft package dependency branch-pinned until a semver tag exists.
+```
 
-In Xcode, add the canonical public repository URL as a Swift Package dependency, then add the `Astryft` product to your app target. Astryft is still pre-release for this readiness milestone: `0.0.0` remains acceptable project metadata, but consumers should pin the public `main` branch until a semver tag exists.
+A good AI-generated first pass should include these pieces:
+
+- `import SwiftUI`
+- `import Astryft`
+- `.package(url: "https://github.com/suho-han/astryx-swift.git", branch: "main")`
+- `.product(name: "Astryft", package: "astryx-swift")`
+- `.astryftTheme(.neutralLight)`
+
+Then ask the assistant to run `swift build` and keep any viewer or snapshot tooling outside the shipped app target.
+
+## 1. Add the package
+
+In Xcode:
+
+1. Open **File → Add Package Dependencies…**
+2. Paste this URL:
+
+```text
+https://github.com/suho-han/astryx-swift.git
+```
+
+3. Choose the `main` branch.
+4. Add the `Astryft` product to your app target.
+
+If you manage dependencies in `Package.swift`, add the package like this:
 
 ```swift
 .package(url: "https://github.com/suho-han/astryx-swift.git", branch: "main")
 ```
 
-Then depend on the product:
+Then add the product to your target:
 
 ```swift
 .product(name: "Astryft", package: "astryx-swift")
 ```
 
-## Import the module
+Astryft is still pre-release, so branch pinning is expected until a semver tag is available.
+
+## 2. Import Astryft
+
+Use Astryft from a SwiftUI file:
 
 ```swift
 import SwiftUI
 import Astryft
 ```
 
-## Apply a theme
+## 3. Render your first Astryft view
 
-`Theme` owns the token variant. SwiftUI `ColorScheme` is only a rendering hint, so choose the token variant explicitly:
+Astryft components are normal SwiftUI views. Build your view, then apply a theme:
 
 ```swift
 struct ContentView: View {
@@ -41,9 +77,11 @@ struct ContentView: View {
 }
 ```
 
-For dark rendering, use the matching dark theme variant and render in a dark color scheme, for example `.astryftTheme(.stoneDark)`. Valid snapshot/viewer pairs are enumerated in `snapshots/manifest/theme-pairs.json`; Phase 2 has 14 pairs: each registered theme's `Light` variant with `light`, and each `Dark` variant with `dark`.
+The theme controls the design tokens. For dark mode, use a matching dark theme such as `.stoneDark`.
 
-Available theme variants are:
+## 4. Pick a theme
+
+Available themes:
 
 - `.neutralLight` / `.neutralDark`
 - `.stoneLight` / `.stoneDark`
@@ -53,8 +91,7 @@ Available theme variants are:
 - `.butterLight` / `.butterDark`
 - `.chocolateLight` / `.chocolateDark`
 
-
-## Render a form
+## 5. Build a small form
 
 ```swift
 struct SettingsExample: View {
@@ -72,11 +109,9 @@ struct SettingsExample: View {
 }
 ```
 
-Theme packages and activation metadata are registry-driven from `snapshots/tokens/themes.json`. The React comparison viewer uses that registry to load theme CSS and set the matching `data-astryx-theme` activation attribute.
+## 6. Compare with the React reference
 
-## Compare against the React original
-
-Generate Swift snapshots and run the viewer:
+To regenerate snapshots and open the comparison viewer:
 
 ```sh
 npm install
@@ -88,8 +123,8 @@ npm run validate
 npm run build
 ```
 
-The viewer uses `snapshots/manifest/examples.json` as the shared contract for live React examples and Swift PNG lookup. Phase 2 is themes-only: it expands the existing Phase-1 examples across the 14 valid theme pairs; new components, templates, and static-state fixtures are deferred to Phase 3.
+The viewer uses `snapshots/manifest/examples.json` to pair live React examples with Swift snapshot images.
 
-## Boundary
+## Boundaries versus the web docs
 
 This Swift-specific mirror does not claim React docs parity, component parity, template parity, behavior parity, or full public-site parity.

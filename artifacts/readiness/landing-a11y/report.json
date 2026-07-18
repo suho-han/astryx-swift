@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-18T08:44:05.070Z",
+  "generatedAt": "2026-07-18T14:16:13.051Z",
   "status": "passed",
   "checks": [
     {
@@ -65,7 +65,7 @@
     {
       "name": "built app script file exists",
       "status": "passed",
-      "detail": "missing built entry /Users/suhohan/Projects/astryx-swift/viewer/dist/assets/index-CWZQrF8C.js"
+      "detail": "missing built entry /Users/suhohan/Projects/astryx-swift/viewer/dist/assets/index-CJ00gx86.js"
     },
     {
       "name": "desktop landing landmarks",
@@ -75,7 +75,7 @@
     {
       "name": "desktop landing links",
       "status": "passed",
-      "detail": "links=http://127.0.0.1:64022/#landing-main, http://127.0.0.1:64022/, https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md, https://github.com/suho-han/astryx-swift/blob/main/README.md, http://127.0.0.1:64022/compare, https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md, http://127.0.0.1:64022/compare, https://github.com/suho-han/astryx-swift, https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md, https://github.com/suho-han/astryx-swift/blob/main/README.md"
+      "detail": "links=http://127.0.0.1:62427/astryx-swift/#landing-main, http://127.0.0.1:62427/astryx-swift/, http://127.0.0.1:62427/astryx-swift/, http://127.0.0.1:62427/astryx-swift/docs#readme, http://127.0.0.1:62427/astryx-swift/docs#getting-started, http://127.0.0.1:62427/astryx-swift/compare, http://127.0.0.1:62427/astryx-swift/docs#getting-started, http://127.0.0.1:62427/astryx-swift/compare, https://github.com/suho-han/astryx-swift"
     },
     {
       "name": "desktop install and Button snippets",
@@ -90,7 +90,7 @@
     {
       "name": "desktop CDP tab-order sequence",
       "status": "passed",
-      "detail": "Skip to main content > Astryft > Getting started > README > Compare > Read the setup guide > Open comparison viewer > GitHub repository > GitHub getting-started docs > GitHub README"
+      "detail": "Skip to main content > Astryft > Home > README > Getting started > Compare > Read the setup guide > Open comparison viewer > Copy > Copy > GitHub repository"
     },
     {
       "name": "mobile landing landmarks",
@@ -100,7 +100,7 @@
     {
       "name": "mobile landing links",
       "status": "passed",
-      "detail": "links=http://127.0.0.1:64022/#landing-main, http://127.0.0.1:64022/, https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md, https://github.com/suho-han/astryx-swift/blob/main/README.md, http://127.0.0.1:64022/compare, https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md, http://127.0.0.1:64022/compare, https://github.com/suho-han/astryx-swift, https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md, https://github.com/suho-han/astryx-swift/blob/main/README.md"
+      "detail": "links=http://127.0.0.1:62427/astryx-swift/#landing-main, http://127.0.0.1:62427/astryx-swift/, http://127.0.0.1:62427/astryx-swift/, http://127.0.0.1:62427/astryx-swift/docs#readme, http://127.0.0.1:62427/astryx-swift/docs#getting-started, http://127.0.0.1:62427/astryx-swift/compare, http://127.0.0.1:62427/astryx-swift/docs#getting-started, http://127.0.0.1:62427/astryx-swift/compare, https://github.com/suho-han/astryx-swift"
     },
     {
       "name": "mobile install and Button snippets",
@@ -115,18 +115,18 @@
     {
       "name": "mobile CDP tab-order sequence",
       "status": "passed",
-      "detail": "Skip to main content > Astryft > Getting started > README > Compare > Read the setup guide > Open comparison viewer > GitHub repository > GitHub getting-started docs > GitHub README"
+      "detail": "Skip to main content > Astryft > Home > README > Getting started > Compare > Read the setup guide > Open comparison viewer > Copy > Copy > GitHub repository"
     },
     {
       "name": "compare route loads lazily",
       "status": "passed",
-      "detail": "{\"h1\":\"React original vs Swift snapshot\",\"headerSelectCount\":0,\"controlsCount\":0,\"hasSidebarListbox\":true,\"hasSelectedOption\":true,\"previewCount\":198,\"hasSwiftPane\":true,\"hasFatal\":false}"
+      "detail": "{\"h1\":\"Compare React and Swift output.\",\"headerSelectCount\":0,\"controlsCount\":0,\"hasSidebarListbox\":true,\"hasSelectedOption\":true,\"previewCount\":198,\"hasSwiftPane\":true,\"hasFatal\":false}"
     }
   ],
   "browserEvidence": {
-    "basePath": "/",
-    "landingURL": "http://127.0.0.1:64022/",
-    "compareURL": "http://127.0.0.1:64022/compare",
+    "basePath": "/astryx-swift/",
+    "landingURL": "http://127.0.0.1:62427/astryx-swift/",
+    "compareURL": "http://127.0.0.1:62427/astryx-swift/compare",
     "viewports": [
       {
         "viewport": {
@@ -144,69 +144,73 @@
             "main": true,
             "footer": true
           },
-          "bodyText": "Skip to main content\nAstryft\nGetting started\nREADME\nCompare\n\nSWIFTUI-NATIVE META ASTRYX REINTERPRETATION\n\nAstryft brings the astryx design vocabulary to SwiftUI.\n\nAdd the package from GitHub, render your first Astryft button, and compare SwiftUI output against the React source of truth.\n\nRead the setup guide\nOpen comparison viewer\nSwiftPM branch install\n\nPin the public repository to main for this readiness milestone.\n\n.package(url: \"https://github.com/suho-han/astryx-swift.git\", branch: \"main\")\nFirst component\n\nRender a SwiftUI-native Astryft button with the Neutral light theme.\n\nimport SwiftUI\nimport Astryft\n\nstruct ContentView: View {\n    var body: some View {\n        Astryft.Button(label: \"Continue\", action: {})\n            .astryftTheme(.neutralLight)\n    }\n}\nProject links\nGitHub repository\nGitHub getting-started docs\nGitHub README\n\nPre-release status: 0.0.0 is acceptable for this milestone; no semver tag is required.",
+          "bodyText": "Skip to main content\nAstryft\nHome\nREADME\nGetting started\nCompare\n\nSWIFTUI-NATIVE META ASTRYX REINTERPRETATION\n\nAstryft brings the astryx design vocabulary to SwiftUI.\n\nAdd the package from GitHub, render your first Astryft button, and compare SwiftUI output against the React source of truth.\n\nRead the setup guide\nOpen comparison viewer\nSwiftPM branch install\n\nPin the public repository to main for this readiness milestone.\n\nCopy\n.package(url: \"https://github.com/suho-han/astryx-swift.git\", branch: \"main\")\nFirst component\n\nRender a SwiftUI-native Astryft button with the Neutral light theme.\n\nCopy\nimport SwiftUI\nimport Astryft\n\nstruct ContentView: View {\n    var body: some View {\n        Astryft.Button(label: \"Continue\", action: {})\n            .astryftTheme(.neutralLight)\n    }\n}\nProject links\nGitHub repository\n\nPre-release status: 0.0.0 is acceptable for this milestone; no semver tag is required.",
           "links": [
-            "http://127.0.0.1:64022/#landing-main",
-            "http://127.0.0.1:64022/",
-            "https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md",
-            "https://github.com/suho-han/astryx-swift/blob/main/README.md",
-            "http://127.0.0.1:64022/compare",
-            "https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md",
-            "http://127.0.0.1:64022/compare",
-            "https://github.com/suho-han/astryx-swift",
-            "https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md",
-            "https://github.com/suho-han/astryx-swift/blob/main/README.md"
+            "http://127.0.0.1:62427/astryx-swift/#landing-main",
+            "http://127.0.0.1:62427/astryx-swift/",
+            "http://127.0.0.1:62427/astryx-swift/",
+            "http://127.0.0.1:62427/astryx-swift/docs#readme",
+            "http://127.0.0.1:62427/astryx-swift/docs#getting-started",
+            "http://127.0.0.1:62427/astryx-swift/compare",
+            "http://127.0.0.1:62427/astryx-swift/docs#getting-started",
+            "http://127.0.0.1:62427/astryx-swift/compare",
+            "https://github.com/suho-han/astryx-swift"
           ],
           "focusable": [
             {
               "tag": "a",
               "text": "Skip to main content",
-              "href": "http://127.0.0.1:64022/#landing-main"
+              "href": "http://127.0.0.1:62427/astryx-swift/#landing-main"
             },
             {
               "tag": "a",
               "text": "Astryft",
-              "href": "http://127.0.0.1:64022/"
+              "href": "http://127.0.0.1:62427/astryx-swift/"
             },
             {
               "tag": "a",
-              "text": "Getting started",
-              "href": "https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md"
+              "text": "Home",
+              "href": "http://127.0.0.1:62427/astryx-swift/"
             },
             {
               "tag": "a",
               "text": "README",
-              "href": "https://github.com/suho-han/astryx-swift/blob/main/README.md"
+              "href": "http://127.0.0.1:62427/astryx-swift/docs#readme"
+            },
+            {
+              "tag": "a",
+              "text": "Getting started",
+              "href": "http://127.0.0.1:62427/astryx-swift/docs#getting-started"
             },
             {
               "tag": "a",
               "text": "Compare",
-              "href": "http://127.0.0.1:64022/compare"
+              "href": "http://127.0.0.1:62427/astryx-swift/compare"
             },
             {
               "tag": "a",
               "text": "Read the setup guide",
-              "href": "https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md"
+              "href": "http://127.0.0.1:62427/astryx-swift/docs#getting-started"
             },
             {
               "tag": "a",
               "text": "Open comparison viewer",
-              "href": "http://127.0.0.1:64022/compare"
+              "href": "http://127.0.0.1:62427/astryx-swift/compare"
+            },
+            {
+              "tag": "button",
+              "text": "Copy",
+              "href": null
+            },
+            {
+              "tag": "button",
+              "text": "Copy",
+              "href": null
             },
             {
               "tag": "a",
               "text": "GitHub repository",
               "href": "https://github.com/suho-han/astryx-swift"
-            },
-            {
-              "tag": "a",
-              "text": "GitHub getting-started docs",
-              "href": "https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md"
-            },
-            {
-              "tag": "a",
-              "text": "GitHub README",
-              "href": "https://github.com/suho-han/astryx-swift/blob/main/README.md"
             }
           ],
           "overflowX": 0
@@ -229,69 +233,73 @@
             "main": true,
             "footer": true
           },
-          "bodyText": "Skip to main content\nAstryft\nGetting started\nREADME\nCompare\n\nSWIFTUI-NATIVE META ASTRYX REINTERPRETATION\n\nAstryft brings the astryx design vocabulary to SwiftUI.\n\nAdd the package from GitHub, render your first Astryft button, and compare SwiftUI output against the React source of truth.\n\nRead the setup guide\nOpen comparison viewer\nSwiftPM branch install\n\nPin the public repository to main for this readiness milestone.\n\n.package(url: \"https://github.com/suho-han/astryx-swift.git\", branch: \"main\")\nFirst component\n\nRender a SwiftUI-native Astryft button with the Neutral light theme.\n\nimport SwiftUI\nimport Astryft\n\nstruct ContentView: View {\n    var body: some View {\n        Astryft.Button(label: \"Continue\", action: {})\n            .astryftTheme(.neutralLight)\n    }\n}\nProject links\nGitHub repository\nGitHub getting-started docs\nGitHub README\n\nPre-release status: 0.0.0 is acceptable for this milestone; no semver tag is required.",
+          "bodyText": "Skip to main content\nAstryft\nHome\nREADME\nGetting started\nCompare\n\nSWIFTUI-NATIVE META ASTRYX REINTERPRETATION\n\nAstryft brings the astryx design vocabulary to SwiftUI.\n\nAdd the package from GitHub, render your first Astryft button, and compare SwiftUI output against the React source of truth.\n\nRead the setup guide\nOpen comparison viewer\nSwiftPM branch install\n\nPin the public repository to main for this readiness milestone.\n\nCopy\n.package(url: \"https://github.com/suho-han/astryx-swift.git\", branch: \"main\")\nFirst component\n\nRender a SwiftUI-native Astryft button with the Neutral light theme.\n\nCopy\nimport SwiftUI\nimport Astryft\n\nstruct ContentView: View {\n    var body: some View {\n        Astryft.Button(label: \"Continue\", action: {})\n            .astryftTheme(.neutralLight)\n    }\n}\nProject links\nGitHub repository\n\nPre-release status: 0.0.0 is acceptable for this milestone; no semver tag is required.",
           "links": [
-            "http://127.0.0.1:64022/#landing-main",
-            "http://127.0.0.1:64022/",
-            "https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md",
-            "https://github.com/suho-han/astryx-swift/blob/main/README.md",
-            "http://127.0.0.1:64022/compare",
-            "https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md",
-            "http://127.0.0.1:64022/compare",
-            "https://github.com/suho-han/astryx-swift",
-            "https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md",
-            "https://github.com/suho-han/astryx-swift/blob/main/README.md"
+            "http://127.0.0.1:62427/astryx-swift/#landing-main",
+            "http://127.0.0.1:62427/astryx-swift/",
+            "http://127.0.0.1:62427/astryx-swift/",
+            "http://127.0.0.1:62427/astryx-swift/docs#readme",
+            "http://127.0.0.1:62427/astryx-swift/docs#getting-started",
+            "http://127.0.0.1:62427/astryx-swift/compare",
+            "http://127.0.0.1:62427/astryx-swift/docs#getting-started",
+            "http://127.0.0.1:62427/astryx-swift/compare",
+            "https://github.com/suho-han/astryx-swift"
           ],
           "focusable": [
             {
               "tag": "a",
               "text": "Skip to main content",
-              "href": "http://127.0.0.1:64022/#landing-main"
+              "href": "http://127.0.0.1:62427/astryx-swift/#landing-main"
             },
             {
               "tag": "a",
               "text": "Astryft",
-              "href": "http://127.0.0.1:64022/"
+              "href": "http://127.0.0.1:62427/astryx-swift/"
             },
             {
               "tag": "a",
-              "text": "Getting started",
-              "href": "https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md"
+              "text": "Home",
+              "href": "http://127.0.0.1:62427/astryx-swift/"
             },
             {
               "tag": "a",
               "text": "README",
-              "href": "https://github.com/suho-han/astryx-swift/blob/main/README.md"
+              "href": "http://127.0.0.1:62427/astryx-swift/docs#readme"
+            },
+            {
+              "tag": "a",
+              "text": "Getting started",
+              "href": "http://127.0.0.1:62427/astryx-swift/docs#getting-started"
             },
             {
               "tag": "a",
               "text": "Compare",
-              "href": "http://127.0.0.1:64022/compare"
+              "href": "http://127.0.0.1:62427/astryx-swift/compare"
             },
             {
               "tag": "a",
               "text": "Read the setup guide",
-              "href": "https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md"
+              "href": "http://127.0.0.1:62427/astryx-swift/docs#getting-started"
             },
             {
               "tag": "a",
               "text": "Open comparison viewer",
-              "href": "http://127.0.0.1:64022/compare"
+              "href": "http://127.0.0.1:62427/astryx-swift/compare"
+            },
+            {
+              "tag": "button",
+              "text": "Copy",
+              "href": null
+            },
+            {
+              "tag": "button",
+              "text": "Copy",
+              "href": null
             },
             {
               "tag": "a",
               "text": "GitHub repository",
               "href": "https://github.com/suho-han/astryx-swift"
-            },
-            {
-              "tag": "a",
-              "text": "GitHub getting-started docs",
-              "href": "https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md"
-            },
-            {
-              "tag": "a",
-              "text": "GitHub README",
-              "href": "https://github.com/suho-han/astryx-swift/blob/main/README.md"
             }
           ],
           "overflowX": 0
@@ -299,7 +307,7 @@
       }
     ],
     "compare": {
-      "h1": "React original vs Swift snapshot",
+      "h1": "Compare React and Swift output.",
       "headerSelectCount": 0,
       "controlsCount": 0,
       "hasSidebarListbox": true,
