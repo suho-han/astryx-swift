@@ -91,7 +91,7 @@ export default function CompareApp({basePath = '/'} = {}) {
         </section>
 
         <section className="viewer-layout" aria-label="Comparison workspace">
-          <aside className="viewer-sidebar" aria-label="Viewer selection sidebar">
+          <div className="viewer-controls" aria-label="Viewer controls">
             <ThemePairPicker
               activePair={activePair}
               pairOptions={pairOptions}
@@ -104,43 +104,47 @@ export default function CompareApp({basePath = '/'} = {}) {
               selectedExampleID={selectedExample.id}
               onSelectExample={setSelectedExampleID}
             />
-          </aside>
+          </div>
 
-          <div className="viewer-content">
-            <section className="meta-grid" aria-label="Example metadata">
+          <section className="comparison-grid" aria-label="React and Swift comparison">
+            <article className="pane">
+              <PaneTitle label="Astryx" icons={<><TypeScriptLogo /><ReactLogo /></>} />
+              <div className="render-surface react-render-surface" {...activationAttributes}>
+                <ExamplePageComponent
+                  Example={ReactExample}
+                  activePair={activePair}
+                  exampleID={selectedExample.id}
+                  density="full"
+                />
+              </div>
+            </article>
+
+            <article className="pane">
+              <PaneTitle label="Astryft" icons={<SwiftLogo />} />
+              <div className="render-surface swift-surface" data-scheme={activePair.scheme}>
+                {swiftSnapshotURL ? (
+                  <img src={swiftSnapshotURL} alt={`${selectedExample.id} Swift snapshot for ${pairKey(activePair)}`} />
+                ) : (
+                  <MissingSnapshot fileName={fileName} />
+                )}
+              </div>
+            </article>
+          </section>
+
+          <section className="metadata-panel" aria-labelledby="metadata-heading">
+            <div className="sidebar-section-header">
+              <h2 id="metadata-heading">Metadata</h2>
+              <p>Contract details for the selected example and rendered theme.</p>
+            </div>
+            <div className="meta-grid" aria-label="Example metadata">
               <span>Component: <strong>{selectedExample.component}</strong></span>
               <span>Category: <strong>{selectedExample.category}</strong></span>
               <span>Variants: <strong>{selectedExample.variantTags.join(', ') || 'none'}</strong></span>
               <span>States: <strong>{selectedExample.stateTags.join(', ') || 'none'}</strong></span>
               <span>Snapshot: <strong>{fileName}</strong></span>
               <span>Theme: <strong>{activeTheme?.id ?? 'unknown'}</strong></span>
-            </section>
-
-            <section className="comparison-grid">
-              <article className="pane">
-                <PaneTitle label="Astryx" icons={<><TypeScriptLogo /><ReactLogo /></>} />
-                <div className="render-surface react-render-surface" {...activationAttributes}>
-                  <ExamplePageComponent
-                    Example={ReactExample}
-                    activePair={activePair}
-                    exampleID={selectedExample.id}
-                    density="full"
-                  />
-                </div>
-              </article>
-
-              <article className="pane">
-                <PaneTitle label="Astryft" icons={<SwiftLogo />} />
-                <div className="render-surface swift-surface" data-scheme={activePair.scheme}>
-                  {swiftSnapshotURL ? (
-                    <img src={swiftSnapshotURL} alt={`${selectedExample.id} Swift snapshot for ${pairKey(activePair)}`} />
-                  ) : (
-                    <MissingSnapshot fileName={fileName} />
-                  )}
-                </div>
-              </article>
-            </section>
-          </div>
+            </div>
+          </section>
         </section>
       </main>
     </CompareFrame>
