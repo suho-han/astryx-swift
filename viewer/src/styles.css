@@ -66,10 +66,13 @@ body {
 
 .compare-page {
   min-height: 100dvh;
+  overflow-x: clip;
 }
 
 .compare-main {
   width: min(var(--workspace-width), calc(100% - calc(var(--space-5) * 2)));
+  max-width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: var(--space-14) 0 var(--space-10);
 }
@@ -116,6 +119,7 @@ body {
   grid-template-columns: minmax(280px, var(--sidebar-width)) minmax(0, 1fr);
   gap: var(--space-5);
   align-items: start;
+  min-width: 0;
 }
 
 .viewer-sidebar {
@@ -124,6 +128,7 @@ body {
   position: sticky;
   top: var(--space-6);
   min-height: 0;
+  max-width: 100%;
 }
 
 .sidebar-section,
@@ -133,6 +138,17 @@ body {
   border-radius: var(--radius-panel);
   background: var(--viewer-panel);
   box-shadow: var(--viewer-shadow-panel);
+}
+
+.viewer-layout > *,
+.sidebar-section > *,
+.pane > *,
+.example-option > *,
+.example-option-copy,
+.example-preview-slot,
+.viewer-content > *,
+.comparison-grid > * {
+  min-width: 0;
 }
 
 .sidebar-section-header {
@@ -270,6 +286,7 @@ body {
   overflow-y: scroll;
   overscroll-behavior: contain;
   padding: var(--space-3);
+  overflow-x: hidden;
 }
 
 .example-option {
@@ -355,8 +372,8 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 280px;
-  min-width: 280px;
+  width: min(280px, 100%);
+  min-width: 0;
   min-height: 210px;
   margin: 0;
   padding: var(--space-4);
@@ -507,8 +524,8 @@ body {
   top: 50%;
   left: 50%;
   display: block;
-  width: var(--snapshot-width);
-  max-width: none;
+  width: min(var(--snapshot-width), 100%);
+  max-width: 100%;
   height: auto;
   transform: translate(-50%, -50%);
 }
