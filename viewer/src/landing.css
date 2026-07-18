@@ -291,7 +291,7 @@ body[data-astryft-route="docs"] {
 }
 
 .attribution-notice {
-  max-width: 860px;
+  max-width: none;
 }
 
 .attribution-notice a {
