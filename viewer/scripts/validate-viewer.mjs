@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {ensureSwiftSnapshots, snapshotFileNameForContract} from './snapshot-preflight.mjs';
 
 const repoRoot = path.resolve(new URL('../..', import.meta.url).pathname);
 const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'snapshots/manifest/examples.json'), 'utf8'));
@@ -9,6 +10,16 @@ const examplesSource = fs.readFileSync(path.join(repoRoot, 'viewer/src/examples.
 const snapshotDir = path.join(repoRoot, 'snapshots/out');
 const validPairs = new Set(themePairs.pairs.map(pair => `${pair.theme ?? pair.themeID}:${pair.renderingScheme}`));
 const errors = [];
+
+const snapshotPreflight = ensureSwiftSnapshots({
+  repoRoot,
+  manifest,
+  renderParams,
+  snapshotDir,
+});
+if (!snapshotPreflight.ok && snapshotPreflight.error) {
+  errors.push(snapshotPreflight.error);
+}
 
 if (renderParams.filenameContract !== '<id>__<themeVariant>__<scheme>.png') {
   errors.push('render-params filename contract mismatch');
@@ -22,10 +33,7 @@ for (const example of manifest.examples) {
     if (!validPairs.has(pairKey)) {
       errors.push(`${example.id} references invalid pair ${pairKey}`);
     }
-    const fileName = renderParams.filenameContract
-      .replace('<id>', example.id)
-      .replace('<themeVariant>', pair.themeVariant)
-      .replace('<scheme>', pair.scheme);
+    const fileName = snapshotFileNameForContract(example, pair, renderParams.filenameContract);
     if (!fs.existsSync(path.join(snapshotDir, fileName))) {
       errors.push(`missing Swift snapshot ${fileName}`);
     }
