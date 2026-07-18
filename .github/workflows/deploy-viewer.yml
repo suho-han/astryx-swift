@@ -42,7 +42,7 @@ jobs:
 
       - name: Build viewer for GitHub Pages project base
         working-directory: viewer
-        run: npm run build
+        run: npm run build --ignore-scripts
 
       - name: Add route fallbacks
         run: |
