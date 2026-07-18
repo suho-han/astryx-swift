@@ -77,6 +77,11 @@ body {
   padding: var(--space-14) 0 var(--space-10);
 }
 
+.compare-page .landing-header {
+  width: min(var(--workspace-width), calc(100% - calc(var(--space-5) * 2)));
+  max-width: 100%;
+}
+
 .viewer-shell {
   display: grid;
   gap: var(--space-7);
