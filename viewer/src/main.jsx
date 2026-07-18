@@ -28,6 +28,7 @@ function AppRouter() {
     const onDocumentClick = event => {
       const anchor = event.target.closest?.('a[href]');
       if (!anchor || anchor.target || anchor.origin !== window.location.origin) return;
+      if (anchor.getAttribute('href')?.startsWith('#')) return;
       const nextRoute = routeFromLocation(anchor.pathname);
       if (nextRoute !== '/' && nextRoute !== '/compare') return;
       event.preventDefault();
