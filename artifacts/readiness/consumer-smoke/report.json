@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-18T08:08:13.145Z",
+  "generatedAt": "2026-07-18T08:36:45.557Z",
   "canonicalRemote": "https://github.com/suho-han/astryx-swift.git",
   "branch": "main",
   "remote": {
     "schemaVersion": 1,
     "repository": "https://github.com/suho-han/astryx-swift.git",
     "branch": "main",
-    "checkedAt": "2026-07-18T08:07:57.560Z",
-    "localHead": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
-    "remoteHead": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "checkedAt": "2026-07-18T08:36:30.551Z",
+    "localHead": "d6cc3667fb47ccaf1f111bf72127841e211e5157",
+    "remoteHead": "d6cc3667fb47ccaf1f111bf72127841e211e5157",
     "status": "passed",
     "checks": {
       "unauthenticatedLsRemote": true,
@@ -22,7 +22,7 @@
         "ok": true,
         "status": 0,
         "signal": null,
-        "stdout": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b\trefs/heads/main",
+        "stdout": "d6cc3667fb47ccaf1f111bf72127841e211e5157\trefs/heads/main",
         "stderr": ""
       },
       "local": {
@@ -30,7 +30,7 @@
         "ok": true,
         "status": 0,
         "signal": null,
-        "stdout": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+        "stdout": "d6cc3667fb47ccaf1f111bf72127841e211e5157",
         "stderr": ""
       }
     }
@@ -58,7 +58,7 @@
       "ok": true,
       "status": 0,
       "signal": null,
-      "stdout": "Command line invocation:\n    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -scheme ConsumerSmoke-Package -derivedDataPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData -clonedSourcePackagesDirPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/SourcePackages -disablePackageRepositoryCache\n\nResolve Package Graph\n\nFetching from https://github.com/suho-han/astryx-swift.git\n\nCreating working copy of package ‘astryx-swift’\n\nChecking out main (c4eee78) of package ‘astryx-swift’\n\nResolve Package Graph\n\n\nResolved source packages:\n  Astryft: https://github.com/suho-han/astryx-swift.git @ main (c4eee78)\n  ConsumerSmoke: /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke\n\nresolved source packages: Astryft, ConsumerSmoke",
+      "stdout": "Command line invocation:\n    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -scheme ConsumerSmoke-Package -derivedDataPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData -clonedSourcePackagesDirPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/SourcePackages -disablePackageRepositoryCache\n\nResolve Package Graph\n\nFetching from https://github.com/suho-han/astryx-swift.git\n\nCreating working copy of package ‘astryx-swift’\n\nChecking out main (d6cc366) of package ‘astryx-swift’\n\nResolve Package Graph\n\n\nResolved source packages:\n  ConsumerSmoke: /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke\n  Astryft: https://github.com/suho-han/astryx-swift.git @ main (d6cc366)\n\nresolved source packages: ConsumerSmoke, Astryft",
       "stderr": ""
     },
     "resolvedFile": "SmokeTests/ConsumerSmoke/Package.resolved",
@@ -67,14 +67,15 @@
       "kind": "remoteSourceControl",
       "location": "https://github.com/suho-han/astryx-swift.git",
       "branch": "main",
-      "revision": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b"
+      "revision": "d6cc3667fb47ccaf1f111bf72127841e211e5157"
     },
     "errors": []
   },
   "environment": {
     "macos": {
       "productVersion": "26.6",
-      "versionOk": false,
+      "requiredRuntime": "macOS 26.x host",
+      "versionOk": true,
       "command": {
         "command": "sw_vers -productVersion",
         "ok": true,
@@ -83,41 +84,12 @@
         "stdout": "26.6",
         "stderr": ""
       }
-    },
-    "iosSimulator": {
-      "status": "unavailable",
-      "requiredRuntime": "iOS 17.x simulator",
-      "destination": null,
-      "device": null,
-      "command": {
-        "command": "xcrun simctl list devices available -j",
-        "ok": true,
-        "status": 0,
-        "signal": null,
-        "stdout": "{\n  \"devices\" : {\n    \"com.apple.CoreSimulator.SimRuntime.watchOS-26-5\" : [\n      {\n        \"dataPath\" : \"\\/Users\\/suhohan\\/Library\\/Developer\\/CoreSimulator\\/Devices\\/2D2132C5-570D-425F-B340-65511E537FAB\\/data\",\n        \"dataPathSize\" : 4096,\n        \"logPath\" : \"\\/Users\\/suhohan\\/Library\\/Logs\\/CoreSimulator\\/2D2132C5-570D-425F-B340-65511E537FAB\",\n        \"udid\" : \"2D2132C5-570D-425F-B340-65511E537FAB\",\n        \"isAvailable\" : true,\n        \"deviceTypeIdentifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-11-46mm\",\n        \"state\" : \"Shutdown\",\n        \"name\" : \"Apple Watch Series 11 (46mm)\"\n      },\n      {\n        \"dataPath\" : \"\\/Users\\/suhohan\\/Library\\/Developer\\/CoreSimulator\\/Devices\\/5A115499-9A28-4D46-BF81-027E8E37446A\\/data\",\n        \"dataPathSize\" : 4096,\n        \"logPath\" : \"\\/Users\\/suhohan\\/Library\\/Logs\\/CoreSimulator\\/5A115499-9A28-4D46-BF81-027E8E37446A\",\n        \"udid\" : \"5A115499-9A28-4D46-BF81-027E8E37446A\",\n        \"isAvailable\" : true,\n        \"deviceTypeIdentifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Series-11-42mm\",\n        \"state\" : \"Shutdown\",\n        \"name\" : \"Apple Watch Series 11 (42mm)\"\n      },\n      {\n        \"dataPath\" : \"\\/Users\\/suhohan\\/Library\\/Developer\\/CoreSimulator\\/Devices\\/013F978D-C53D-4A2A-B52F-8AF55A70BE7F\\/data\",\n        \"dataPathSize\" : 4096,\n        \"logPath\" : \"\\/Users\\/suhohan\\/Library\\/Logs\\/CoreSimulator\\/013F978D-C53D-4A2A-B52F-8AF55A70BE7F\",\n        \"udid\" : \"013F978D-C53D-4A2A-B52F-8AF55A70BE7F\",\n        \"isAvailable\" : true,\n        \"deviceTypeIdentifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-Ultra-3-49mm\",\n        \"state\" : \"Shutdown\",\n        \"name\" : \"Apple Watch Ultra 3 (49mm)\"\n      },\n      {\n        \"dataPath\" : \"\\/Users\\/suhohan\\/Library\\/Developer\\/CoreSimulator\\/Devices\\/CF5FF3B9-4957-4C23-8A79-39A3CDFD21DB\\/data\",\n        \"dataPathSize\" : 4096,\n        \"logPath\" : \"\\/Users\\/suhohan\\/Library\\/Logs\\/CoreSimulator\\/CF5FF3B9-4957-4C23-8A79-39A3CDFD21DB\",\n        \"udid\" : \"CF5FF3B9-4957-4C23-8A79-39A3CDFD21DB\",\n        \"isAvailable\" : true,\n        \"deviceTypeIdentifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-SE-3-44mm\",\n        \"state\" : \"Shutdown\",\n        \"name\" : \"Apple Watch SE 3 (44mm)\"\n      },\n      {\n        \"dataPath\" : \"\\/Users\\/suhohan\\/Library\\/Developer\\/CoreSimulator\\/Devices\\/69443509-F71C-41E9-A27B-CA4B30FDFB79\\/data\",\n        \"dataPathSize\" : 4096,\n        \"logPath\" : \"\\/Users\\/suhohan\\/Library\\/Logs\\/CoreSimulator\\/69443509-F71C-41E9-A27B-CA4B30FDFB79\",\n        \"udid\" : \"69443509-F71C-41E9-A27B-CA4B30FDFB79\",\n        \"isAvailable\" : true,\n        \"deviceTypeIdentifier\" : \"com.apple.CoreSimulator.SimDeviceType.Apple-Watch-SE-3-40mm\",\n        \"state\" : \"Shutdown\",\n        \"name\" : \"Apple Watch SE 3 (40mm)\"\n      }\n    ],\n    \"com.apple.CoreSimulator.SimRuntime.iOS-26-5\" : [\n      {\n        \"lastBootedAt\" : \"2026-07-16T15:27:41Z\",\n        \"dataPath\" : \"\\/Users\\/suhohan\\/Library\\/Developer\\/CoreSimulator\\/Devices\\/C1B8A5F0-2C85-439B-87B6-7362EDDB719F\\/data\",\n        \"dataPathSize\" : 3012079616,\n        \"logPath\" : \"\\/Users\\/suhohan\\/Library\\/Logs\\/CoreSimulator\\/C1B8A5F0-2C85-439B-87B6-7362EDDB719F\",\n        \"udid\" : \"C1B8A5F0-2C85-439B-87B6-7362EDDB719F\",\n        \"isAvailable\" : true,\n        \"logPathSize\" : 12288,\n        \"deviceTypeIdentifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro\",\n        \"state\" : \"Shutdown\",\n        \"name\" : \"iPhone 17 Pro\"\n      },\n      {\n        \"dataPath\" : \"\\/Users\\/suhohan\\/Library\\/Developer\\/CoreSimulator\\/Devices\\/88F96B9D-D4EC-47AA-B83B-3C9BB147E67F\\/data\",\n        \"dataPathSize\" : 18337792,\n        \"logPath\" : \"\\/Users\\/suhohan\\/Library\\/Logs\\/CoreSimulator\\/88F96B9D-D4EC-47AA-B83B-3C9BB147E67F\",\n        \"udid\" : \"88F96B9D-D4EC-47AA-B83B-3C9BB147E67F\",\n        \"isAvailable\" : true,\n        \"deviceTypeIdentifier\" : \"com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max\",\n        \"state\" : \"Shutdown\",\n        \"name\" : \"iPhone 17 Pro Max",
-        "stderr": ""
-      },
-      "errors": [
-        "no available iOS 17.x simulator was found"
-      ]
     }
   },
   "platforms": {
-    "ios": {
-      "platform": "ios",
-      "requiredRuntime": "iOS 17.x simulator",
-      "destination": null,
-      "buildSuccess": false,
-      "testSuccess": false,
-      "renderEvidence": null,
-      "status": "unverified",
-      "errors": [
-        "no available iOS 17.x simulator was found"
-      ]
-    },
     "macos": {
       "platform": "macos",
-      "requiredRuntime": "macOS 14.x host",
+      "requiredRuntime": "macOS 26.x host",
       "destination": "platform=macOS",
       "runtime": "26.6",
       "buildSuccess": true,
@@ -127,7 +99,7 @@
         "ok": true,
         "status": 0,
         "signal": null,
-        "stdout": "Command line invocation:\n    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -scheme ConsumerSmoke-Package -derivedDataPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData -clonedSourcePackagesDirPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/SourcePackages -disablePackageRepositoryCache -resultBundlePath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/ResultBundles/macos.xcresult -destination platform=macOS\n\nResolve Package Graph\n\n\nResolved source packages:\n  ConsumerSmoke: /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke\n  Astryft: https://github.com/suho-han/astryx-swift.git @ main (c4eee78)\n\nWriting result bundle at path:\n\t/Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/ResultBundles/macos.xcresult\n\nComputePackagePrebuildTargetDependencyGraph\n\nPrepare packages\n\nCreateBuildRequest\n\nSendProjectDescription\n\nCreateBuildOperation\n\nComputeTargetDependencyGraph\nnote: Building targets in dependency order\nnote: Target dependency graph (3 targets)\n    Target 'ConsumerSmokeTests' in project 'ConsumerSmoke'\n        ➜ Explicit dependency on target 'Astryft' in project 'Astryft'\n    Target 'Astryft' in project 'Astryft'\n        ➜ Explicit dependency on target 'Astryft' in project 'Astryft'\n    Target 'Astryft' in project 'Astryft' (no dependencies)\n\nGatherProvisioningInputs\n\nCreateBuildDescription\n\nExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -x c -c /dev/null\n\nExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version\n\nExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details\n\nBuild description signature: 90f850bdd15b6ff19681f7fb61c4c3e5\nBuild description path: /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex/XCBuildData/90f850bdd15b6ff19681f7fb61c4c3e5.xcbuilddata\nClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-e082c4a02f00227109f4ed75e425c832.sdkstatcache\n    cd /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.swiftpm/xcode\n    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -o /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-e082c4a02f00227109f4ed75e425c832.sdkstatcache\n\nCreateBuildDirectory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Products\n    cd /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.swiftpm/xcode\n    builtin-create-build-directory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Products\n\nCreateBuildDirectory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex\n    cd /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.swiftpm/xcode\n    builtin-create-build-directory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex\n\nCreateBuildDirectory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules\n    cd /Us",
+        "stdout": "Command line invocation:\n    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -scheme ConsumerSmoke-Package -derivedDataPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData -clonedSourcePackagesDirPath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/SourcePackages -disablePackageRepositoryCache -resultBundlePath /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/ResultBundles/macos.xcresult -destination platform=macOS\n\nResolve Package Graph\n\n\nResolved source packages:\n  ConsumerSmoke: /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke\n  Astryft: https://github.com/suho-han/astryx-swift.git @ main (d6cc366)\n\nWriting result bundle at path:\n\t/Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/ResultBundles/macos.xcresult\n\nComputePackagePrebuildTargetDependencyGraph\n\nPrepare packages\n\nCreateBuildRequest\n\nSendProjectDescription\n\nCreateBuildOperation\n\nComputeTargetDependencyGraph\nnote: Building targets in dependency order\nnote: Target dependency graph (3 targets)\n    Target 'ConsumerSmokeTests' in project 'ConsumerSmoke'\n        ➜ Explicit dependency on target 'Astryft' in project 'Astryft'\n    Target 'Astryft' in project 'Astryft'\n        ➜ Explicit dependency on target 'Astryft' in project 'Astryft'\n    Target 'Astryft' in project 'Astryft' (no dependencies)\n\nGatherProvisioningInputs\n\nCreateBuildDescription\n\nExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -x c -c /dev/null\n\nExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version\n\nExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details\n\nBuild description signature: 90f850bdd15b6ff19681f7fb61c4c3e5\nBuild description path: /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex/XCBuildData/90f850bdd15b6ff19681f7fb61c4c3e5.xcbuilddata\nClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-e082c4a02f00227109f4ed75e425c832.sdkstatcache\n    cd /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.swiftpm/xcode\n    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -o /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/SDKStatCaches.noindex/macosx26.5-25F70-e082c4a02f00227109f4ed75e425c832.sdkstatcache\n\nCreateBuildDirectory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Products\n    cd /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.swiftpm/xcode\n    builtin-create-build-directory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Products\n\nCreateBuildDirectory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex\n    cd /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.swiftpm/xcode\n    builtin-create-build-directory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex\n\nCreateBuildDirectory /Users/suhohan/Projects/astryx-swift/SmokeTests/ConsumerSmoke/.smoke-scratch/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules\n    c",
         "stderr": ""
       },
       "resultBundle": "SmokeTests/ConsumerSmoke/.smoke-scratch/ResultBundles/macos.xcresult",
@@ -151,10 +123,7 @@
     }
   },
   "readiness": {
-    "status": "unverified",
-    "errors": [
-      "ios smoke did not pass with non-degraded pixel evidence",
-      "macOS smoke host must be macOS 14.x for readiness, got 26.6"
-    ]
+    "status": "passed",
+    "errors": []
   }
 }

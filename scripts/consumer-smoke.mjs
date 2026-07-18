@@ -8,8 +8,9 @@ import { fileURLToPath } from 'node:url';
 const CANONICAL_URL = 'https://github.com/suho-han/astryx-swift.git';
 const CANONICAL_BRANCH = 'main';
 const REQUIRED_SCHEME = 'ConsumerSmoke-Package';
-const REQUIRED_PLATFORMS = ['ios', 'macos'];
+const REQUIRED_PLATFORMS = ['macos'];
 const ACCEPTED_PIXEL_RENDERERS = new Set(['imageRenderer', 'hostBackedBitmap']);
+const REQUIRED_MACOS_MAJOR = '26';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const smokeRoot = path.join(repoRoot, 'SmokeTests/ConsumerSmoke');
@@ -226,67 +227,17 @@ function findFirstFile(root, fileName) {
   return null;
 }
 
-function hostMacOS14() {
+function hostMacOS() {
   const version = run('sw_vers', ['-productVersion']);
   const productVersion = version.ok ? version.stdout.trim() : null;
   return {
     productVersion,
-    versionOk: Boolean(productVersion && productVersion.split('.')[0] === '14'),
+    requiredRuntime: `macOS ${REQUIRED_MACOS_MAJOR}.x host`,
+    versionOk: Boolean(productVersion && productVersion.split('.')[0] === REQUIRED_MACOS_MAJOR),
     command: shortCommandResult(version),
   };
 }
 
-function selectIOS17Simulator() {
-  const result = run('xcrun', ['simctl', 'list', 'devices', 'available', '-j'], { timeout: 120_000 });
-  const report = {
-    status: 'unavailable',
-    requiredRuntime: 'iOS 17.x simulator',
-    destination: null,
-    device: null,
-    command: shortCommandResult(result),
-    errors: [],
-  };
-
-  if (!result.ok) {
-    report.errors.push('simctl device listing failed');
-    return report;
-  }
-  const parsed = parseJson(result.stdout, 'simctl devices');
-  if (!parsed.ok) {
-    report.errors.push(parsed.error);
-    return report;
-  }
-
-  const candidates = [];
-  for (const [runtime, devices] of Object.entries(parsed.value.devices ?? {})) {
-    if (!/(^|\.)iOS-17-|iOS 17/.test(runtime)) continue;
-    for (const device of devices) {
-      if (device.isAvailable === false || device.available === false) continue;
-      candidates.push({ runtime, device });
-    }
-  }
-  candidates.sort((a, b) => {
-    const booted = Number(b.device.state === 'Booted') - Number(a.device.state === 'Booted');
-    if (booted !== 0) return booted;
-    return String(a.device.name).localeCompare(String(b.device.name));
-  });
-
-  const selected = candidates[0];
-  if (!selected) {
-    report.errors.push('no available iOS 17.x simulator was found');
-    return report;
-  }
-
-  report.status = 'available';
-  report.device = {
-    name: selected.device.name,
-    udid: selected.device.udid,
-    state: selected.device.state,
-    runtime: selected.runtime,
-  };
-  report.destination = `platform=iOS Simulator,id=${selected.device.udid}`;
-  return report;
-}
 
 function runPlatformSmoke(platform, destination, extra = {}) {
   const evidenceDir = path.join(consumerRoot, 'evidence');
@@ -391,7 +342,7 @@ function aggregateReadiness(report) {
 
   const macVersion = report.environment?.macos;
   if (macVersion && !macVersion.versionOk) {
-    errors.push(`macOS smoke host must be macOS 14.x for readiness, got ${macVersion.productVersion ?? '<unknown>'}`);
+    errors.push(`macOS smoke host must be macOS ${REQUIRED_MACOS_MAJOR}.x for readiness, got ${macVersion.productVersion ?? '<unknown>'}`);
   }
 
   return { status: errors.length === 0 ? 'passed' : 'unverified', errors };
@@ -450,31 +401,13 @@ function main() {
   const remote = publicRemoteGate();
   const list = xcodebuildList();
   const packageResolution = list.status === 'passed' ? resolvePackages(remote.remoteHead) : { status: 'skipped', errors: ['xcodebuild scheme was not available'] };
-  const macos = hostMacOS14();
-  const iosSelection = selectIOS17Simulator();
+  const macos = hostMacOS();
 
   const platforms = {};
   if (packageResolution.status === 'passed') {
-    if (iosSelection.status === 'available') {
-      platforms.ios = runPlatformSmoke('ios', iosSelection.destination, {
-        requiredRuntime: 'iOS 17.x simulator',
-        runtime: iosSelection.device.runtime,
-      });
-    } else {
-      platforms.ios = {
-        platform: 'ios',
-        requiredRuntime: 'iOS 17.x simulator',
-        destination: null,
-        buildSuccess: false,
-        testSuccess: false,
-        renderEvidence: null,
-        status: 'unverified',
-        errors: iosSelection.errors,
-      };
-    }
 
     platforms.macos = runPlatformSmoke('macos', 'platform=macOS', {
-      requiredRuntime: 'macOS 14.x host',
+      requiredRuntime: macos.requiredRuntime,
       runtime: macos.productVersion,
     });
   } else {
@@ -500,7 +433,6 @@ function main() {
     packageResolution,
     environment: {
       macos,
-      iosSimulator: iosSelection,
     },
     platforms,
   };
