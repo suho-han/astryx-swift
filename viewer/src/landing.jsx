@@ -1,6 +1,6 @@
 import React from 'react';
 import './landing.css';
-import {SharedHeader, docsPathFor, pathFor, repoURL} from './shared.jsx';
+import {AttributionNotice, SharedHeader, docsPathFor, pathFor, repoURL} from './shared.jsx';
 import {CodeBlock} from './code-highlight.jsx';
 
 const canonicalPackageURL = 'https://github.com/suho-han/astryx-swift.git';
@@ -61,6 +61,7 @@ export default function Landing({basePath = '/'}) {
 
       <footer className="landing-footer">
         <p>Pre-release status: <code>0.0.0</code> is acceptable for this milestone; no semver tag is required.</p>
+        <AttributionNotice />
       </footer>
     </div>
   );

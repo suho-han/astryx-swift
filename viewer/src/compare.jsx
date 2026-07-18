@@ -11,7 +11,7 @@ import '@astryxdesign/theme-butter/theme.css';
 import '@astryxdesign/theme-chocolate/theme.css';
 import './landing.css';
 import './styles.css';
-import {SharedHeader} from './shared.jsx';
+import {AttributionNotice, SharedHeader} from './shared.jsx';
 import {activationAttributesForPair, examplesManifest, getDefaultPair, snapshotFileName, themeForPair, themePairs, validateViewerManifest} from './manifest.js';
 import {reactExamples} from './examples.jsx';
 
@@ -162,6 +162,7 @@ function CompareFrame({basePath, children}) {
 
       <footer className="landing-footer compare-footer">
         <p>Comparison viewer uses generated Swift snapshots and live React fixtures from the same manifest contract.</p>
+        <AttributionNotice />
       </footer>
     </div>
   );

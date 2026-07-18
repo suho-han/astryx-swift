@@ -5,6 +5,7 @@ import gettingStartedMarkdown from '../../docs/getting-started.md?raw';
 import readmeMarkdown from '../../README.md?raw';
 import {CodeBlock} from './code-highlight.jsx';
 import {
+  AttributionNotice,
   SharedHeader,
   docsPathFor,
   gettingStartedRawURL,
@@ -125,6 +126,10 @@ export default function DocsPage({basePath = '/'} = {}) {
           </article>
         </section>
       </main>
+
+      <footer className="landing-footer docs-footer">
+        <AttributionNotice />
+      </footer>
 
     </div>
   );

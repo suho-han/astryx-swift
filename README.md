@@ -13,6 +13,10 @@ Open the deployed GitHub Pages site and comparison viewer:
 - https://suho-han.github.io/astryx-swift/
 - https://suho-han.github.io/astryx-swift/compare/
 
+## Attribution
+
+Astryft is an independent SwiftUI reinterpretation of Meta's [astryx](https://astryx.atmeta.com/) design vocabulary. Meta and astryx are referenced for source attribution only; this project is not affiliated with or endorsed by Meta.
+
 ## What is included
 
 Astryft currently provides:
