@@ -45,6 +45,6 @@
 ## Astryft readiness intro checkpoint
 
 - Readiness execution for the approved ralplan plan is integrated under team run `execute-the-approved-ralplan-p-a21979f9`.
-- Overall readiness remains **UNVERIFIED**: public remote `main` matches local HEAD (`39ddeb12b09ac977bce224c78305c7b9e89af40d`), but no iOS 17 simulator is available and this host reports macOS 26.6 instead of the required macOS 14.x smoke environment.
+- Overall readiness remains **UNVERIFIED**: public remote `main` matches local HEAD (`c4eee789b7b6bdb1309db19ad20c99004a1a0a7b`), but no iOS 17 simulator is available and this host reports macOS 26.6 instead of the required macOS 14.x smoke environment.
 - macOS consumer smoke builds/tests successfully against the canonical public remote SHA and produces non-degraded `Astryft.Button(label: "Continue", action: {})` pixel evidence through `imageRenderer`; see `artifacts/readiness/consumer-smoke/report.json`.
 - GitHub Pages deployment is configuration-only with base `/astryx-swift/`; actual publish remains deferred pending separate manual approval.

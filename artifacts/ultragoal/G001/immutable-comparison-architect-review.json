@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G001",
+  "reviewAgent": "15-G001ClarifiedArchitectReview",
+  "architectureStatus": "CLEAR",
+  "productStatus": "CLEAR",
+  "codeStatus": "CLEAR",
+  "recommendation": "APPROVE",
+  "evidence": [
+    "G001 completion semantics explicitly scope completion to producing and verifying immutable comparison evidence plus the durable gap ledger; g001ArtifactBlockers is empty in both the audit and verification reports.",
+    "Immutable comparison evidence is internally coherent: local, origin/main, and ls-remote/main all resolve to c4eee789b7b6bdb1309db19ad20c99004a1a0a7b; live and local sitemap digests match; all 274 pages fetched successfully; route membership is clean at 262 scoped routes; and all 153 checked GitHub files have zero mismatches.",
+    "The verification report records the invariant check as passed, with zero G001 artifact blockers. The cleaner report records no blocking or advisory findings and confirms that G001 intentionally made no product/source mutations.",
+    "The two ledger rows are durable and correctly separated: readiness-report-volatile-sha-lag is nonblocking volatile evidence, while consumer-resolver-stale is a blocking downstream follow-up. releaseSignoffBlocked=true is preserved as a release-level state, not misclassified as a G001 artifact failure."
+  ],
+  "commands": [
+    "agent://15-G001ClarifiedArchitectReview",
+    "node immutable audit invariant check",
+    "git diff --check -- artifacts/ultragoal/G001/immutable-comparison-audit-report.json artifacts/ultragoal/G001/immutable-comparison-gap-ledger.json artifacts/ultragoal/G001/meta-page-snapshot-index.json artifacts/ultragoal/G001/immutable-comparison-verification-report.json artifacts/ultragoal/G001/immutable-comparison-cleaner-report.md"
+  ],
+  "blockers": [],
+  "downstreamReleaseBlockers": [
+    {
+      "rowId": "consumer-resolver-stale",
+      "state": "stale-generated-evidence",
+      "surface": "consumer-smoke",
+      "owner": "follow-up ultragoal story",
+      "g001ArtifactBlocker": false
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "api-package-test-report",
+  "goalId": "G002",
+  "generatedAt": "2026-07-18T07:58:35.722Z",
+  "gapRowsAddressed": [
+    "consumer-resolver-stale"
+  ],
+  "changedFiles": [
+    "artifacts/readiness/consumer-smoke/report.json",
+    "artifacts/readiness/public-remote/report.json",
+    "artifacts/readiness/report.json",
+    "CONTEXT/status.md"
+  ],
+  "commands": [
+    {
+      "command": "node scripts/consumer-smoke.mjs",
+      "status": "failed_expected_unverified",
+      "summary": "Remote/package resolution and macOS smoke passed; readiness remains unverified due unavailable iOS 17 simulator and macOS 26.6 host mismatch."
+    },
+    {
+      "command": "node readiness aggregate refresh",
+      "status": "passed"
+    },
+    {
+      "command": "node G002 readiness invariant check",
+      "status": "passed"
+    }
+  ],
+  "assertions": {
+    "localHead": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "remoteHead": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "resolverRevision": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "resolverMatchesRemote": true,
+    "macosSmokeStatus": "passed",
+    "macosNonDegradedPixelEvidence": true,
+    "ios17Status": "unavailable",
+    "readinessStatus": "UNVERIFIED",
+    "remainingPlatformBlockers": [
+      "no available iOS 17.x simulator was found",
+      "macOS smoke host must be macOS 14.x for readiness, got 26.6"
+    ]
+  },
+  "blockers": []
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "kind": "api-package-test-report",
+  "goalId": "G001",
+  "verifiedAt": "2026-07-18T07:43:50.226Z",
+  "commands": [
+    {
+      "command": "node immutable audit invariant check",
+      "status": "passed"
+    }
+  ],
+  "assertions": {
+    "routeCounts": {
+      "docs": 21,
+      "components": 198,
+      "templates": 42,
+      "themes": 1
+    },
+    "locCount": 274,
+    "routeMembershipClean": true,
+    "githubMismatches": 0,
+    "pageFetchFailed": 0,
+    "checkTimeRemoteMatchesLocal": true,
+    "gapRows": 2,
+    "blockingGapRows": 1,
+    "downstreamBlockingGapRows": 1,
+    "g001ArtifactBlockers": 0,
+    "releaseSignoffBlocked": true
+  },
+  "artifactRefs": [
+    "artifacts/ultragoal/G001/immutable-comparison-audit-report.json",
+    "artifacts/ultragoal/G001/immutable-comparison-gap-ledger.json",
+    "artifacts/ultragoal/G001/meta-page-snapshot-index.json"
+  ],
+  "blockers": [],
+  "gapBlockers": [
+    {
+      "rowId": "consumer-resolver-stale",
+      "state": "stale-generated-evidence",
+      "surface": "consumer-smoke",
+      "severity": "blocking",
+      "ownedBy": "follow-up ultragoal gap fill/verification story"
+    }
+  ],
+  "completionSemantics": {
+    "goalScope": "G001 completes when immutable comparison evidence and gap ledger are produced and verified; fixing discovered gap rows belongs to later ultragoal stories.",
+    "downstreamBlockingGapRows": [
+      "consumer-resolver-stale"
+    ],
+    "releaseSignoffBlocked": true,
+    "g001ArtifactBlockers": []
+  }
+}

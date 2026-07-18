@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G003",
+  "generatedAt": "2026-07-18T08:10:57.751Z",
+  "report": "artifacts/ultragoal/G003/final-fixed-point-report.json",
+  "commands": [
+    {
+      "command": "node --check scripts/consumer-smoke.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/consumer-smoke.mjs --self-test",
+      "status": "passed"
+    },
+    {
+      "command": "npm run manifest:validate",
+      "status": "passed",
+      "summary": "Manifest validation passed for 198 examples."
+    },
+    {
+      "command": "npm run site-inventory:validate",
+      "status": "passed",
+      "summary": "Site inventory validation passed: 21 docs, 198 components, 42 templates, 1 themes."
+    },
+    {
+      "command": "npm --prefix viewer run validate",
+      "status": "passed",
+      "summary": "Viewer validation passed for 198 examples."
+    },
+    {
+      "command": "npm --prefix viewer run validate:landing",
+      "status": "passed",
+      "summary": "Landing validation passed with 24 checks."
+    },
+    {
+      "command": "swift test",
+      "status": "passed",
+      "summary": "Executed 61 XCTest tests with 0 failures; Swift Testing reported 0 tests in 0 suites passed."
+    },
+    {
+      "command": "node scripts/consumer-smoke.mjs",
+      "status": "failed_expected_unverified",
+      "summary": "Canonical package resolution and macOS smoke passed; final readiness remains UNVERIFIED because iOS 17 simulator is unavailable and host macOS is 26.6, not 14.x."
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed"
+    }
+  ],
+  "invariants": {
+    "metaSitemapContentMatches": true,
+    "missingFromLocalCount": 0,
+    "extraLocalCount": 0,
+    "liveLocCount": 274,
+    "localLocCount": 274,
+    "routeCountsMatchLockedInventory": true,
+    "prePushLocalOriginRemoteEqual": true,
+    "readinessIsNotFalsePass": true,
+    "resolverNotStaleBeforeFinalCommit": true,
+    "macosSmokeHasNonDegradedEvidence": true,
+    "iosLimitationExplicit": true,
+    "prePushVerificationClean": true
+  },
+  "status": "passed_with_expected_platform_limitations"
+}

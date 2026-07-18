@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G001",
+  "generatedAt": "2026-07-18T07:38:22.019Z",
+  "rows": [
+    {
+      "rowId": "readiness-report-volatile-sha-lag",
+      "state": "volatile-evidence-lag",
+      "surface": "readiness",
+      "severity": "nonblocking-volatile",
+      "detail": "Committed readiness report SHA fields lag current HEAD; check-time remote/local equality is authoritative per plan."
+    },
+    {
+      "rowId": "consumer-resolver-stale",
+      "state": "stale-generated-evidence",
+      "surface": "consumer-smoke",
+      "severity": "blocking"
+    }
+  ]
+}

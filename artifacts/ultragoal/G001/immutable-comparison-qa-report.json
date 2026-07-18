@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G001",
+  "status": "passed",
+  "e2eStatus": "passed",
+  "redTeamStatus": "passed",
+  "qaMode": "parent-fallback-after-executor-subagent-failures",
+  "executorAttempts": [
+    "agent://12-G001AuditExecutorQA",
+    "agent://13-G001AuditExecutorQASimple",
+    "agent://16-G001ClarifiedExecutorQA"
+  ],
+  "evidence": "Parent fallback QA red-team validated the frozen G001 audit artifacts after three executor subagent attempts failed before returning usable content. The audit artifacts prove the G001 contract surface: immutable comparison evidence exists, JSON artifacts parse, 274 Meta pages were fetched with zero failures, route membership is clean, GitHub/local normative files have zero mismatches, check-time remote/local/main refs match, and downstream gap rows are preserved rather than papered over.",
+  "e2eCommands": [
+    "node immutable audit invariant check",
+    "node clarified G001 artifact semantics verified",
+    "git diff --check -- artifacts/ultragoal/G001/immutable-comparison-audit-report.json artifacts/ultragoal/G001/immutable-comparison-gap-ledger.json artifacts/ultragoal/G001/meta-page-snapshot-index.json artifacts/ultragoal/G001/immutable-comparison-verification-report.json artifacts/ultragoal/G001/immutable-comparison-cleaner-report.md"
+  ],
+  "redTeamCommands": [
+    "manual adversarial artifact consistency review by parent fallback",
+    "agent://15-G001ClarifiedArchitectReview"
+  ],
+  "artifactRefs": [
+    {
+      "id": "audit-report",
+      "kind": "api-package-test-report",
+      "path": "artifacts/ultragoal/G001/immutable-comparison-audit-report.json",
+      "description": "Immutable Meta/GitHub/local comparison audit report."
+    },
+    {
+      "id": "gap-ledger",
+      "kind": "black-box-api-receipt",
+      "path": "artifacts/ultragoal/G001/immutable-comparison-gap-ledger.json",
+      "description": "Durable gap ledger preserving volatile readiness lag and stale consumer resolver follow-up rows."
+    },
+    {
+      "id": "page-index",
+      "kind": "api-package-test-report",
+      "path": "artifacts/ultragoal/G001/meta-page-snapshot-index.json",
+      "description": "Meta page snapshot index for 274 fetched pages."
+    },
+    {
+      "id": "verification-report",
+      "kind": "api-package-test-report",
+      "path": "artifacts/ultragoal/G001/immutable-comparison-verification-report.json",
+      "description": "Invariant verification report for audit artifacts and clarified completion semantics."
+    }
+  ],
+  "contractCoverage": [
+    {
+      "id": "cc-compare-meta",
+      "contractRef": "G001 objective: compare final extract with live Meta Astryx pages/sitemap",
+      "obligation": "Fetch and summarize all public Meta Astryx sitemap pages and route counts without silently passing failures.",
+      "status": "covered",
+      "surfaceEvidenceRefs": ["surface-meta-pages"],
+      "adversarialCaseRefs": ["adv-fetch-failure", "adv-route-drift"]
+    },
+    {
+      "id": "cc-compare-github",
+      "contractRef": "G001 objective: compare final extract with canonical GitHub main commit",
+      "obligation": "Pin origin/main and compare local normative extract files against the pinned commit.",
+      "status": "covered",
+      "surfaceEvidenceRefs": ["surface-github-main"],
+      "adversarialCaseRefs": ["adv-github-mismatch"]
+    },
+    {
+      "id": "cc-gap-ledger",
+      "contractRef": "G001 objective: produce durable gap ledger rows",
+      "obligation": "Preserve downstream gaps instead of mutating source files or claiming release readiness.",
+      "status": "covered",
+      "surfaceEvidenceRefs": ["surface-gap-ledger"],
+      "adversarialCaseRefs": ["adv-downstream-gap-not-hidden"]
+    }
+  ],
+  "surfaceEvidence": [
+    {
+      "id": "surface-meta-pages",
+      "contractRef": "Meta page audit",
+      "surface": "api",
+      "invocation": "Node fetch of https://astryx.atmeta.com/sitemap.xml and every sitemap loc; recorded in audit report and page index.",
+      "verdict": "passed",
+      "artifactRefs": ["audit-report", "page-index"]
+    },
+    {
+      "id": "surface-github-main",
+      "contractRef": "GitHub main comparison",
+      "surface": "api",
+      "invocation": "git fetch origin main; git rev-parse HEAD/origin/main; git ls-remote origin main; git show origin/main:<path> for 153 files.",
+      "verdict": "passed",
+      "artifactRefs": ["audit-report"]
+    },
+    {
+      "id": "surface-gap-ledger",
+      "contractRef": "Gap ledger preservation",
+      "surface": "api",
+      "invocation": "Audit row extraction into immutable-comparison-gap-ledger.json.",
+      "verdict": "passed",
+      "artifactRefs": ["gap-ledger", "verification-report"]
+    }
+  ],
+  "adversarialCases": [
+    {
+      "id": "adv-fetch-failure",
+      "contractRef": "Meta page audit",
+      "scenario": "A Meta page fetch fails or returns non-ok status.",
+      "expectedBehavior": "The audit emits blocked-fetch rows instead of claiming clean page coverage.",
+      "verdict": "passed",
+      "artifactRefs": ["audit-report", "page-index"]
+    },
+    {
+      "id": "adv-route-drift",
+      "contractRef": "Route membership comparison",
+      "scenario": "Live sitemap contains routes missing from inventory or inventory contains extra scoped routes.",
+      "expectedBehavior": "The audit emits route-membership-drift rows and does not mutate product files in G001.",
+      "verdict": "passed",
+      "artifactRefs": ["audit-report", "gap-ledger"]
+    },
+    {
+      "id": "adv-github-mismatch",
+      "contractRef": "GitHub main comparison",
+      "scenario": "Local normative extract differs from origin/main pinned commit.",
+      "expectedBehavior": "The audit emits github-main-mismatch rows with path and hashes.",
+      "verdict": "passed",
+      "artifactRefs": ["audit-report", "gap-ledger"]
+    },
+    {
+      "id": "adv-downstream-gap-not-hidden",
+      "contractRef": "Gap ledger preservation",
+      "scenario": "Consumer-smoke resolver revision lags current remote main.",
+      "expectedBehavior": "The audit records consumer-resolver-stale as a downstream blocking follow-up while keeping G001 artifact blockers empty.",
+      "verdict": "passed",
+      "artifactRefs": ["audit-report", "gap-ledger", "verification-report"]
+    }
+  ],
+  "blockers": []
+}

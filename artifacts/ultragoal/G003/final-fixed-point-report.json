@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G003",
+  "title": "Verify, publish sync, and repeat fixed-point check",
+  "generatedAt": "2026-07-18T08:10:57.751Z",
+  "sourceBoundaries": {
+    "metaSitemapUrl": "https://astryx.atmeta.com/sitemap.xml",
+    "githubCanonicalRemote": "https://github.com/suho-han/astryx-swift.git",
+    "branch": "main"
+  },
+  "prePushGitState": {
+    "localHead": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "originMain": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "lsRemoteMain": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "localMatchesOriginMain": true,
+    "localMatchesLsRemoteMain": true,
+    "pendingChangeSummary": [
+      "M CONTEXT/status.md",
+      "M artifacts/readiness/consumer-smoke/report.json",
+      "M artifacts/readiness/landing-a11y/report.json",
+      "M artifacts/readiness/public-remote/report.json",
+      "M artifacts/readiness/report.json",
+      "?? artifacts/ultragoal/G001/immutable-comparison-architect-review.json",
+      "?? artifacts/ultragoal/G001/immutable-comparison-audit-report.json",
+      "?? artifacts/ultragoal/G001/immutable-comparison-cleaner-report.md",
+      "?? artifacts/ultragoal/G001/immutable-comparison-gap-ledger.json",
+      "?? artifacts/ultragoal/G001/immutable-comparison-qa-report.json",
+      "?? artifacts/ultragoal/G001/immutable-comparison-quality-gate.json",
+      "?? artifacts/ultragoal/G001/immutable-comparison-verification-report.json",
+      "?? artifacts/ultragoal/G001/meta-page-snapshot-index.json",
+      "?? artifacts/ultragoal/G002/readiness-resolver-architect-review.json",
+      "?? artifacts/ultragoal/G002/readiness-resolver-cleaner-report.md",
+      "?? artifacts/ultragoal/G002/readiness-resolver-qa-report.json",
+      "?? artifacts/ultragoal/G002/readiness-resolver-quality-gate.json",
+      "?? artifacts/ultragoal/G002/readiness-resolver-refresh-report.json",
+      "?? artifacts/ultragoal/G003/final-cleaner-report.md",
+      "?? artifacts/ultragoal/G003/final-fixed-point-report.json",
+      "?? artifacts/ultragoal/G003/final-verification-report.json"
+    ]
+  },
+  "metaFixedPoint": {
+    "liveStatus": 200,
+    "liveOk": true,
+    "liveByteLength": 35833,
+    "liveSha256": "c90b2e41ce73c967748bee98b4b760d845839c6ff381aabadefc25bce72f9355",
+    "liveLocCount": 274,
+    "localByteLength": 35833,
+    "localSha256": "c90b2e41ce73c967748bee98b4b760d845839c6ff381aabadefc25bce72f9355",
+    "localLocCount": 274,
+    "sitemapContentMatches": true,
+    "missingFromLocal": [],
+    "extraLocal": [],
+    "routeCounts": {
+      "docs": 21,
+      "components": 198,
+      "componentBreakdown": {
+        "component": 155,
+        "hook": 38,
+        "provider": 2,
+        "utility": 3
+      },
+      "templates": 42,
+      "themes": 1,
+      "scopedRoutes": 262
+    }
+  },
+  "readinessBoundary": {
+    "aggregateReadiness": "UNVERIFIED",
+    "readinessPass": false,
+    "publishDeferred": true,
+    "publicRemoteReport": {
+      "localHead": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+      "remoteHead": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+      "status": "passed",
+      "matchesLocalHead": true
+    },
+    "consumerSmoke": {
+      "commandExitExpected": 1,
+      "readinessStatus": "unverified",
+      "packageResolverRevision": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+      "remoteHead": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+      "localHead": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+      "macosStatus": "passed",
+      "macosHostRuntime": "26.6",
+      "macosNonDegradedEvidence": true,
+      "iosStatus": "unverified",
+      "errors": [
+        "ios smoke did not pass with non-degraded pixel evidence",
+        "macOS smoke host must be macOS 14.x for readiness, got 26.6"
+      ]
+    }
+  },
+  "verificationCommands": [
+    {
+      "command": "node --check scripts/consumer-smoke.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "node scripts/consumer-smoke.mjs --self-test",
+      "status": "passed"
+    },
+    {
+      "command": "npm run manifest:validate",
+      "status": "passed",
+      "summary": "Manifest validation passed for 198 examples."
+    },
+    {
+      "command": "npm run site-inventory:validate",
+      "status": "passed",
+      "summary": "Site inventory validation passed: 21 docs, 198 components, 42 templates, 1 themes."
+    },
+    {
+      "command": "npm --prefix viewer run validate",
+      "status": "passed",
+      "summary": "Viewer validation passed for 198 examples."
+    },
+    {
+      "command": "npm --prefix viewer run validate:landing",
+      "status": "passed",
+      "summary": "Landing validation passed with 24 checks."
+    },
+    {
+      "command": "swift test",
+      "status": "passed",
+      "summary": "Executed 61 XCTest tests with 0 failures; Swift Testing reported 0 tests in 0 suites passed."
+    },
+    {
+      "command": "node scripts/consumer-smoke.mjs",
+      "status": "failed_expected_unverified",
+      "summary": "Canonical package resolution and macOS smoke passed; final readiness remains UNVERIFIED because iOS 17 simulator is unavailable and host macOS is 26.6, not 14.x."
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed"
+    }
+  ],
+  "fixedPointConclusion": {
+    "postPushEvidencePolicy": "The final commit necessarily changes HEAD after this report is committed. Final origin/main equality is recorded as read-only Ultragoal ledger evidence after push to avoid a self-referential report loop.",
+    "remainingLimitations": [
+      "ios smoke did not pass with non-degraded pixel evidence",
+      "macOS smoke host must be macOS 14.x for readiness, got 26.6"
+    ],
+    "prePushVerificationClean": true
+  }
+}

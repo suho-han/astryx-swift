@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "kind": "immutable-meta-github-comparison-audit",
+  "goalId": "G001",
+  "generatedAt": "2026-07-18T07:38:22.019Z",
+  "ralplan": {
+    "path": ".gjc/_session-019f73f6-1f85-7000-a8e1-6596a7bb35f9/plans/ralplan/019f73f6-1f85-7000-a8e1-6596a7bb35f9/stage-05-revision.md",
+    "sha256": "0525054c5e3353447aac14720d0a5032b428e33f326dfaac88c061d8289f99a3",
+    "residualArchitectStatus": "BLOCK_REQUEST_CHANGES"
+  },
+  "sourceIdentities": {
+    "localHead": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "originHead": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "lsRemoteMain": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "gitStatusShort": "",
+    "liveSitemap": {
+      "url": "https://astryx.atmeta.com/sitemap.xml",
+      "byteLength": 35833,
+      "sha256": "c90b2e41ce73c967748bee98b4b760d845839c6ff381aabadefc25bce72f9355",
+      "locCount": 274,
+      "routeCounts": {
+        "docs": 21,
+        "components": 198,
+        "templates": 42,
+        "themes": 1
+      }
+    },
+    "localSitemap": {
+      "path": "snapshots/manifest/astryx-sitemap.xml",
+      "byteLength": 35833,
+      "sha256": "c90b2e41ce73c967748bee98b4b760d845839c6ff381aabadefc25bce72f9355"
+    },
+    "inventory": {
+      "retrievalDate": "2026-07-18",
+      "sitemapSnapshot": {
+        "path": "snapshots/manifest/astryx-sitemap.xml",
+        "byteLength": 35833,
+        "sha256": "c90b2e41ce73c967748bee98b4b760d845839c6ff381aabadefc25bce72f9355",
+        "locCount": 274,
+        "routeCounts": {
+          "docs": 21,
+          "components": 198,
+          "templates": 42,
+          "themes": 1
+        }
+      },
+      "routeCounts": {
+        "docs": 21,
+        "components": 198,
+        "templates": 42,
+        "themes": 1
+      }
+    }
+  },
+  "digests": {
+    "metaPageFullAuditDigest": "3c2fd367a3e40c237eeaad90fe620fd9d262bbfb703531feb6c34ed2ca4d3aab",
+    "metaStableContentSetDigest": "730cc8698c44592601b7eff3a106859d005cbf103a2ad1e91867c986e9b6c0be",
+    "localFinalExtractDigest": "34bdf8b24d5f14657d617961aad38488e0dc7a107df7dbd934e74a5c7c81b8e1",
+    "githubMainContentDigest": "478af4712ef547fa91adc8897cc0ea36e9d8440d8121358f314242d7b6304dd4",
+    "gapLedgerDigest": "1facaf9d947487d33ea69768a96eebbf4e925f02509861d81b1989cfc7fdf890"
+  },
+  "routeComparison": {
+    "missingInInventory": [],
+    "extraInInventory": [],
+    "liveScopedRouteCount": 262,
+    "inventoryRouteCount": 262
+  },
+  "githubComparison": {
+    "checkedFiles": 153,
+    "mismatches": []
+  },
+  "pageFetchSummary": {
+    "total": 274,
+    "ok": 274,
+    "failed": 0
+  },
+  "volatileReadiness": {
+    "readinessReportRemoteMainSha": "39ddeb12b09ac977bce224c78305c7b9e89af40d",
+    "readinessReportLocalHeadSha": "39ddeb12b09ac977bce224c78305c7b9e89af40d",
+    "readinessMatchesReportField": true,
+    "checkTimeLocalHead": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "checkTimeOriginMain": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "checkTimeLsRemoteMain": "c4eee789b7b6bdb1309db19ad20c99004a1a0a7b",
+    "checkTimeRemoteMatchesLocal": true,
+    "readinessReportIsCommitLagged": true,
+    "consumerResolverRevision": "39ddeb12b09ac977bce224c78305c7b9e89af40d",
+    "consumerResolverMatchesCheckTimeRemote": false,
+    "consumerMacOSStatus": "passed",
+    "consumerIOSStatus": "unverified"
+  },
+  "gapRows": [
+    {
+      "rowId": "readiness-report-volatile-sha-lag",
+      "state": "volatile-evidence-lag",
+      "surface": "readiness",
+      "severity": "nonblocking-volatile",
+      "detail": "Committed readiness report SHA fields lag current HEAD; check-time remote/local equality is authoritative per plan."
+    },
+    {
+      "rowId": "consumer-resolver-stale",
+      "state": "stale-generated-evidence",
+      "surface": "consumer-smoke",
+      "severity": "blocking"
+    }
+  ],
+  "status": "audit-complete-with-blocking-followup-gaps",
+  "completionSemantics": {
+    "goalScope": "G001 completes when immutable comparison evidence and gap ledger are produced and verified; fixing discovered gap rows belongs to later ultragoal stories.",
+    "downstreamBlockingGapRows": [
+      "consumer-resolver-stale"
+    ],
+    "releaseSignoffBlocked": true,
+    "g001ArtifactBlockers": []
+  }
+}

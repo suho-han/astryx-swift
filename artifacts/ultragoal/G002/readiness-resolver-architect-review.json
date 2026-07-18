@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G002",
+  "reviewAgent": "19-G002ReadinessArchitectClarified",
+  "architectureStatus": "CLEAR",
+  "productStatus": "CLEAR",
+  "codeStatus": "CLEAR",
+  "recommendation": "APPROVE",
+  "evidence": [
+    "G002 readiness-resolver-refresh-report.json explicitly addresses consumer-resolver-stale and records resolverRevision, localHead, and remoteHead all equal to c4eee789b7b6bdb1309db19ad20c99004a1a0a7b.",
+    "artifacts/readiness/public-remote/report.json passes the canonical unauthenticated main check, local HEAD availability, and remote/local SHA equality.",
+    "artifacts/readiness/consumer-smoke/report.json shows canonical package resolution passed with the exact remoteSourceControl URL, main branch, and matching concrete revision; macOS consumer smoke build/test and non-degraded imageRenderer evidence passed with a positive 480x192 PNG.",
+    "The aggregate readiness report and CONTEXT/status.md preserve UNVERIFIED final readiness and correctly separate the resolver fix from platform availability constraints.",
+    "readiness-resolver-cleaner-report.md reports zero blocking and advisory findings for the refreshed artifact scope."
+  ],
+  "commands": [
+    "agent://19-G002ReadinessArchitectClarified",
+    "node scripts/consumer-smoke.mjs",
+    "node readiness aggregate refresh",
+    "node G002 readiness invariant check"
+  ],
+  "blockers": [],
+  "platformLimitations": [
+    "No available iOS 17.x simulator was found.",
+    "Host is macOS 26.6 rather than required macOS 14.x."
+  ]
+}
