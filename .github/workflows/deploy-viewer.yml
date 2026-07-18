@@ -44,8 +44,11 @@ jobs:
         working-directory: viewer
         run: npm run build
 
-      - name: Add SPA fallback
-        run: cp viewer/dist/index.html viewer/dist/404.html
+      - name: Add route fallbacks
+        run: |
+          mkdir -p viewer/dist/compare
+          cp viewer/dist/index.html viewer/dist/compare/index.html
+          cp viewer/dist/index.html viewer/dist/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -52,7 +52,7 @@ function AppRouter() {
     if (route === '/compare') {
       return (
         <Suspense fallback={<main className="route-loading" aria-busy="true">Loading comparison viewer…</main>}>
-          <CompareApp />
+          <CompareApp basePath={basePath} />
         </Suspense>
       );
     }

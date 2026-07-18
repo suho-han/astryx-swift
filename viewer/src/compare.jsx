@@ -8,9 +8,18 @@ import '@astryxdesign/theme-matcha/theme.css';
 import '@astryxdesign/theme-y2k/theme.css';
 import '@astryxdesign/theme-butter/theme.css';
 import '@astryxdesign/theme-chocolate/theme.css';
+import './landing.css';
 import './styles.css';
 import {activationAttributesForPair, examplesManifest, getDefaultPair, snapshotFileName, themeForPair, themePairs, validateViewerManifest} from './manifest.js';
 import {reactExamples} from './examples.jsx';
+
+const gettingStartedURL = 'https://github.com/suho-han/astryx-swift/blob/main/docs/getting-started.md';
+const readmeURL = 'https://github.com/suho-han/astryx-swift/blob/main/README.md';
+
+function withBase(basePath, targetPath) {
+  const normalizedBase = basePath.endsWith('/') ? basePath : `${basePath}/`;
+  return `${normalizedBase}${targetPath.replace(/^\//, '')}`;
+}
 
 const snapshotUrls = import.meta.glob('../../snapshots/out/*.png', {
   eager: true,
@@ -45,7 +54,7 @@ function isSupportedPair(example, pair) {
   return Boolean(example?.supportedPairs?.some(supported => pairKey(supported) === pairKey(pair)));
 }
 
-export default function CompareApp() {
+export default function CompareApp({basePath = '/'} = {}) {
   const validation = validateViewerManifest();
   const examples = examplesManifest.examples ?? [];
   const pairOptions = useMemo(() => (themePairs.pairs ?? []).map(pairFromThemePair), []);
@@ -60,10 +69,14 @@ export default function CompareApp() {
 
   if (!validation.ok) {
     return (
-      <main className="fatal">
-        <h1>Manifest validation failed</h1>
-        <ul>{validation.errors.map(error => <li key={error}>{error}</li>)}</ul>
-      </main>
+      <CompareFrame basePath={basePath}>
+        <main id="compare-main" className="landing-main compare-main" aria-labelledby="compare-title">
+          <section className="fatal" role="alert">
+            <h1 id="compare-title">Manifest validation failed</h1>
+            <ul>{validation.errors.map(error => <li key={error}>{error}</li>)}</ul>
+          </section>
+        </main>
+      </CompareFrame>
     );
   }
 
@@ -74,63 +87,88 @@ export default function CompareApp() {
   const activationAttributes = activationAttributesForPair(activePair);
 
   return (
-    <main className="viewer-shell">
-      <header className="viewer-header">
-        <div>
+    <CompareFrame basePath={basePath}>
+      <main id="compare-main" className="landing-main compare-main viewer-shell">
+        <section className="viewer-header" aria-labelledby="compare-title">
           <p className="eyebrow">Astryft Phase 3</p>
-          <h1>React original vs Swift snapshot</h1>
+          <h1 id="compare-title">React original vs Swift snapshot</h1>
           <p>One validated manifest drives the live React pane and generated Swift PNG lookup.</p>
-        </div>
+        </section>
+
+        <section className="viewer-layout" aria-label="Comparison workspace">
+          <aside className="viewer-sidebar" aria-label="Viewer selection sidebar">
+            <ThemePairPicker
+              activePair={activePair}
+              pairOptions={pairOptions}
+              selectedExample={selectedExample}
+              onSelectPair={setSelectedPairKey}
+            />
+            <ExamplePicker
+              activePair={activePair}
+              examples={examples}
+              selectedExampleID={selectedExample.id}
+              onSelectExample={setSelectedExampleID}
+            />
+          </aside>
+
+          <div className="viewer-content">
+            <section className="meta-grid" aria-label="Example metadata">
+              <span>Component: <strong>{selectedExample.component}</strong></span>
+              <span>Category: <strong>{selectedExample.category}</strong></span>
+              <span>Variants: <strong>{selectedExample.variantTags.join(', ') || 'none'}</strong></span>
+              <span>States: <strong>{selectedExample.stateTags.join(', ') || 'none'}</strong></span>
+              <span>Snapshot: <strong>{fileName}</strong></span>
+              <span>Theme: <strong>{activeTheme?.id ?? 'unknown'}</strong></span>
+            </section>
+
+            <section className="comparison-grid">
+              <article className="pane">
+                <div className="pane-title">React original live render</div>
+                <div className="render-surface" {...activationAttributes}>
+                  {ReactExample ? <ReactExample /> : <MissingExample id={selectedExample.id} />}
+                </div>
+              </article>
+
+              <article className="pane">
+                <div className="pane-title">Swift ImageRenderer snapshot</div>
+                <div className="render-surface swift-surface" data-scheme={activePair.scheme}>
+                  {swiftSnapshotURL ? (
+                    <img src={swiftSnapshotURL} alt={`${selectedExample.id} Swift snapshot for ${pairKey(activePair)}`} />
+                  ) : (
+                    <MissingSnapshot fileName={fileName} />
+                  )}
+                </div>
+              </article>
+            </section>
+          </div>
+        </section>
+      </main>
+    </CompareFrame>
+  );
+}
+
+function CompareFrame({basePath, children}) {
+  const homeHref = withBase(basePath, '/');
+  const compareHref = withBase(basePath, '/compare');
+
+  return (
+    <div className="landing-page compare-page">
+      <a className="landing-skip-link" href="#compare-main">Skip to main content</a>
+      <header className="landing-header">
+        <a className="landing-brand" href={homeHref}>Astryft</a>
+        <nav className="landing-nav" aria-label="Primary">
+          <a href={gettingStartedURL}>Getting started</a>
+          <a href={readmeURL}>README</a>
+          <a href={compareHref} aria-current="page">Compare</a>
+        </nav>
       </header>
 
-      <section className="viewer-layout" aria-label="Comparison workspace">
-        <aside className="viewer-sidebar" aria-label="Viewer selection sidebar">
-          <ThemePairPicker
-            activePair={activePair}
-            pairOptions={pairOptions}
-            selectedExample={selectedExample}
-            onSelectPair={setSelectedPairKey}
-          />
-          <ExamplePicker
-            activePair={activePair}
-            examples={examples}
-            selectedExampleID={selectedExample.id}
-            onSelectExample={setSelectedExampleID}
-          />
-        </aside>
+      {children}
 
-        <div className="viewer-content">
-          <section className="meta-grid" aria-label="Example metadata">
-            <span>Component: <strong>{selectedExample.component}</strong></span>
-            <span>Category: <strong>{selectedExample.category}</strong></span>
-            <span>Variants: <strong>{selectedExample.variantTags.join(', ') || 'none'}</strong></span>
-            <span>States: <strong>{selectedExample.stateTags.join(', ') || 'none'}</strong></span>
-            <span>Snapshot: <strong>{fileName}</strong></span>
-            <span>Theme: <strong>{activeTheme?.id ?? 'unknown'}</strong></span>
-          </section>
-
-          <section className="comparison-grid">
-            <article className="pane">
-              <div className="pane-title">React original live render</div>
-              <div className="render-surface" {...activationAttributes}>
-                {ReactExample ? <ReactExample /> : <MissingExample id={selectedExample.id} />}
-              </div>
-            </article>
-
-            <article className="pane">
-              <div className="pane-title">Swift ImageRenderer snapshot</div>
-              <div className="render-surface swift-surface" data-scheme={activePair.scheme}>
-                {swiftSnapshotURL ? (
-                  <img src={swiftSnapshotURL} alt={`${selectedExample.id} Swift snapshot for ${pairKey(activePair)}`} />
-                ) : (
-                  <MissingSnapshot fileName={fileName} />
-                )}
-              </div>
-            </article>
-          </section>
-        </div>
-      </section>
-    </main>
+      <footer className="landing-footer compare-footer">
+        <p>Comparison viewer uses generated Swift snapshots and live React fixtures from the same manifest contract.</p>
+      </footer>
+    </div>
   );
 }
 
