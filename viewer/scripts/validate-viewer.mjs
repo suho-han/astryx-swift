@@ -11,18 +11,19 @@ const snapshotDir = path.join(repoRoot, 'snapshots/out');
 const validPairs = new Set(themePairs.pairs.map(pair => `${pair.theme ?? pair.themeID}:${pair.renderingScheme}`));
 const errors = [];
 
-const snapshotPreflight = ensureSwiftSnapshots({
-  repoRoot,
-  manifest,
-  renderParams,
-  snapshotDir,
-});
-if (!snapshotPreflight.ok && snapshotPreflight.error) {
-  errors.push(snapshotPreflight.error);
-}
-
-if (renderParams.filenameContract !== '<id>__<themeVariant>__<scheme>.png') {
+const expectedFilenameContract = '<id>__<themeVariant>__<scheme>.png';
+if (renderParams.filenameContract !== expectedFilenameContract) {
   errors.push('render-params filename contract mismatch');
+} else {
+  const snapshotPreflight = ensureSwiftSnapshots({
+    repoRoot,
+    manifest,
+    renderParams,
+    snapshotDir,
+  });
+  if (!snapshotPreflight.ok && snapshotPreflight.error) {
+    errors.push(snapshotPreflight.error);
+  }
 }
 for (const example of manifest.examples) {
   if (!examplesSource.includes(`'${example.id}'`)) {
