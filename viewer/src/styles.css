@@ -28,7 +28,7 @@
   --space-10: 40px;
   --space-14: 56px;
   --content-width: 1120px;
-  --workspace-width: 1440px;
+  --workspace-width: var(--content-width);
   --compare-header-width: 760px;
   --sidebar-width: 360px;
   --filter-width: 180px;
