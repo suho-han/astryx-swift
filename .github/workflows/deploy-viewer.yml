@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build-and-deploy-pages:
     name: Build and deploy viewer Pages
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     environment:
       name: github-pages
     env:
@@ -40,6 +40,9 @@ jobs:
         working-directory: viewer
         run: npm ci
 
+
+      - name: Generate Swift snapshots
+        run: swift run AstryftSnapshotGen
       - name: Build viewer for GitHub Pages project base
         working-directory: viewer
         run: npm run build --ignore-scripts
