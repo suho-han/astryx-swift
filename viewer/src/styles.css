@@ -885,12 +885,21 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .viewer-controls .theme-pair-options,
+  .viewer-controls .example-options {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
   .viewer-controls .theme-pair-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-columns: minmax(132px, 160px);
   }
 
   .viewer-controls .example-options {
-    grid-template-columns: 1fr;
+    grid-auto-columns: minmax(150px, 170px);
+    max-height: none;
   }
 
   .render-surface {
