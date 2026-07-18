@@ -52,6 +52,9 @@ export function App() {
       if (!link || link.target || link.origin !== window.location.origin) {
         return;
       }
+      if (link.getAttribute('href')?.startsWith('#')) {
+        return;
+      }
       const nextRoute = routePathFromLocation(link.pathname, basePath);
       if (nextRoute !== '/' && nextRoute !== '/compare') {
         return;
