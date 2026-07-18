@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G001",
+  "reviewedChangeSet": [
+    "snapshots/manifest/generate-component-promotion-evidence.mjs",
+    "snapshots/manifest/validate-site-inventory.mjs",
+    "snapshots/manifest/component-promotion-evidence.json",
+    "snapshots/manifest/component-parity-contract.json",
+    "snapshots/manifest/site-inventory.json",
+    "CONTEXT/status.md",
+    "artifacts/ultragoal/G001/component-zero-partial-cleaner-report.json",
+    "artifacts/ultragoal/G001/component-zero-partial-verification-report.json"
+  ],
+  "claim": "All 196 public /components routes are implemented in the locked route contract; remaining behaviorOnly/nonRenderable routes are promoted using source-backed Swift API/behavior attestations, not fake visual evidence.",
+  "verification": [
+    "npm run manifest:validate",
+    "npm run component-promotion:evidence -- --no-build",
+    "npm --prefix viewer run validate",
+    "swift test --filter AstryftPhase3ContractTests",
+    "node --check snapshots/manifest/generate-component-promotion-evidence.mjs",
+    "node --check snapshots/manifest/validate-site-inventory.mjs",
+    "npm run site-inventory:validate",
+    "git diff --check on changed promotion/status/artifact files"
+  ],
+  "zeroPartialEvidence": {
+    "implemented": 196,
+    "currentSwiftApiMappings": 0,
+    "remainingPartialRoutes": 0,
+    "interactive": 57,
+    "staticNoninteractive": 98,
+    "swiftApiBehavior": 38,
+    "nonRenderableApi": 3,
+    "nonVisualRoutesSourceBacked": 41
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G002",
+  "qaAgent": "13-G002InventoryClosureQA",
+  "status": "passed",
+  "e2eStatus": "passed",
+  "redTeamStatus": "passed",
+  "evidence": "Read-only QA inspected the six G002 target files. The validator hard-locks pinned source/template/baseline hashes, route membership against the pinned sitemap, exact ownerBatch, package pins, kind/renderability, template reconciliation, and explicit coverage-state rules. Parent-focused checks passed: node --check, site-inventory:validate, manifest:validate, and scoped git diff --check.",
+  "contractCoverage": [
+    {
+      "id": "C001",
+      "contractRef": "Phase 0 route inventory lock",
+      "obligation": "Every scoped public Astryx sitemap docs/components/templates/themes route is represented exactly once and no non-sitemap route can be added.",
+      "status": "covered",
+      "surfaceEvidenceRefs": ["SE001", "SE002"],
+      "adversarialCaseRefs": ["AC001"]
+    },
+    {
+      "id": "C002",
+      "contractRef": "Immutable source and baseline evidence",
+      "obligation": "Sitemap, templates page observation, visual baseline report, and package pins are byte/hash/version locked.",
+      "status": "covered",
+      "surfaceEvidenceRefs": ["SE001", "SE003"],
+      "adversarialCaseRefs": ["AC002"]
+    },
+    {
+      "id": "C003",
+      "contractRef": "Coverage-state evidence contract",
+      "obligation": "Missing, partial, implemented, deferred, and non-applicable states have explicit Swift mapping, evidence, and rationale invariants.",
+      "status": "covered",
+      "surfaceEvidenceRefs": ["SE001", "SE004"],
+      "adversarialCaseRefs": ["AC003"]
+    },
+    {
+      "id": "C004",
+      "contractRef": "Phase 0 non-parity boundary",
+      "obligation": "Inventory infrastructure must not claim full public-site parity completion.",
+      "status": "covered",
+      "surfaceEvidenceRefs": ["SE005"],
+      "adversarialCaseRefs": ["AC004"]
+    }
+  ],
+  "surfaceEvidence": [
+    {
+      "id": "SE001",
+      "contractRef": "snapshots/manifest/validate-site-inventory.mjs",
+      "surface": "cli",
+      "invocation": "npm run site-inventory:validate",
+      "verdict": "passed",
+      "artifactRefs": ["A001"]
+    },
+    {
+      "id": "SE002",
+      "contractRef": "snapshots/manifest/astryx-sitemap.xml",
+      "surface": "file",
+      "invocation": "Read pinned sitemap snapshot and validator expectedRoutes checks.",
+      "verdict": "passed",
+      "artifactRefs": ["A002"]
+    },
+    {
+      "id": "SE003",
+      "contractRef": "snapshots/manifest/astryx-templates-page.json and artifacts/visual-qa/latest/report.json",
+      "surface": "file",
+      "invocation": "Read pinned template observation and approved visual baseline metadata from site-inventory.json.",
+      "verdict": "passed",
+      "artifactRefs": ["A003", "A004"]
+    },
+    {
+      "id": "SE004",
+      "contractRef": "coverage-state validator rules",
+      "surface": "cli",
+      "invocation": "node --check snapshots/manifest/validate-site-inventory.mjs and npm run site-inventory:validate",
+      "verdict": "passed",
+      "artifactRefs": ["A001"]
+    },
+    {
+      "id": "SE005",
+      "contractRef": "CONTEXT/status.md",
+      "surface": "file",
+      "invocation": "Read CONTEXT/status.md Phase 0 implementation checkpoint.",
+      "verdict": "passed",
+      "artifactRefs": ["A005"]
+    }
+  ],
+  "adversarialCases": [
+    {
+      "id": "AC001",
+      "contractRef": "Route membership guard",
+      "scenario": "Add /components/FakeButton or remove any pinned sitemap route.",
+      "expectedBehavior": "Validator fails on route membership or missing pinned route.",
+      "verdict": "passed",
+      "artifactRefs": ["A001", "A002"]
+    },
+    {
+      "id": "AC002",
+      "contractRef": "Hash/version drift guard",
+      "scenario": "Mutate sitemap/template snapshot/baseline bytes or @astryxdesign package pins while leaving inventory metadata unchanged.",
+      "expectedBehavior": "Validator fails byteLength, sha256, or package pin checks.",
+      "verdict": "passed",
+      "artifactRefs": ["A001", "A003", "A004"]
+    },
+    {
+      "id": "AC003",
+      "contractRef": "Coverage-state guard",
+      "scenario": "Mark missing/deferred/nonApplicable with Swift API evidence, mark partial with a fake mapping, or mark implemented without implementation/parity evidence.",
+      "expectedBehavior": "Validator fails explicit coverage-state invariants.",
+      "verdict": "passed",
+      "artifactRefs": ["A001"]
+    },
+    {
+      "id": "AC004",
+      "contractRef": "No fake parity",
+      "scenario": "Treat missing/partial inventory rows as full public-site parity completion.",
+      "expectedBehavior": "Status and plan artifacts identify Phase 0 as inventory-contract only; missing/partial rows remain non-completion states.",
+      "verdict": "passed",
+      "artifactRefs": ["A005"]
+    }
+  ],
+  "artifactRefs": [
+    {
+      "id": "A001",
+      "kind": "cli-test-report",
+      "path": "artifacts/ultragoal/G002/site-inventory-qa-report.json",
+      "description": "QA report plus parent command evidence for the inventory validator."
+    },
+    {
+      "id": "A002",
+      "kind": "source-snapshot",
+      "path": "snapshots/manifest/astryx-sitemap.xml",
+      "description": "Pinned Astryx sitemap source snapshot."
+    },
+    {
+      "id": "A003",
+      "kind": "source-snapshot",
+      "path": "snapshots/manifest/astryx-templates-page.json",
+      "description": "Pinned templates-page observation snapshot."
+    },
+    {
+      "id": "A004",
+      "kind": "test-report",
+      "path": "artifacts/visual-qa/latest/report.json",
+      "description": "Approved 350-row visual QA baseline report pinned by byte length and sha256."
+    },
+    {
+      "id": "A005",
+      "kind": "status-report",
+      "path": "CONTEXT/status.md",
+      "description": "Phase 0 implementation checkpoint and non-parity boundary."
+    }
+  ],
+  "commands": [
+    "agent://13-G002InventoryClosureQA",
+    "node --check snapshots/manifest/validate-site-inventory.mjs",
+    "npm run site-inventory:validate",
+    "npm run manifest:validate",
+    "git diff --check -- package.json snapshots/manifest/site-inventory.json snapshots/manifest/validate-site-inventory.mjs snapshots/manifest/astryx-sitemap.xml snapshots/manifest/astryx-templates-page.json CONTEXT/status.md"
+  ],
+  "blockers": []
+}

@@ -53,10 +53,10 @@ public struct Card<Content: SwiftUI.View>: SwiftUI.View {
             .frame(maxWidth: maxWidth, minHeight: minHeight)
             .background(backgroundColor)
             .overlay(
-                SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-container", fallback: 12), style: .continuous)
+                SwiftUI.RoundedRectangle(cornerRadius: cornerRadius, style: .circular)
                     .stroke(borderColor, lineWidth: theme.astryftBorderWidth())
             )
-            .clipShape(SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-container", fallback: 12), style: .continuous))
+            .clipShape(SwiftUI.RoundedRectangle(cornerRadius: cornerRadius, style: .circular))
     }
 
     private var backgroundColor: SwiftUI.Color {
@@ -72,10 +72,27 @@ public struct Card<Content: SwiftUI.View>: SwiftUI.View {
 
     private var borderColor: SwiftUI.Color {
         switch variant {
-        case .default, .muted:
+        case .default:
+            theme.astryftColor("--color-border-emphasized", fallback: .secondary.opacity(0.35))
+        case .muted:
             theme.astryftColor("--color-border", fallback: .secondary.opacity(0.25))
         case .blue, .cyan, .gray, .green, .orange, .pink, .purple, .red, .teal, .yellow:
             theme.astryftColor("--color-border-\(variant.rawValue)", fallback: .secondary.opacity(0.25))
+        }
+    }
+
+    private var cornerRadius: CGFloat {
+        theme.astryftCardRadius(fallback: 12)
+    }
+}
+
+extension Theme {
+    func astryftCardRadius(fallback: CGFloat = 12) -> CGFloat {
+        switch astryftThemeFamily {
+        case .matcha:
+            astryftRadius("--radius-page", fallback: fallback)
+        default:
+            astryftRadius("--radius-container", fallback: fallback)
         }
     }
 }

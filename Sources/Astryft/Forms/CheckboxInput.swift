@@ -151,10 +151,10 @@ public struct CheckboxInput: SwiftUI.View {
 
     private var marker: some SwiftUI.View {
         SwiftUI.ZStack {
-            SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-inner", fallback: 6), style: .continuous)
+            SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-inner", fallback: 6), style: .circular)
                 .fill(value == .unchecked ? theme.astryftColor("--color-background-surface", fallback: .clear) : theme.astryftColor("--color-accent", fallback: .accentColor))
                 .overlay(
-                    SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-inner", fallback: 6), style: .continuous)
+                    SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-inner", fallback: 6), style: .circular)
                         .stroke(borderColor, lineWidth: theme.astryftBorderWidth())
                 )
 

@@ -38,8 +38,19 @@ viewer/dist/
 snapshots/out/*
 !snapshots/out/.gitkeep
 snapshot-output/
+snapshots/out-component-batch/
+snapshots/out-template-desktop/
+snapshots/out-template-mobile/
+
+# Generated QA captures and local workflow scratch
+artifacts/visual-qa/
+.omo/
 GeneratedSnapshots/
 Snapshots/Generated/
+SmokeTests/ConsumerSmoke/.build/
+SmokeTests/ConsumerSmoke/.smoke-scratch/
+artifacts/readiness/consumer-smoke/derived-data/
+artifacts/readiness/consumer-smoke/spm-packages/
 
 # Local editor and IDE files
 .vscode/

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G002",
+  "verifiedAt": "2026-07-15",
+  "commands": [
+    {
+      "command": "node --check snapshots/manifest/validate-site-inventory.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "npm run site-inventory:validate",
+      "status": "passed",
+      "observedOutput": "Site inventory validation passed: 20 docs, 196 components, 42 templates, 1 themes."
+    },
+    {
+      "command": "npm run manifest:validate",
+      "status": "passed",
+      "observedOutput": "Manifest validation passed for 25 examples."
+    },
+    {
+      "command": "git diff --check -- package.json snapshots/manifest/site-inventory.json snapshots/manifest/validate-site-inventory.mjs snapshots/manifest/astryx-sitemap.xml snapshots/manifest/astryx-templates-page.json CONTEXT/status.md",
+      "status": "passed",
+      "observedOutput": "No whitespace errors reported."
+    }
+  ],
+  "sourceLocks": {
+    "sitemap": {
+      "path": "snapshots/manifest/astryx-sitemap.xml",
+      "byteLength": 35427,
+      "sha256": "e6de9b02cb85cd8b1b38613b603a796b161f70817ae199cdee6f3cfe7ce0338d",
+      "scopedRouteCounts": {
+        "docs": 20,
+        "components": 196,
+        "templates": 42,
+        "themes": 1
+      }
+    },
+    "templatesPage": {
+      "path": "snapshots/manifest/astryx-templates-page.json",
+      "byteLength": 1367,
+      "sha256": "d1bb5c8e64991afd33b0c3f3d991880b7c065077467496a4833e6467543d8697",
+      "sitemapTemplateRoutes": 42,
+      "liveTemplateCardHeadings": 34,
+      "liveOpenInPlaygroundControls": 32,
+      "categoryTabs": 10
+    },
+    "visualQaBaseline": {
+      "path": "artifacts/visual-qa/latest/report.json",
+      "byteLength": 279935,
+      "sha256": "fa3029acbc9bb48e915958ed4dff36472bf423eb9f94ad21ccef7a0733a1019e",
+      "rows": 350
+    }
+  },
+  "blockers": []
+}

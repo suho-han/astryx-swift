@@ -1,6 +1,6 @@
 # Visual approval log
 
-This log records the deterministic Phase 2 visual approval floor for the React-original vs Swift-snapshot viewer. AC8 resolves to all four existing Phase-1 examples on every valid theme pair because the current manifest has four examples and four distinct component families/categories.
+This log records the deterministic Phase 2 visual approval floor for the React-original vs Swift-snapshot viewer. AC8 resolves to all four existing Phase-1 examples on every valid theme pair because the current manifest has four examples and four distinct component families/categories. Phase 3 deterministic visual QA approval was added on 2026-07-14 after the 350-fixture React-vs-Swift capture matrix passed and the user accepted the final visual state.
 
 - Render params: `snapshots/manifest/render-params.json`
 - Render params SHA-256: `b82724f3e4db12e4369c1cbc38346b61e6b7ada40dc8d866076c9d657c5e4bbf`
@@ -9,8 +9,17 @@ This log records the deterministic Phase 2 visual approval floor for the React-o
 - Machine precheck (2026-07-09 passed): `npm ci`, `node scripts/verify-zero-dep.mjs`, `npm run tokens:neutral-baseline`, `npm run tokens:verify`, `swift build`, `swift build -c release`, `swift test`, `npm run manifest:validate`, `swift run AstryftSnapshotGen`, `cd viewer && npm ci && npm run validate && npm run build`
 - Contrast-fix machine precheck (2026-07-09 passed after G008): original Astryx CSS reviewed for semantic badge/field/text-input/card overrides; `swift build`, `swift test`, `swift run AstryftSnapshotGen`, `npm run manifest:validate`, `npm run tokens:neutral-baseline`, `npm run tokens:verify`, `node scripts/verify-zero-dep.mjs`, `cd viewer && npm run validate && npm run build`; focused viewer smoke evidence is under `artifacts/ultragoal/G008/`.
 - Anomaly rule: any machine-precheck or human-review anomaly expands review to all existing examples in the affected category and component family for that theme, both schemes.
-- Human approval status: accepted for Phase 2 new-theme floor on 2026-07-09 after G008 contrast fix and reviewer visual inspection.
+- Human approval status: accepted for Phase 2 new-theme floor on 2026-07-09 after G008 contrast fix and reviewer visual inspection; accepted for current Phase 3 deterministic visual QA state on 2026-07-14 after final curvature/shadow tuning.
 
+## Phase 3 deterministic visual QA approval
+
+- Reviewer: User approval in-session.
+- Date: 2026-07-14.
+- Status: Pass / approved.
+- Scope: all current deterministic React-vs-Swift fixture output after final user-reviewed tuning for banner colors, text-input error geometry, login-card widths, alert-dialog button/shadow/curvature, popover Card geometry, and rounded-rectangle curvature.
+- Evidence: `artifacts/visual-qa/latest/index.html`, `artifacts/visual-qa/latest/report.json`, `artifacts/visual-qa/latest/biggest-problem.html`.
+- Machine verification at approval point: `swift run AstryftSnapshotGen` rendered 350 snapshots; `npm run visual:qa -- --no-build` passed 350/350 captures; `swift test` passed 57 tests; `(cd viewer && npm run validate)` passed 25 examples.
+- Approval note: user said "지금 좋아 모두 approve" on 2026-07-14 after reviewing the final state.
 | Example id | Theme variant | Scheme | Snapshot artifact | Snapshot build | Render params SHA-256 | Reviewer | Date | Status | Notes |
 |---|---|---|---|---|---|---|---|---|---|
 | `button-primary` | `neutralLight` | `light` | `snapshots/out/button-primary__neutralLight__light.png` | Phase 2 generated 56-snapshot matrix | `b82724f3e4db12e4369c1cbc38346b61e6b7ada40dc8d866076c9d657c5e4bbf` | User approval (Phase 1 carried forward) | 2026-07-06 | Pass | Phase 1 human approval carried forward; Phase 2 machine precheck regenerated this artifact. |
@@ -69,3 +78,62 @@ This log records the deterministic Phase 2 visual approval floor for the React-o
 | `badge-warning` | `chocolateDark` | `dark` | `snapshots/out/badge-warning__chocolateDark__dark.png` | Phase 2 generated 56-snapshot matrix | `b82724f3e4db12e4369c1cbc38346b61e6b7ada40dc8d866076c9d657c5e4bbf` | User approval (Phase 2 new-theme floor) | 2026-07-09 | Pass | User accepted Phase 2 new-theme visual approval after G008 contrast fix. |
 | `text-input-error` | `chocolateDark` | `dark` | `snapshots/out/text-input-error__chocolateDark__dark.png` | Phase 2 generated 56-snapshot matrix | `b82724f3e4db12e4369c1cbc38346b61e6b7ada40dc8d866076c9d657c5e4bbf` | User approval (Phase 2 new-theme floor) | 2026-07-09 | Pass | User accepted Phase 2 new-theme visual approval after G008 contrast fix. |
 | `login-card-basic` | `chocolateDark` | `dark` | `snapshots/out/login-card-basic__chocolateDark__dark.png` | Phase 2 generated 56-snapshot matrix | `b82724f3e4db12e4369c1cbc38346b61e6b7ada40dc8d866076c9d657c5e4bbf` | User approval (Phase 2 new-theme floor) | 2026-07-09 | Pass | User accepted Phase 2 new-theme visual approval after G008 contrast fix. |
+
+
+## Phase 3 local review records
+
+| Record | Example ID | Pair | Action | Reviewer | Comments | Opinions | Structured evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `phase3-review` | `alert-dialog-warning` | `neutralLight:light` | `Approve` | G004 reviewer | Layout matches the snapshot. | Ready for checklist review. | static comparison accepted |
+
+| `phase3-review` | `banner-info` | `stoneLight:light` | `Approve` | G004 reviewer | Restarted service accepted review. | - | static comparison accepted |
+
+| `phase3-review` | `banner-info` | `stoneLight:light` | `Approve` | G004 reviewer | Restarted service accepted review. | Ready for checklist review. | static comparison accepted |
+
+| `phase3-review` | `alert-dialog-warning` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `banner-info` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `breadcrumbs-project` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `collapsible-details` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `empty-state-inbox` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `kbd-shortcut` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `list-activity` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `pagination-middle` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `popover-help` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `progress-bar-upload` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `radio-list-plan` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `selector-region` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `skeleton-card` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `slider-volume` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `spinner-loading` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `switch-notifications` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `tab-list-settings` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `table-invoices` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `text-area-comment` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `toast-success` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `tooltip-save` | `neutralLight:light` | `Approve` | Phase 3 visual review | G006 review matrix covers eight required pairs. | Visual pass. | static comparison accepted |
+
+| `phase3-review` | `alert-dialog-warning` | `y2kLight:light` | `Deny` | Phase 3 visual review | different structure | - | snapshot: `snapshots/out/alert-dialog-warning__y2kLight__light.png` |
+
+| `phase3-review` | `alert-dialog-warning` | `neutralLight:light` | `Deny` | Phase 3 visual review | different structur | - | snapshot: `snapshots/out/alert-dialog-warning__neutralLight__light.png` |
+
+| `phase3-review` | `alert-dialog-warning` | `gothicDark:dark` | `Deny` | Phase 3 visual review | different structure | - | snapshot: `snapshots/out/alert-dialog-warning__gothicDark__dark.png` |

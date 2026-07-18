@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "scope": "Swift-specific mirrors for the 21 public Astryx docs routes",
+  "source": "snapshots/manifest/site-inventory.json docs routes from pinned sitemap",
+  "ownerBatch": "Phase2-docs-parity",
+  "claimBoundary": "Implemented only as Swift/Astryft documentation mirrors. This does not claim React docs parity, component/template parity, or public-site behavior parity.",
+  "routes": [
+    {
+      "route": "/docs/browser-support",
+      "sourceUrl": "https://astryx.atmeta.com/docs/browser-support",
+      "filePath": "docs/browser-support.md",
+      "swiftMapping": "docs/browser-support.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/color",
+      "sourceUrl": "https://astryx.atmeta.com/docs/color",
+      "filePath": "docs/color.md",
+      "swiftMapping": "docs/color.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/elevation",
+      "sourceUrl": "https://astryx.atmeta.com/docs/elevation",
+      "filePath": "docs/elevation.md",
+      "swiftMapping": "docs/elevation.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/getting-started",
+      "sourceUrl": "https://astryx.atmeta.com/docs/getting-started",
+      "filePath": "docs/getting-started.md",
+      "swiftMapping": "docs/getting-started.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/icons",
+      "sourceUrl": "https://astryx.atmeta.com/docs/icons",
+      "filePath": "docs/icons.md",
+      "swiftMapping": "docs/icons.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/illustrations",
+      "sourceUrl": "https://astryx.atmeta.com/docs/illustrations",
+      "filePath": "docs/illustrations.md",
+      "swiftMapping": "docs/illustrations.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/internationalization",
+      "sourceUrl": "https://astryx.atmeta.com/docs/internationalization",
+      "filePath": "docs/internationalization.md",
+      "swiftMapping": "docs/internationalization.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/layout",
+      "sourceUrl": "https://astryx.atmeta.com/docs/layout",
+      "filePath": "docs/layout.md",
+      "swiftMapping": "docs/layout.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/migration",
+      "sourceUrl": "https://astryx.atmeta.com/docs/migration",
+      "filePath": "docs/migration.md",
+      "swiftMapping": "docs/migration.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/motion",
+      "sourceUrl": "https://astryx.atmeta.com/docs/motion",
+      "filePath": "docs/motion.md",
+      "swiftMapping": "docs/motion.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/principles",
+      "sourceUrl": "https://astryx.atmeta.com/docs/principles",
+      "filePath": "docs/principles.md",
+      "swiftMapping": "docs/principles.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/shape",
+      "sourceUrl": "https://astryx.atmeta.com/docs/shape",
+      "filePath": "docs/shape.md",
+      "swiftMapping": "docs/shape.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/spacing",
+      "sourceUrl": "https://astryx.atmeta.com/docs/spacing",
+      "filePath": "docs/spacing.md",
+      "swiftMapping": "docs/spacing.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/styling",
+      "sourceUrl": "https://astryx.atmeta.com/docs/styling",
+      "filePath": "docs/styling.md",
+      "swiftMapping": "docs/styling.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/styling-libraries",
+      "sourceUrl": "https://astryx.atmeta.com/docs/styling-libraries",
+      "filePath": "docs/styling-libraries.md",
+      "swiftMapping": "docs/styling-libraries.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/theme",
+      "sourceUrl": "https://astryx.atmeta.com/docs/theme",
+      "filePath": "docs/theme.md",
+      "swiftMapping": "docs/theme.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/tokens",
+      "sourceUrl": "https://astryx.atmeta.com/docs/tokens",
+      "filePath": "docs/tokens.md",
+      "swiftMapping": "docs/tokens.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/typography",
+      "sourceUrl": "https://astryx.atmeta.com/docs/typography",
+      "filePath": "docs/typography.md",
+      "swiftMapping": "docs/typography.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/working-with-ai",
+      "sourceUrl": "https://astryx.atmeta.com/docs/working-with-ai",
+      "filePath": "docs/working-with-ai.md",
+      "swiftMapping": "docs/working-with-ai.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/cli",
+      "sourceUrl": "https://astryx.atmeta.com/docs/cli",
+      "filePath": "docs/cli.md",
+      "swiftMapping": "docs/cli.md",
+      "status": "implemented-doc-mirror"
+    },
+    {
+      "route": "/docs/core",
+      "sourceUrl": "https://astryx.atmeta.com/docs/core",
+      "filePath": "docs/core.md",
+      "swiftMapping": "docs/core.md",
+      "status": "implemented-doc-mirror"
+    }
+  ]
+}

@@ -97,14 +97,17 @@ public struct Heading: SwiftUI.View {
     private var font: SwiftUI.Font {
         switch type {
         case .display1:
-            return .system(size: theme.astryftSize("--text-display-1-size", fallback: 42), weight: .semibold)
+            return theme.astryftHeadingFont(size: theme.astryftSize("--text-display-1-size", fallback: 42), weight: .regular)
         case .display2:
-            return .system(size: theme.astryftSize("--text-display-2-size", fallback: 35), weight: .semibold)
+            return theme.astryftHeadingFont(size: theme.astryftSize("--text-display-2-size", fallback: 35), weight: .regular)
         case .display3:
-            return .system(size: theme.astryftSize("--text-display-3-size", fallback: 29), weight: .semibold)
+            return theme.astryftHeadingFont(size: theme.astryftSize("--text-display-3-size", fallback: 29), weight: .regular)
         case nil:
             let clampedLevel = min(max(level, 1), 6)
-            return .system(size: theme.astryftSize("--text-heading-\(clampedLevel)-size", fallback: headingFallbackSize), weight: .semibold)
+            return theme.astryftHeadingFont(
+                size: theme.astryftSize("--text-heading-\(clampedLevel)-size", fallback: headingFallbackSize),
+                weight: theme.astryftFontWeight("--text-heading-\(clampedLevel)-weight", fallback: .semibold)
+            )
         }
     }
 
@@ -127,6 +130,38 @@ public struct Heading: SwiftUI.View {
         case 4: .h4
         case 5: .h5
         default: .h6
+        }
+    }
+}
+
+extension Theme {
+    func astryftHeadingFont(size: CGFloat, weight: SwiftUI.Font.Weight) -> SwiftUI.Font {
+        switch astryftThemeFamily {
+        case .matcha:
+            return .custom("Georgia", size: size).weight(weight)
+        case .chocolate:
+            return .custom("Times New Roman", size: size).weight(weight)
+        default:
+            return .system(size: size, weight: weight)
+        }
+    }
+
+    func astryftBodyFont(size: CGFloat, weight: SwiftUI.Font.Weight) -> SwiftUI.Font {
+        .system(size: size, weight: weight)
+    }
+
+    func astryftFontWeight(_ key: String, fallback: SwiftUI.Font.Weight) -> SwiftUI.Font.Weight {
+        switch tokenValue(key)?.trimmingCharacters(in: .whitespacesAndNewlines) {
+        case "400":
+            return .regular
+        case "500":
+            return .medium
+        case "600":
+            return .semibold
+        case "700":
+            return .bold
+        default:
+            return fallback
         }
     }
 }

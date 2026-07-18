@@ -91,10 +91,10 @@ public struct Button: SwiftUI.View {
             .frame(minHeight: style.controlHeight)
             .background(style.backgroundColor)
             .overlay(
-                SwiftUI.RoundedRectangle(cornerRadius: style.cornerRadius, style: .continuous)
+                SwiftUI.RoundedRectangle(cornerRadius: style.cornerRadius, style: .circular)
                     .stroke(style.borderColor, lineWidth: style.borderWidth)
             )
-            .clipShape(SwiftUI.RoundedRectangle(cornerRadius: style.cornerRadius, style: .continuous))
+            .clipShape(SwiftUI.RoundedRectangle(cornerRadius: style.cornerRadius, style: .circular))
             .opacity(style.opacity)
         }
         .buttonStyle(.plain)

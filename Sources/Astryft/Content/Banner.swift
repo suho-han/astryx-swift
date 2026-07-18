@@ -52,7 +52,7 @@ public struct Banner<Content: SwiftUI.View, EndContent: SwiftUI.View>: SwiftUI.V
             SwiftUI.VStack(alignment: .leading, spacing: 0) {
                 header
 
-                if isExpanded, content != nil {
+                if isExpanded, hasContent {
                     SwiftUI.Divider()
                     content
                         .padding(theme.spacing(.four, fallback: 16))
@@ -60,37 +60,34 @@ public struct Banner<Content: SwiftUI.View, EndContent: SwiftUI.View>: SwiftUI.V
                         .background(theme.astryftColor("--color-background-card", fallback: .clear))
                 }
             }
-            .background(theme.astryftColor(status.backgroundToken, fallback: .clear))
-            .overlay(
-                SwiftUI.RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .stroke(theme.astryftColor(status.borderToken, fallback: .secondary.opacity(0.25)), lineWidth: theme.astryftBorderWidth())
-            )
-            .clipShape(SwiftUI.RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+            .clipShape(SwiftUI.RoundedRectangle(cornerRadius: cornerRadius, style: .circular))
         }
     }
 
     private var header: some SwiftUI.View {
-        SwiftUI.HStack(alignment: .top, spacing: theme.spacing(.three, fallback: 12)) {
-            Icon(icon: icon ?? defaultIcon, size: .sm, color: iconColor)
+        SwiftUI.HStack(alignment: .top, spacing: theme.spacing(.two, fallback: 12)) {
+            statusIcon
 
-            SwiftUI.VStack(alignment: .leading, spacing: theme.spacing(.half, fallback: 2)) {
+            SwiftUI.VStack(alignment: .leading, spacing: 0) {
                 SwiftUI.Text(title)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(theme.astryftColor("--color-text-primary", fallback: .primary))
+                    .font(theme.astryftBodyFont(size: theme.astryftSize("--text-label-size", fallback: 16), weight: .semibold))
+                    .foregroundStyle(status.bannerPrimaryTextColor(theme: theme))
+                    .lineLimit(1)
                 if let description {
                     SwiftUI.Text(description)
-                        .font(.caption)
-                        .foregroundStyle(theme.astryftColor("--color-text-secondary", fallback: .secondary))
+                        .font(theme.astryftBodyFont(size: theme.astryftSize("--text-supporting-size", fallback: 13), weight: .regular))
+                        .foregroundStyle(status.bannerSecondaryTextColor(theme: theme))
+                        .lineLimit(1)
                 }
             }
 
-            SwiftUI.Spacer(minLength: theme.spacing(.two, fallback: 8))
-
-            if let endContent {
+            if hasEndContent, let endContent {
+                SwiftUI.Spacer(minLength: theme.spacing(.two, fallback: 12))
                 endContent
             }
 
-            if content != nil {
+            if hasContent {
+                SwiftUI.Spacer(minLength: theme.spacing(.two, fallback: 12))
                 SwiftUI.Button(action: { isExpanded.toggle() }) {
                     Icon(icon: isExpanded ? "chevronDown" : "chevronRight", size: .sm, color: .secondary)
                 }
@@ -106,7 +103,18 @@ public struct Banner<Content: SwiftUI.View, EndContent: SwiftUI.View>: SwiftUI.V
                 .accessibilityLabel("Dismiss banner")
             }
         }
-        .padding(theme.spacing(.four, fallback: 16))
+        .padding(.horizontal, theme.spacing(.four, fallback: 24))
+        .padding(.vertical, theme.spacing(.three, fallback: 18))
+        .background(status.bannerBackgroundColor(theme: theme))
+    }
+
+    private var statusIcon: some SwiftUI.View {
+        let iconName = icon ?? defaultIcon
+        return SwiftUI.Image(systemName: systemIconName(for: iconName))
+            .font(.system(size: IconSize.md.pointSize, weight: .medium))
+            .foregroundStyle(status.bannerIconColor(theme: theme))
+            .frame(width: IconSize.md.pointSize, height: IconSize.md.pointSize)
+            .accessibilityHidden(true)
     }
 
     private var defaultIcon: String {
@@ -118,22 +126,186 @@ public struct Banner<Content: SwiftUI.View, EndContent: SwiftUI.View>: SwiftUI.V
         }
     }
 
-    private var iconColor: IconColor {
-        switch status {
-        case .info: .accent
-        case .warning: .warning
-        case .error: .error
-        case .success: .success
+    private func systemIconName(for icon: String) -> String {
+        switch icon {
+        case "close": "xmark"
+        case "chevronDown": "chevron.down"
+        case "chevronLeft": "chevron.left"
+        case "chevronRight": "chevron.right"
+        case "check", "success": "checkmark"
+        case "error": "xmark.circle.fill"
+        case "warning": "exclamationmark.triangle.fill"
+        case "info": "info.circle.fill"
+        case "calendar": "calendar"
+        case "clock": "clock"
+        case "externalLink": "arrow.up.right"
+        case "menu": "line.3.horizontal"
+        case "moreHorizontal": "ellipsis"
+        case "search": "magnifyingglass"
+        case "arrowUp": "arrow.up"
+        case "arrowDown": "arrow.down"
+        case "arrowsUpDown": "arrow.up.arrow.down"
+        case "funnel": "line.3.horizontal.decrease.circle"
+        case "eyeSlash": "eye.slash"
+        case "viewColumns": "rectangle.split.3x1"
+        case "copy": "doc.on.doc"
+        case "checkDouble": "checkmark.seal"
+        case "wrench": "wrench"
+        case "stop": "stop.circle"
+        case "microphone": "mic"
+        default: icon
         }
     }
+
 
     private var cornerRadius: CGFloat {
         container == .card ? theme.astryftRadius("--radius-container", fallback: 12) : 0
     }
 
+    private var hasContent: Bool {
+        Content.self != SwiftUI.EmptyView.self
+    }
+
+    private var hasEndContent: Bool {
+        EndContent.self != SwiftUI.EmptyView.self
+    }
+
     private func dismiss() {
         isVisible = false
         onDismiss?()
+    }
+}
+
+private extension AstryftStatus {
+    func bannerBackgroundColor(theme: Theme) -> SwiftUI.Color {
+        switch theme.variant {
+        case .neutralLight, .neutralDark, .stoneLight, .stoneDark, .gothicLight, .gothicDark, .y2kLight, .y2kDark:
+            return theme.astryftColor(categoricalBackgroundToken, fallback: .clear)
+        case .butterLight, .butterDark:
+            return Theme.astryftColor(from: butterBackgroundHex, fallback: .clear)
+        case .matchaLight, .matchaDark, .chocolateLight, .chocolateDark:
+            return theme.astryftColor(mutedBackgroundToken, fallback: .clear)
+        }
+    }
+
+    func bannerPrimaryTextColor(theme: Theme) -> SwiftUI.Color {
+        switch theme.variant {
+        case .neutralLight, .neutralDark, .stoneLight, .stoneDark, .gothicLight, .gothicDark, .y2kLight, .y2kDark:
+            return theme.astryftColor(categoricalTextToken, fallback: .primary)
+        case .butterLight, .butterDark:
+            return Theme.astryftColor(from: butterTextHex, fallback: .primary)
+        case .matchaLight, .matchaDark, .chocolateLight, .chocolateDark:
+            return theme.astryftColor("--color-text-primary", fallback: .primary)
+        }
+    }
+
+    func bannerSecondaryTextColor(theme: Theme) -> SwiftUI.Color {
+        switch theme.variant {
+        case .neutralLight, .neutralDark, .stoneLight, .stoneDark, .gothicLight, .gothicDark, .y2kLight, .y2kDark:
+            return theme.astryftColor(categoricalTextToken, fallback: .secondary)
+        case .butterLight, .butterDark:
+            return Theme.astryftColor(from: butterTextHex, fallback: .secondary)
+        case .matchaLight, .matchaDark, .chocolateLight, .chocolateDark:
+            return theme.astryftColor("--color-text-secondary", fallback: .secondary)
+        }
+    }
+
+    func bannerIconColor(theme: Theme) -> SwiftUI.Color {
+        switch theme.variant {
+        case .neutralLight, .neutralDark, .stoneLight, .stoneDark, .gothicLight, .gothicDark, .y2kLight, .y2kDark:
+            return theme.astryftColor(categoricalIconToken, fallback: .primary)
+        case .butterLight, .butterDark:
+            return Theme.astryftColor(from: butterTextHex, fallback: .primary)
+        case .matchaLight, .matchaDark, .chocolateLight, .chocolateDark:
+            return theme.astryftColor(statusToken, fallback: .primary)
+        }
+    }
+
+    private var mutedBackgroundToken: String {
+        switch self {
+        case .info:
+            return "--color-accent-muted"
+        case .warning:
+            return "--color-warning-muted"
+        case .error:
+            return "--color-error-muted"
+        case .success:
+            return "--color-success-muted"
+        }
+    }
+
+    private var categoricalBackgroundToken: String {
+        switch self {
+        case .info:
+            return "--color-background-blue"
+        case .warning:
+            return "--color-background-yellow"
+        case .error:
+            return "--color-background-red"
+        case .success:
+            return "--color-background-green"
+        }
+    }
+
+    private var categoricalTextToken: String {
+        switch self {
+        case .info:
+            return "--color-text-blue"
+        case .warning:
+            return "--color-text-yellow"
+        case .error:
+            return "--color-text-red"
+        case .success:
+            return "--color-text-green"
+        }
+    }
+
+    private var categoricalIconToken: String {
+        switch self {
+        case .info:
+            return "--color-icon-blue"
+        case .warning:
+            return "--color-text-yellow"
+        case .error:
+            return "--color-text-red"
+        case .success:
+            return "--color-text-green"
+        }
+    }
+
+    private var statusToken: String {
+        switch self {
+        case .info:
+            return "--color-accent"
+        case .warning:
+            return "--color-warning"
+        case .error:
+            return "--color-error"
+        case .success:
+            return "--color-success"
+        }
+    }
+
+    private var butterBackgroundHex: String {
+        switch self {
+        case .info:
+            return "#4883fd"
+        case .warning:
+            return "#ffc502"
+        case .error:
+            return "#fc473b"
+        case .success:
+            return "#91D143"
+        }
+    }
+
+    private var butterTextHex: String {
+        switch self {
+        case .info, .error:
+            return "#ffffff"
+        case .warning, .success:
+            return "#1d1c11"
+        }
     }
 }
 

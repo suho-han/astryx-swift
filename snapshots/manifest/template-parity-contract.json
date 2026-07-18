@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 1,
+  "scope": "Phase 5 static visual coverage contract for all 42 public Astryx /templates routes",
+  "source": "snapshots/manifest/site-inventory.json template routes from pinned sitemap",
+  "ownerBatch": "Phase5-template-visual-coverage",
+  "claimBoundary": "Implemented template route parity for Swift API mapping, focused static visual coverage, responsive visual coverage, and fixture-executed behavior gates. This does not claim arbitrary live-site JavaScript internals beyond the locked public template route contract.",
+  "templateRouteCounts": {
+    "total": 42,
+    "currentlyMappedSwiftApis": 42,
+    "currentlyStaticVisualExamples": 42,
+    "byCoverage": {
+      "implemented": 42
+    }
+  },
+  "evidenceRequirements": {
+    "staticVisualExample": [
+      "route has a Swift public API mapping in site-inventory.json",
+      "snapshots/manifest/examples.json has one category=templates example for that Swift mapping",
+      "focused visual QA report exists for the example and passes all 14 valid theme/rendering pairs"
+    ],
+    "promotionToImplemented": [
+      "responsive/full-page render parameters are captured beyond the original 640x480 static fixture and validated through responsiveProfiles",
+      "template-specific behavior gates are recorded in template-behavior-contract.json and passed by fixture interaction transcript or noninteractive attestation",
+      "inventory row includes Implementation evidence and Parity verification entries",
+      "inventory notes explicitly state implemented parity scope and remaining non-goals"
+    ]
+  },
+  "routes": [
+    {
+      "route": "/templates/ai-chat",
+      "sourceUrl": "https://astryx.atmeta.com/templates/ai-chat",
+      "swiftMapping": "AIChatTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-ai-chat",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-ai-chat/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/ai-chat-landing",
+      "sourceUrl": "https://astryx.atmeta.com/templates/ai-chat-landing",
+      "swiftMapping": "AIChatLandingTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-ai-chat-landing",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-ai-chat-landing/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/dashboard",
+      "sourceUrl": "https://astryx.atmeta.com/templates/dashboard",
+      "swiftMapping": "DashboardTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-dashboard",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-dashboard/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/login",
+      "sourceUrl": "https://astryx.atmeta.com/templates/login",
+      "swiftMapping": "LoginTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-login",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-login/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/library",
+      "sourceUrl": "https://astryx.atmeta.com/templates/library",
+      "swiftMapping": "LibraryTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-library",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-library/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/centered-hero",
+      "sourceUrl": "https://astryx.atmeta.com/templates/centered-hero",
+      "swiftMapping": "CenteredHeroTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-centered-hero",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-centered-hero/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/payment-form",
+      "sourceUrl": "https://astryx.atmeta.com/templates/payment-form",
+      "swiftMapping": "PaymentFormTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-payment-form",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-payment-form/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/classic-gallery",
+      "sourceUrl": "https://astryx.atmeta.com/templates/classic-gallery",
+      "swiftMapping": "ClassicGalleryTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-classic-gallery",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-classic-gallery/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/contact-form",
+      "sourceUrl": "https://astryx.atmeta.com/templates/contact-form",
+      "swiftMapping": "ContactFormTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-contact-form",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-contact-form/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/documentation",
+      "sourceUrl": "https://astryx.atmeta.com/templates/documentation",
+      "swiftMapping": "DocumentationTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-documentation",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-documentation/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/documentation-design",
+      "sourceUrl": "https://astryx.atmeta.com/templates/documentation-design",
+      "swiftMapping": "DocumentationDesignTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-documentation-design",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-documentation-design/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/documentation-technical",
+      "sourceUrl": "https://astryx.atmeta.com/templates/documentation-technical",
+      "swiftMapping": "DocumentationTechnicalTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-documentation-technical",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-documentation-technical/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/file-explorer",
+      "sourceUrl": "https://astryx.atmeta.com/templates/file-explorer",
+      "swiftMapping": "FileExplorerTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-file-explorer",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-file-explorer/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/gallery-hero",
+      "sourceUrl": "https://astryx.atmeta.com/templates/gallery-hero",
+      "swiftMapping": "GalleryHeroTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-gallery-hero",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-gallery-hero/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/table-grouped",
+      "sourceUrl": "https://astryx.atmeta.com/templates/table-grouped",
+      "swiftMapping": "TableGroupedTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-table-grouped",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-table-grouped/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/ide",
+      "sourceUrl": "https://astryx.atmeta.com/templates/ide",
+      "swiftMapping": "IDETemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-ide",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-ide/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/incident-console",
+      "sourceUrl": "https://astryx.atmeta.com/templates/incident-console",
+      "swiftMapping": "IncidentConsoleTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-incident-console",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-incident-console/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/kanban-board",
+      "sourceUrl": "https://astryx.atmeta.com/templates/kanban-board",
+      "swiftMapping": "KanbanBoardTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-kanban-board",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-kanban-board/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/login-card",
+      "sourceUrl": "https://astryx.atmeta.com/templates/login-card",
+      "swiftMapping": "LoginCard",
+      "coverageState": "implemented",
+      "visualExampleId": "template-login-card",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-login-card/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/login-split",
+      "sourceUrl": "https://astryx.atmeta.com/templates/login-split",
+      "swiftMapping": "LoginSplitTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-login-split",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-login-split/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/login-sso",
+      "sourceUrl": "https://astryx.atmeta.com/templates/login-sso",
+      "swiftMapping": "LoginSSOTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-login-sso",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-login-sso/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/table-page-chart",
+      "sourceUrl": "https://astryx.atmeta.com/templates/table-page-chart",
+      "swiftMapping": "TablePageChartTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-table-page-chart",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-table-page-chart/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/messaging-shell",
+      "sourceUrl": "https://astryx.atmeta.com/templates/messaging-shell",
+      "swiftMapping": "MessagingShellTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-messaging-shell",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-messaging-shell/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/mixed-gallery",
+      "sourceUrl": "https://astryx.atmeta.com/templates/mixed-gallery",
+      "swiftMapping": "MixedGalleryTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-mixed-gallery",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-mixed-gallery/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/detail-page",
+      "sourceUrl": "https://astryx.atmeta.com/templates/detail-page",
+      "swiftMapping": "DetailPageTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-detail-page",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-detail-page/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/table-page-heatmap-status",
+      "sourceUrl": "https://astryx.atmeta.com/templates/table-page-heatmap-status",
+      "swiftMapping": "TablePageHeatmapStatusTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-table-page-heatmap-status",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-table-page-heatmap-status/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/editor",
+      "sourceUrl": "https://astryx.atmeta.com/templates/editor",
+      "swiftMapping": "EditorTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-editor",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-editor/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/dashboard-portfolio",
+      "sourceUrl": "https://astryx.atmeta.com/templates/dashboard-portfolio",
+      "swiftMapping": "DashboardPortfolioTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-dashboard-portfolio",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-dashboard-portfolio/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/product-detail",
+      "sourceUrl": "https://astryx.atmeta.com/templates/product-detail",
+      "swiftMapping": "ProductDetailTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-product-detail",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-product-detail/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/product-gallery",
+      "sourceUrl": "https://astryx.atmeta.com/templates/product-gallery",
+      "swiftMapping": "ProductGalleryTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-product-gallery",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-product-gallery/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/table-page",
+      "sourceUrl": "https://astryx.atmeta.com/templates/table-page",
+      "swiftMapping": "TablePageTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-table-page",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-table-page/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/settings-dialog",
+      "sourceUrl": "https://astryx.atmeta.com/templates/settings-dialog",
+      "swiftMapping": "SettingsDialogTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-settings-dialog",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-settings-dialog/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/settings",
+      "sourceUrl": "https://astryx.atmeta.com/templates/settings",
+      "swiftMapping": "SettingsForm",
+      "coverageState": "implemented",
+      "visualExampleId": "template-settings-form",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-settings-form/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/settings-sidebar",
+      "sourceUrl": "https://astryx.atmeta.com/templates/settings-sidebar",
+      "swiftMapping": "SettingsSidebarTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-settings-sidebar",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-settings-sidebar/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/shell-nav",
+      "sourceUrl": "https://astryx.atmeta.com/templates/shell-nav",
+      "swiftMapping": "ShellNavTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-shell-nav",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-shell-nav/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/table-page-shoe-store-heatmap",
+      "sourceUrl": "https://astryx.atmeta.com/templates/table-page-shoe-store-heatmap",
+      "swiftMapping": "TablePageShoeStoreHeatmapTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-table-page-shoe-store-heatmap",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-table-page-shoe-store-heatmap/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/side-gallery",
+      "sourceUrl": "https://astryx.atmeta.com/templates/side-gallery",
+      "swiftMapping": "SideGalleryTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-side-gallery",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-side-gallery/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/shell-side-nav",
+      "sourceUrl": "https://astryx.atmeta.com/templates/shell-side-nav",
+      "swiftMapping": "ShellSideNavTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-shell-side-nav",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-shell-side-nav/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/table",
+      "sourceUrl": "https://astryx.atmeta.com/templates/table",
+      "swiftMapping": "TableTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-table",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-table/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/theme-showcase",
+      "sourceUrl": "https://astryx.atmeta.com/templates/theme-showcase",
+      "swiftMapping": "ThemeShowcaseTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-theme-showcase",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-theme-showcase/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/shell-top-nav",
+      "sourceUrl": "https://astryx.atmeta.com/templates/shell-top-nav",
+      "swiftMapping": "ShellTopNavTemplate",
+      "coverageState": "implemented",
+      "visualExampleId": "template-shell-top-nav",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-shell-top-nav/report.json",
+      "status": "implemented-template-parity-covered"
+    },
+    {
+      "route": "/templates/form-two-column",
+      "sourceUrl": "https://astryx.atmeta.com/templates/form-two-column",
+      "swiftMapping": "TwoColumnForm",
+      "coverageState": "implemented",
+      "visualExampleId": "template-form-two-column",
+      "supportedPairs": 14,
+      "focusedVisualReportPath": "artifacts/visual-qa/focused-template-form-two-column/report.json",
+      "status": "implemented-template-parity-covered"
+    }
+  ],
+  "responsiveProfiles": [
+    {
+      "id": "template-mobile",
+      "renderParamsPath": "snapshots/manifest/render-params.template-mobile.json",
+      "swiftSnapshotDir": "snapshots/out-template-mobile",
+      "visualReportPath": "artifacts/visual-qa/templates-responsive-mobile/report.json",
+      "expectedLogicalSize": {
+        "width": 390,
+        "height": 844
+      },
+      "expectedPNG": {
+        "width": 780,
+        "height": 1688
+      },
+      "status": "captured"
+    },
+    {
+      "id": "template-desktop",
+      "renderParamsPath": "snapshots/manifest/render-params.template-desktop.json",
+      "swiftSnapshotDir": "snapshots/out-template-desktop",
+      "visualReportPath": "artifacts/visual-qa/templates-responsive-desktop/report.json",
+      "expectedLogicalSize": {
+        "width": 1024,
+        "height": 768
+      },
+      "expectedPNG": {
+        "width": 2048,
+        "height": 1536
+      },
+      "status": "captured"
+    }
+  ],
+  "behaviorContract": {
+    "path": "snapshots/manifest/template-behavior-contract.json",
+    "evidencePath": "snapshots/manifest/template-behavior-evidence.json",
+    "status": "passed",
+    "passedInteractive": 19,
+    "passedStaticNoninteractive": 23,
+    "blockedInteractive": 0,
+    "promotionBlocker": "none"
+  }
+}

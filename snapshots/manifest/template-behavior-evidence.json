@@ -1,0 +1,2185 @@
+{
+  "schemaVersion": 1,
+  "scope": "Executable behavior evidence ledger for all 42 public Astryx /templates routes",
+  "ownerBatch": "Phase6-template-behavior-gates",
+  "claimBoundary": "Interactive routes pass by browser-executed fixture interaction transcripts; static routes pass by no-control attestation plus visual evidence.",
+  "generatedFrom": {
+    "behaviorContractPath": "snapshots/manifest/template-behavior-contract.json",
+    "parityContractPath": "snapshots/manifest/template-parity-contract.json",
+    "reactExamplesPath": "viewer/src/examples.jsx",
+    "reactExamplesSha256": "099ac0e8c5bd8a73f006491bde83132d5dd0acd82d6f8b675ecf65868a69183e",
+    "fixture": "viewer/dist/fixture.html",
+    "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  },
+  "summary": {
+    "total": 42,
+    "passed": 42,
+    "blocked": 0,
+    "staticNoninteractive": 23,
+    "interactive": 19
+  },
+  "routes": [
+    {
+      "route": "/templates/ai-chat",
+      "visualExampleId": "template-ai-chat",
+      "swiftMapping": "AIChatTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-ai-chat/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "text"
+        },
+        {
+          "index": 1,
+          "kind": "button",
+          "role": "button",
+          "label": "Send",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-ai-chat",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-ai-chat&themeVariant=neutralLight&scheme=light&runKey=behavior-template-ai-chat",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "text",
+            "beforeValue": "Ask about this workspace",
+            "afterValue": "fixture-template-ai-chat-0"
+          },
+          {
+            "index": 1,
+            "kind": "button",
+            "role": "button",
+            "label": "Send",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Send"
+          }
+        ],
+        "assertion": "Executed 2 visible route-level control interaction(s) and recorded 4 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/ai-chat-landing",
+      "visualExampleId": "template-ai-chat-landing",
+      "swiftMapping": "AIChatLandingTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-ai-chat-landing/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "button",
+          "role": "button",
+          "label": "Start chatting",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-ai-chat-landing",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-ai-chat-landing&themeVariant=neutralLight&scheme=light&runKey=behavior-template-ai-chat-landing",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "button",
+            "role": "button",
+            "label": "Start chatting",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Start chatting"
+          }
+        ],
+        "assertion": "Executed 1 visible route-level control interaction(s) and recorded 1 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/dashboard",
+      "visualExampleId": "template-dashboard",
+      "swiftMapping": "DashboardTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-dashboard/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/login",
+      "visualExampleId": "template-login",
+      "swiftMapping": "LoginTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-login/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "email"
+        },
+        {
+          "index": 1,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "password"
+        },
+        {
+          "index": 2,
+          "kind": "button",
+          "role": "button",
+          "label": "Continue",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-login",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-login&themeVariant=neutralLight&scheme=light&runKey=behavior-template-login",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "email",
+            "beforeValue": "user@example.com",
+            "afterValue": "fixture-template-login-0"
+          },
+          {
+            "index": 1,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "password",
+            "beforeValue": "",
+            "afterValue": "fixture-template-login-1"
+          },
+          {
+            "index": 2,
+            "kind": "button",
+            "role": "button",
+            "label": "Continue",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Continue"
+          }
+        ],
+        "assertion": "Executed 3 visible route-level control interaction(s) and recorded 7 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/library",
+      "visualExampleId": "template-library",
+      "swiftMapping": "LibraryTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-library/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/centered-hero",
+      "visualExampleId": "template-centered-hero",
+      "swiftMapping": "CenteredHeroTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-centered-hero/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "button",
+          "role": "button",
+          "label": "Get started",
+          "type": "button"
+        },
+        {
+          "index": 1,
+          "kind": "button",
+          "role": "button",
+          "label": "View docs",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-centered-hero",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-centered-hero&themeVariant=neutralLight&scheme=light&runKey=behavior-template-centered-hero",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "button",
+            "role": "button",
+            "label": "Get started",
+            "type": "button",
+            "beforeValue": ""
+          },
+          {
+            "index": 1,
+            "kind": "button",
+            "role": "button",
+            "label": "View docs",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Get started"
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "View docs"
+          }
+        ],
+        "assertion": "Executed 2 visible route-level control interaction(s) and recorded 2 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/payment-form",
+      "visualExampleId": "template-payment-form",
+      "swiftMapping": "PaymentFormTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-payment-form/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "text"
+        },
+        {
+          "index": 1,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "text"
+        },
+        {
+          "index": 2,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "text"
+        },
+        {
+          "index": 3,
+          "kind": "button",
+          "role": "button",
+          "label": "Pay",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-payment-form",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-payment-form&themeVariant=neutralLight&scheme=light&runKey=behavior-template-payment-form",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "text",
+            "beforeValue": "4242 4242 4242 4242",
+            "afterValue": "fixture-template-payment-form-0"
+          },
+          {
+            "index": 1,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "text",
+            "beforeValue": "12/30",
+            "afterValue": "fixture-template-payment-form-1"
+          },
+          {
+            "index": 2,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "text",
+            "beforeValue": "123",
+            "afterValue": "fixture-template-payment-form-2"
+          },
+          {
+            "index": 3,
+            "kind": "button",
+            "role": "button",
+            "label": "Pay",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Pay"
+          }
+        ],
+        "assertion": "Executed 4 visible route-level control interaction(s) and recorded 10 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/classic-gallery",
+      "visualExampleId": "template-classic-gallery",
+      "swiftMapping": "ClassicGalleryTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-classic-gallery/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/contact-form",
+      "visualExampleId": "template-contact-form",
+      "swiftMapping": "ContactFormTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-contact-form/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "text"
+        },
+        {
+          "index": 1,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "email"
+        },
+        {
+          "index": 2,
+          "kind": "button",
+          "role": "button",
+          "label": "Send message",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-contact-form",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-contact-form&themeVariant=neutralLight&scheme=light&runKey=behavior-template-contact-form",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "text",
+            "beforeValue": "Ava",
+            "afterValue": "fixture-template-contact-form-0"
+          },
+          {
+            "index": 1,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "email",
+            "beforeValue": "ava@example.com",
+            "afterValue": "fixture-template-contact-form-1"
+          },
+          {
+            "index": 2,
+            "kind": "button",
+            "role": "button",
+            "label": "Send message",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Send message"
+          }
+        ],
+        "assertion": "Executed 3 visible route-level control interaction(s) and recorded 7 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/documentation",
+      "visualExampleId": "template-documentation",
+      "swiftMapping": "DocumentationTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-documentation/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/documentation-design",
+      "visualExampleId": "template-documentation-design",
+      "swiftMapping": "DocumentationDesignTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-documentation-design/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/documentation-technical",
+      "visualExampleId": "template-documentation-technical",
+      "swiftMapping": "DocumentationTechnicalTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-documentation-technical/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/file-explorer",
+      "visualExampleId": "template-file-explorer",
+      "swiftMapping": "FileExplorerTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-file-explorer/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "button",
+          "role": "button",
+          "label": "New",
+          "type": "button"
+        },
+        {
+          "index": 1,
+          "kind": "button",
+          "role": "button",
+          "label": "Rename",
+          "type": "button"
+        },
+        {
+          "index": 2,
+          "kind": "button",
+          "role": "button",
+          "label": "Share",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-file-explorer",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-file-explorer&themeVariant=neutralLight&scheme=light&runKey=behavior-template-file-explorer",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "button",
+            "role": "button",
+            "label": "New",
+            "type": "button",
+            "beforeValue": ""
+          },
+          {
+            "index": 1,
+            "kind": "button",
+            "role": "button",
+            "label": "Rename",
+            "type": "button",
+            "beforeValue": ""
+          },
+          {
+            "index": 2,
+            "kind": "button",
+            "role": "button",
+            "label": "Share",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "New"
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Rename"
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Share"
+          }
+        ],
+        "assertion": "Executed 3 visible route-level control interaction(s) and recorded 3 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/gallery-hero",
+      "visualExampleId": "template-gallery-hero",
+      "swiftMapping": "GalleryHeroTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-gallery-hero/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/table-grouped",
+      "visualExampleId": "template-table-grouped",
+      "swiftMapping": "TableGroupedTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-table-grouped/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/ide",
+      "visualExampleId": "template-ide",
+      "swiftMapping": "IDETemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-ide/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/incident-console",
+      "visualExampleId": "template-incident-console",
+      "swiftMapping": "IncidentConsoleTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-incident-console/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/kanban-board",
+      "visualExampleId": "template-kanban-board",
+      "swiftMapping": "KanbanBoardTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-kanban-board/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/login-card",
+      "visualExampleId": "template-login-card",
+      "swiftMapping": "LoginCard",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-login-card/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "email"
+        },
+        {
+          "index": 1,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "password"
+        },
+        {
+          "index": 2,
+          "kind": "button",
+          "role": "button",
+          "label": "Sign in",
+          "type": "button"
+        },
+        {
+          "index": 3,
+          "kind": "a",
+          "role": "link",
+          "label": "Forgot password?",
+          "type": null
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-login-card",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-login-card&themeVariant=neutralLight&scheme=light&runKey=behavior-template-login-card",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "email",
+            "beforeValue": "user@example.com",
+            "afterValue": "fixture-template-login-card-0"
+          },
+          {
+            "index": 1,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "password",
+            "beforeValue": "",
+            "afterValue": "fixture-template-login-card-1"
+          },
+          {
+            "index": 2,
+            "kind": "button",
+            "role": "button",
+            "label": "Sign in",
+            "type": "button",
+            "beforeValue": ""
+          },
+          {
+            "index": 3,
+            "kind": "a",
+            "role": "link",
+            "label": "Forgot password?",
+            "type": null,
+            "beforeValue": null
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Sign in"
+          },
+          {
+            "type": "click",
+            "tag": "a",
+            "role": null,
+            "label": "Forgot password?"
+          }
+        ],
+        "assertion": "Executed 4 visible route-level control interaction(s) and recorded 8 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/login-split",
+      "visualExampleId": "template-login-split",
+      "swiftMapping": "LoginSplitTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-login-split/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "email"
+        },
+        {
+          "index": 1,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "password"
+        },
+        {
+          "index": 2,
+          "kind": "button",
+          "role": "button",
+          "label": "Sign in",
+          "type": "button"
+        },
+        {
+          "index": 3,
+          "kind": "a",
+          "role": "link",
+          "label": "Forgot password?",
+          "type": null
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-login-split",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-login-split&themeVariant=neutralLight&scheme=light&runKey=behavior-template-login-split",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "email",
+            "beforeValue": "user@example.com",
+            "afterValue": "fixture-template-login-split-0"
+          },
+          {
+            "index": 1,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "password",
+            "beforeValue": "",
+            "afterValue": "fixture-template-login-split-1"
+          },
+          {
+            "index": 2,
+            "kind": "button",
+            "role": "button",
+            "label": "Sign in",
+            "type": "button",
+            "beforeValue": ""
+          },
+          {
+            "index": 3,
+            "kind": "a",
+            "role": "link",
+            "label": "Forgot password?",
+            "type": null,
+            "beforeValue": null
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Sign in"
+          },
+          {
+            "type": "click",
+            "tag": "a",
+            "role": null,
+            "label": "Forgot password?"
+          }
+        ],
+        "assertion": "Executed 4 visible route-level control interaction(s) and recorded 8 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/login-sso",
+      "visualExampleId": "template-login-sso",
+      "swiftMapping": "LoginSSOTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-login-sso/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "button",
+          "role": "button",
+          "label": "Continue with GitHub",
+          "type": "button"
+        },
+        {
+          "index": 1,
+          "kind": "button",
+          "role": "button",
+          "label": "Continue with Google",
+          "type": "button"
+        },
+        {
+          "index": 2,
+          "kind": "button",
+          "role": "button",
+          "label": "Continue with Okta",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-login-sso",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-login-sso&themeVariant=neutralLight&scheme=light&runKey=behavior-template-login-sso",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "button",
+            "role": "button",
+            "label": "Continue with GitHub",
+            "type": "button",
+            "beforeValue": ""
+          },
+          {
+            "index": 1,
+            "kind": "button",
+            "role": "button",
+            "label": "Continue with Google",
+            "type": "button",
+            "beforeValue": ""
+          },
+          {
+            "index": 2,
+            "kind": "button",
+            "role": "button",
+            "label": "Continue with Okta",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Continue with GitHub"
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Continue with Google"
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Continue with Okta"
+          }
+        ],
+        "assertion": "Executed 3 visible route-level control interaction(s) and recorded 3 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/table-page-chart",
+      "visualExampleId": "template-table-page-chart",
+      "swiftMapping": "TablePageChartTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-table-page-chart/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/messaging-shell",
+      "visualExampleId": "template-messaging-shell",
+      "swiftMapping": "MessagingShellTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-messaging-shell/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/mixed-gallery",
+      "visualExampleId": "template-mixed-gallery",
+      "swiftMapping": "MixedGalleryTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-mixed-gallery/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/detail-page",
+      "visualExampleId": "template-detail-page",
+      "swiftMapping": "DetailPageTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-detail-page/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "button",
+          "role": "button",
+          "label": "Open record",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-detail-page",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-detail-page&themeVariant=neutralLight&scheme=light&runKey=behavior-template-detail-page",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "button",
+            "role": "button",
+            "label": "Open record",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Open record"
+          }
+        ],
+        "assertion": "Executed 1 visible route-level control interaction(s) and recorded 1 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/table-page-heatmap-status",
+      "visualExampleId": "template-table-page-heatmap-status",
+      "swiftMapping": "TablePageHeatmapStatusTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-table-page-heatmap-status/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/editor",
+      "visualExampleId": "template-editor",
+      "swiftMapping": "EditorTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-editor/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "text"
+        },
+        {
+          "index": 1,
+          "kind": "button",
+          "role": "button",
+          "label": "Preview",
+          "type": "button"
+        },
+        {
+          "index": 2,
+          "kind": "button",
+          "role": "button",
+          "label": "Publish",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-editor",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-editor&themeVariant=neutralLight&scheme=light&runKey=behavior-template-editor",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "text",
+            "beforeValue": "Draft announcement",
+            "afterValue": "fixture-template-editor-0"
+          },
+          {
+            "index": 1,
+            "kind": "button",
+            "role": "button",
+            "label": "Preview",
+            "type": "button",
+            "beforeValue": ""
+          },
+          {
+            "index": 2,
+            "kind": "button",
+            "role": "button",
+            "label": "Publish",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Preview"
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Publish"
+          }
+        ],
+        "assertion": "Executed 3 visible route-level control interaction(s) and recorded 5 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/dashboard-portfolio",
+      "visualExampleId": "template-dashboard-portfolio",
+      "swiftMapping": "DashboardPortfolioTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-dashboard-portfolio/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/product-detail",
+      "visualExampleId": "template-product-detail",
+      "swiftMapping": "ProductDetailTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-product-detail/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "button",
+          "role": "button",
+          "label": "Add to cart",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-product-detail",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-product-detail&themeVariant=neutralLight&scheme=light&runKey=behavior-template-product-detail",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "button",
+            "role": "button",
+            "label": "Add to cart",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Add to cart"
+          }
+        ],
+        "assertion": "Executed 1 visible route-level control interaction(s) and recorded 1 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/product-gallery",
+      "visualExampleId": "template-product-gallery",
+      "swiftMapping": "ProductGalleryTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-product-gallery/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/table-page",
+      "visualExampleId": "template-table-page",
+      "swiftMapping": "TablePageTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-table-page/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "button",
+          "role": "button",
+          "label": "Filter",
+          "type": "button"
+        },
+        {
+          "index": 1,
+          "kind": "button",
+          "role": "button",
+          "label": "Export",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-table-page",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-table-page&themeVariant=neutralLight&scheme=light&runKey=behavior-template-table-page",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "button",
+            "role": "button",
+            "label": "Filter",
+            "type": "button",
+            "beforeValue": ""
+          },
+          {
+            "index": 1,
+            "kind": "button",
+            "role": "button",
+            "label": "Export",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Filter"
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Export"
+          }
+        ],
+        "assertion": "Executed 2 visible route-level control interaction(s) and recorded 2 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/settings-dialog",
+      "visualExampleId": "template-settings-dialog",
+      "swiftMapping": "SettingsDialogTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-settings-dialog/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "text"
+        },
+        {
+          "index": 1,
+          "kind": "button",
+          "role": "button",
+          "label": "Cancel",
+          "type": "button"
+        },
+        {
+          "index": 2,
+          "kind": "button",
+          "role": "button",
+          "label": "Save",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-settings-dialog",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-settings-dialog&themeVariant=neutralLight&scheme=light&runKey=behavior-template-settings-dialog",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "text",
+            "beforeValue": "Astryft",
+            "afterValue": "fixture-template-settings-dialog-0"
+          },
+          {
+            "index": 1,
+            "kind": "button",
+            "role": "button",
+            "label": "Cancel",
+            "type": "button",
+            "beforeValue": ""
+          },
+          {
+            "index": 2,
+            "kind": "button",
+            "role": "button",
+            "label": "Save",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Cancel"
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Save"
+          }
+        ],
+        "assertion": "Executed 3 visible route-level control interaction(s) and recorded 5 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/settings",
+      "visualExampleId": "template-settings-form",
+      "swiftMapping": "SettingsForm",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-settings-form/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "text"
+        },
+        {
+          "index": 1,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "email"
+        },
+        {
+          "index": 2,
+          "kind": "button",
+          "role": "button",
+          "label": "Save settings",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-settings-form",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-settings-form&themeVariant=neutralLight&scheme=light&runKey=behavior-template-settings-form",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "text",
+            "beforeValue": "Astryft",
+            "afterValue": "fixture-template-settings-form-0"
+          },
+          {
+            "index": 1,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "email",
+            "beforeValue": "user@example.com",
+            "afterValue": "fixture-template-settings-form-1"
+          },
+          {
+            "index": 2,
+            "kind": "button",
+            "role": "button",
+            "label": "Save settings",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Save settings"
+          }
+        ],
+        "assertion": "Executed 3 visible route-level control interaction(s) and recorded 7 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/settings-sidebar",
+      "visualExampleId": "template-settings-sidebar",
+      "swiftMapping": "SettingsSidebarTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-settings-sidebar/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "text"
+        },
+        {
+          "index": 1,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "email"
+        },
+        {
+          "index": 2,
+          "kind": "button",
+          "role": "button",
+          "label": "Save changes",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-settings-sidebar",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-settings-sidebar&themeVariant=neutralLight&scheme=light&runKey=behavior-template-settings-sidebar",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "text",
+            "beforeValue": "Astryft",
+            "afterValue": "fixture-template-settings-sidebar-0"
+          },
+          {
+            "index": 1,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "email",
+            "beforeValue": "user@example.com",
+            "afterValue": "fixture-template-settings-sidebar-1"
+          },
+          {
+            "index": 2,
+            "kind": "button",
+            "role": "button",
+            "label": "Save changes",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Save changes"
+          }
+        ],
+        "assertion": "Executed 3 visible route-level control interaction(s) and recorded 7 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/shell-nav",
+      "visualExampleId": "template-shell-nav",
+      "swiftMapping": "ShellNavTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-shell-nav/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/table-page-shoe-store-heatmap",
+      "visualExampleId": "template-table-page-shoe-store-heatmap",
+      "swiftMapping": "TablePageShoeStoreHeatmapTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-table-page-shoe-store-heatmap/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/side-gallery",
+      "visualExampleId": "template-side-gallery",
+      "swiftMapping": "SideGalleryTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-side-gallery/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/shell-side-nav",
+      "visualExampleId": "template-shell-side-nav",
+      "swiftMapping": "ShellSideNavTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-shell-side-nav/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/table",
+      "visualExampleId": "template-table",
+      "swiftMapping": "TableTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-table/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/theme-showcase",
+      "visualExampleId": "template-theme-showcase",
+      "swiftMapping": "ThemeShowcaseTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-theme-showcase/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "button",
+          "role": "button",
+          "label": "Preview theme",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-theme-showcase",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-theme-showcase&themeVariant=neutralLight&scheme=light&runKey=behavior-template-theme-showcase",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "button",
+            "role": "button",
+            "label": "Preview theme",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Preview theme"
+          }
+        ],
+        "assertion": "Executed 1 visible route-level control interaction(s) and recorded 1 DOM event(s)."
+      }
+    },
+    {
+      "route": "/templates/shell-top-nav",
+      "visualExampleId": "template-shell-top-nav",
+      "swiftMapping": "ShellTopNavTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "status": "passed",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-shell-top-nav/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [],
+      "attestation": "Browser fixture execution found no visible route-level controls, and focused/mobile/desktop React-vs-Swift visual evidence exists for the route; no interaction transcript is required for this static template gate."
+    },
+    {
+      "route": "/templates/form-two-column",
+      "visualExampleId": "template-form-two-column",
+      "swiftMapping": "TwoColumnForm",
+      "behaviorSurface": "interactive-fixture-required",
+      "status": "passed",
+      "evidenceType": "fixture-interaction-transcript",
+      "evidenceRefs": [
+        "artifacts/visual-qa/focused-template-form-two-column/report.json",
+        "artifacts/visual-qa/templates-responsive-mobile/report.json",
+        "artifacts/visual-qa/templates-responsive-desktop/report.json"
+      ],
+      "controlInventory": [
+        {
+          "index": 0,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "text"
+        },
+        {
+          "index": 1,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "text"
+        },
+        {
+          "index": 2,
+          "kind": "input",
+          "role": "textbox",
+          "label": "",
+          "type": "email"
+        },
+        {
+          "index": 3,
+          "kind": "button",
+          "role": "button",
+          "label": "Submit",
+          "type": "button"
+        }
+      ],
+      "transcript": {
+        "exampleId": "template-form-two-column",
+        "status": "passed",
+        "url": "http://127.0.0.1:55793/fixture.html?example=template-form-two-column&themeVariant=neutralLight&scheme=light&runKey=behavior-template-form-two-column",
+        "fixtureStatus": "ok",
+        "controls": [
+          {
+            "index": 0,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "text",
+            "beforeValue": "Ava",
+            "afterValue": "fixture-template-form-two-column-0"
+          },
+          {
+            "index": 1,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "text",
+            "beforeValue": "Stone",
+            "afterValue": "fixture-template-form-two-column-1"
+          },
+          {
+            "index": 2,
+            "kind": "input",
+            "role": "textbox",
+            "label": "",
+            "type": "email",
+            "beforeValue": "ava@example.com",
+            "afterValue": "fixture-template-form-two-column-2"
+          },
+          {
+            "index": 3,
+            "kind": "button",
+            "role": "button",
+            "label": "Submit",
+            "type": "button",
+            "beforeValue": ""
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "focus",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "input",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "change",
+            "tag": "input",
+            "role": null,
+            "label": ""
+          },
+          {
+            "type": "click",
+            "tag": "button",
+            "role": null,
+            "label": "Submit"
+          }
+        ],
+        "assertion": "Executed 4 visible route-level control interaction(s) and recorded 10 DOM event(s)."
+      }
+    }
+  ]
+}

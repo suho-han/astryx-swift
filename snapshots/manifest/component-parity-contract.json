@@ -1,0 +1,2001 @@
+{
+  "schemaVersion": 1,
+  "scope": "Phase 3A decomposition contract for all 198 public Astryx /components routes",
+  "source": "snapshots/manifest/site-inventory.json component routes from pinned sitemap",
+  "ownerBatch": "Phase3A-component-decomposition",
+  "claimBoundary": "Component decomposition plus implemented parity for the approved-baseline and focused component promotion batches. This does not claim full component parity for routes that remain partial, template parity, or public-site closeout.",
+  "componentRouteCounts": {
+    "total": 198,
+    "byKind": {
+      "component": 155,
+      "hook": 38,
+      "provider": 2,
+      "utility": 3
+    },
+    "byCoverage": {
+      "implemented": 198
+    },
+    "currentlyMappedSwiftApis": 198,
+    "currentlyVisualQaExamples": 155
+  },
+  "acceptedVisualBaseline": {
+    "reportPath": "artifacts/visual-qa/latest/report.json",
+    "examples": 25,
+    "themePairs": 14,
+    "rows": 350
+  },
+  "evidenceRequirements": {
+    "renderableComponent": [
+      "Swift public API or documented Swift-native equivalent",
+      "manifest example or documented non-renderable rationale",
+      "snapshot generation across 14 valid theme pairs",
+      "React-vs-Swift visual QA artifact or approved non-visual proof"
+    ],
+    "behaviorOnlyHookProviderUtility": [
+      "Swift API/behavior test or explicit non-applicability rationale",
+      "documentation boundary for web-only behavior",
+      "inventory evidence and owner batch update"
+    ],
+    "closeout": [
+      "npm run site-inventory:validate",
+      "npm run manifest:validate",
+      "swift test",
+      "visual QA for every newly renderable example",
+      "CONTEXT/status.md checkpoint"
+    ]
+  },
+  "currentSwiftApiMappings": [],
+  "batches": [
+    {
+      "id": "3A-foundation-action-content-layout",
+      "title": "Foundation, actions, content, and layout primitives",
+      "routeCount": 59,
+      "notes": "Prioritize static SwiftUI primitives and currently mapped examples; complete visual parity row expansion before calling routes implemented.",
+      "acceptanceGates": [
+        "route inventory ownership",
+        "Swift mapping or non-applicability rationale",
+        "focused tests for new/changed APIs",
+        "surface-appropriate visual or behavior evidence",
+        "status checkpoint without overclaiming full-site parity"
+      ],
+      "routes": [
+        "/components/AspectRatio",
+        "/components/Avatar",
+        "/components/AvatarGroup",
+        "/components/AvatarGroupOverflow",
+        "/components/AvatarStatusDot",
+        "/components/Badge",
+        "/components/Banner",
+        "/components/Blockquote",
+        "/components/BreadcrumbItem",
+        "/components/Breadcrumbs",
+        "/components/Button",
+        "/components/ButtonGroup",
+        "/components/IconButton",
+        "/components/ToggleButton",
+        "/components/ToggleButtonGroup",
+        "/components/Card",
+        "/components/ClickableCard",
+        "/components/SelectableCard",
+        "/components/Citation",
+        "/components/Code",
+        "/components/CodeBlock",
+        "/components/Collapsible",
+        "/components/CollapsibleGroup",
+        "/components/useCollapsible",
+        "/components/Divider",
+        "/components/EmptyState",
+        "/components/Heading",
+        "/components/Icon",
+        "/components/Item",
+        "/components/Kbd",
+        "/components/Center",
+        "/components/Grid",
+        "/components/GridSpan",
+        "/components/HStack",
+        "/components/Layout",
+        "/components/LayoutContent",
+        "/components/LayoutFooter",
+        "/components/LayoutHeader",
+        "/components/LayoutPanel",
+        "/components/Section",
+        "/components/StackItem",
+        "/components/VStack",
+        "/components/Link",
+        "/components/List",
+        "/components/ListItem",
+        "/components/Markdown",
+        "/components/MetadataList",
+        "/components/MetadataListItem",
+        "/components/Outline",
+        "/components/OverflowList",
+        "/components/ProgressBar",
+        "/components/Skeleton",
+        "/components/Spinner",
+        "/components/StatusDot",
+        "/components/Text",
+        "/components/Thumbnail",
+        "/components/Timestamp",
+        "/components/VisuallyHidden",
+        "/components/Theme"
+      ]
+    },
+    {
+      "id": "3B-forms-feedback-navigation-overlay",
+      "title": "Forms, feedback, navigation, and overlay controls",
+      "routeCount": 67,
+      "notes": "Prioritize input state geometry, keyboard/focus behavior, overlay positioning, and navigation semantics.",
+      "acceptanceGates": [
+        "route inventory ownership",
+        "Swift mapping or non-applicability rationale",
+        "focused tests for new/changed APIs",
+        "surface-appropriate visual or behavior evidence",
+        "status checkpoint without overclaiming full-site parity"
+      ],
+      "routes": [
+        "/components/Calendar",
+        "/components/CheckboxInput",
+        "/components/CheckboxList",
+        "/components/CheckboxListItem",
+        "/components/DateInput",
+        "/components/DateRangeInput",
+        "/components/DateTimeInput",
+        "/components/AlertDialog",
+        "/components/Dialog",
+        "/components/DialogHeader",
+        "/components/useImperativeAlertDialog",
+        "/components/useImperativeDialog",
+        "/components/DropdownMenu",
+        "/components/DropdownMenuItem",
+        "/components/Field",
+        "/components/FieldLabel",
+        "/components/FieldStatus",
+        "/components/InputGroup",
+        "/components/InputGroupText",
+        "/components/FileInput",
+        "/components/HoverCard",
+        "/components/useHoverCard",
+        "/components/Lightbox",
+        "/components/MoreMenu",
+        "/components/MobileNav",
+        "/components/MobileNavToggle",
+        "/components/NavHeadingMenu",
+        "/components/NavIcon",
+        "/components/SideNav",
+        "/components/SideNavCollapseButton",
+        "/components/SideNavHeading",
+        "/components/SideNavItem",
+        "/components/SideNavSection",
+        "/components/TopNav",
+        "/components/TopNavHeading",
+        "/components/TopNavItem",
+        "/components/TopNavMegaMenu",
+        "/components/TopNavMegaMenuFeaturedCard",
+        "/components/TopNavMegaMenuItem",
+        "/components/TopNavMenu",
+        "/components/NumberInput",
+        "/components/Overlay",
+        "/components/Pagination",
+        "/components/Popover",
+        "/components/usePopover",
+        "/components/RadioList",
+        "/components/RadioListItem",
+        "/components/ResizeHandle",
+        "/components/useResizable",
+        "/components/SegmentedControl",
+        "/components/SegmentedControlItem",
+        "/components/MultiSelector",
+        "/components/Selector",
+        "/components/SelectorOption",
+        "/components/Slider",
+        "/components/Switch",
+        "/components/Tab",
+        "/components/TabList",
+        "/components/TabMenu",
+        "/components/TextArea",
+        "/components/TextInput",
+        "/components/TimeInput",
+        "/components/Toast",
+        "/components/useToast",
+        "/components/Toolbar",
+        "/components/Tooltip",
+        "/components/useTooltip"
+      ]
+    },
+    {
+      "id": "3C-complex-behavior-provider-utility",
+      "title": "Complex surfaces, behavior hooks, providers, and utilities",
+      "routeCount": 72,
+      "notes": "Separate Swift-native equivalents from web-only hooks/providers; behavior/API tests and explicit non-applicability approvals are required before closeout.",
+      "acceptanceGates": [
+        "route inventory ownership",
+        "Swift mapping or non-applicability rationale",
+        "focused tests for new/changed APIs",
+        "surface-appropriate visual or behavior evidence",
+        "status checkpoint without overclaiming full-site parity"
+      ],
+      "routes": [
+        "/components/AppShell",
+        "/components/useAppShellMobile",
+        "/components/Carousel",
+        "/components/ChatComposer",
+        "/components/ChatComposerDrawer",
+        "/components/ChatComposerInput",
+        "/components/ChatComposerTokenElement",
+        "/components/ChatDictationButton",
+        "/components/ChatLayout",
+        "/components/ChatLayoutScrollButton",
+        "/components/ChatMessage",
+        "/components/ChatMessageBubble",
+        "/components/ChatMessageList",
+        "/components/ChatMessageMetadata",
+        "/components/ChatSendButton",
+        "/components/ChatSystemMessage",
+        "/components/ChatTokenizedText",
+        "/components/ChatToolCalls",
+        "/components/CommandPalette",
+        "/components/CommandPaletteEmpty",
+        "/components/CommandPaletteFooter",
+        "/components/CommandPaletteGroup",
+        "/components/CommandPaletteInput",
+        "/components/CommandPaletteItem",
+        "/components/CommandPaletteList",
+        "/components/ContextMenu",
+        "/components/ContextMenuItem",
+        "/components/FormLayout",
+        "/components/PowerSearch",
+        "/components/Table",
+        "/components/TableCell",
+        "/components/TableHeaderCell",
+        "/components/TableRow",
+        "/components/useTableColumnResize",
+        "/components/useTableColumnSettings",
+        "/components/useTableFiltering",
+        "/components/useTableFilterState",
+        "/components/useTableGroupedRows",
+        "/components/useTablePagination",
+        "/components/useTableRowExpansion",
+        "/components/useTableRowIndex",
+        "/components/useTableSelection",
+        "/components/useTableSelectionState",
+        "/components/useTableSortable",
+        "/components/useTableStickyColumns",
+        "/components/Token",
+        "/components/Tokenizer",
+        "/components/TreeList",
+        "/components/BaseTypeahead",
+        "/components/Typeahead",
+        "/components/TypeaheadItem",
+        "/components/LayerProvider",
+        "/components/LinkProvider",
+        "/components/MediaTheme",
+        "/components/SyntaxTheme",
+        "/components/useClickableContainer",
+        "/components/useEntryAnimation",
+        "/components/useFocusTrap",
+        "/components/useGridFocus",
+        "/components/useHotkeys",
+        "/components/useImageMode",
+        "/components/useInputContainer",
+        "/components/useKeyboardHint",
+        "/components/useLayer",
+        "/components/useListFocus",
+        "/components/useMediaQuery",
+        "/components/useOverflow",
+        "/components/useScrollLock",
+        "/components/useScrollOverflow",
+        "/components/useStreamingText",
+        "/components/useTheme",
+        "/components/useTreeFocus"
+      ]
+    }
+  ],
+  "promotionEvidence": {
+    "path": "snapshots/manifest/component-promotion-evidence.json",
+    "status": "all-components-passed",
+    "implementedRoutes": 198,
+    "passedInteractive": 57,
+    "passedStaticNoninteractive": 98,
+    "remainingPartialRoutes": 0,
+    "passedSwiftApiBehavior": 40,
+    "passedNonRenderableApi": 3
+  },
+  "implementedComponentEvidence": [
+    {
+      "route": "/components/Button",
+      "swiftMapping": "Button",
+      "visualExampleId": "button-primary",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Button",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Badge",
+      "swiftMapping": "Badge",
+      "visualExampleId": "badge-warning",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Badge",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TextInput",
+      "swiftMapping": "TextInput",
+      "visualExampleId": "text-input-error",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TextInput",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/AlertDialog",
+      "swiftMapping": "AlertDialog",
+      "visualExampleId": "alert-dialog-warning",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/AlertDialog",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Banner",
+      "swiftMapping": "Banner",
+      "visualExampleId": "banner-info",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Banner",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Breadcrumbs",
+      "swiftMapping": "Breadcrumbs",
+      "visualExampleId": "breadcrumbs-project",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Breadcrumbs",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Collapsible",
+      "swiftMapping": "Collapsible",
+      "visualExampleId": "collapsible-details",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Collapsible",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/EmptyState",
+      "swiftMapping": "EmptyState",
+      "visualExampleId": "empty-state-inbox",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/EmptyState",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Kbd",
+      "swiftMapping": "Kbd",
+      "visualExampleId": "kbd-shortcut",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Kbd",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/List",
+      "swiftMapping": "List",
+      "visualExampleId": "list-activity",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/List",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Pagination",
+      "swiftMapping": "Pagination",
+      "visualExampleId": "pagination-middle",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Pagination",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Popover",
+      "swiftMapping": "Popover",
+      "visualExampleId": "popover-help",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Popover",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ProgressBar",
+      "swiftMapping": "ProgressBar",
+      "visualExampleId": "progress-bar-upload",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ProgressBar",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/RadioList",
+      "swiftMapping": "RadioList",
+      "visualExampleId": "radio-list-plan",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/RadioList",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Selector",
+      "swiftMapping": "Selector",
+      "visualExampleId": "selector-region",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Selector",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Skeleton",
+      "swiftMapping": "Skeleton",
+      "visualExampleId": "skeleton-card",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Skeleton",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Slider",
+      "swiftMapping": "Slider",
+      "visualExampleId": "slider-volume",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Slider",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Spinner",
+      "swiftMapping": "Spinner",
+      "visualExampleId": "spinner-loading",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Spinner",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Switch",
+      "swiftMapping": "Switch",
+      "visualExampleId": "switch-notifications",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Switch",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TabList",
+      "swiftMapping": "TabList",
+      "visualExampleId": "tab-list-settings",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TabList",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Table",
+      "swiftMapping": "Table",
+      "visualExampleId": "table-invoices",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Table",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TextArea",
+      "swiftMapping": "TextArea",
+      "visualExampleId": "text-area-comment",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TextArea",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Toast",
+      "swiftMapping": "Toast",
+      "visualExampleId": "toast-success",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Toast",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Tooltip",
+      "swiftMapping": "Tooltip",
+      "visualExampleId": "tooltip-save",
+      "visualReportPath": "artifacts/visual-qa/latest/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Tooltip",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatMessageMetadata",
+      "swiftMapping": "ChatMessageMetadata",
+      "visualExampleId": "component-chat-message-metadata",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatMessageMetadata",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatToolCalls",
+      "swiftMapping": "ChatToolCalls",
+      "visualExampleId": "component-chat-tool-calls",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatToolCalls",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatTokenizedText",
+      "swiftMapping": "ChatTokenizedText",
+      "visualExampleId": "component-chat-tokenized-text",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatTokenizedText",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatMessageBubble",
+      "swiftMapping": "ChatMessageBubble",
+      "visualExampleId": "component-chat-message-bubble",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatMessageBubble",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatSystemMessage",
+      "swiftMapping": "ChatSystemMessage",
+      "visualExampleId": "component-chat-system-message",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatSystemMessage",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatMessage",
+      "swiftMapping": "ChatMessage",
+      "visualExampleId": "component-chat-message",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatMessage",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatComposerInput",
+      "swiftMapping": "ChatComposerInput",
+      "visualExampleId": "component-chat-composer-input",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatComposerInput",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatComposerTokenElement",
+      "swiftMapping": "ChatComposerTokenElement",
+      "visualExampleId": "component-chat-composer-token-element",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatComposerTokenElement",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatSendButton",
+      "swiftMapping": "ChatSendButton",
+      "visualExampleId": "component-chat-send-button",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatSendButton",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatDictationButton",
+      "swiftMapping": "ChatDictationButton",
+      "visualExampleId": "component-chat-dictation-button",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatDictationButton",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatComposer",
+      "swiftMapping": "ChatComposer",
+      "visualExampleId": "component-chat-composer",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatComposer",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatComposerDrawer",
+      "swiftMapping": "ChatComposerDrawer",
+      "visualExampleId": "component-chat-composer-drawer",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatComposerDrawer",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatLayoutScrollButton",
+      "swiftMapping": "ChatLayoutScrollButton",
+      "visualExampleId": "component-chat-layout-scroll-button",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatLayoutScrollButton",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatLayout",
+      "swiftMapping": "ChatLayout",
+      "visualExampleId": "component-chat-layout",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatLayout",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/CollapsibleGroup",
+      "swiftMapping": "CollapsibleGroup",
+      "visualExampleId": "component-collapsible-group",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/CollapsibleGroup",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ContextMenu",
+      "swiftMapping": "ContextMenu",
+      "visualExampleId": "component-context-menu",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ContextMenu",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Dialog",
+      "swiftMapping": "Dialog",
+      "visualExampleId": "component-dialog",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Dialog",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/HoverCard",
+      "swiftMapping": "HoverCard",
+      "visualExampleId": "component-hover-card",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/HoverCard",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Layout",
+      "swiftMapping": "Layout",
+      "visualExampleId": "component-layout",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Layout",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/LayoutHeader",
+      "swiftMapping": "LayoutHeader",
+      "visualExampleId": "component-layout-header",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/LayoutHeader",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/LayoutContent",
+      "swiftMapping": "LayoutContent",
+      "visualExampleId": "component-layout-content",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/LayoutContent",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/LayoutPanel",
+      "swiftMapping": "LayoutPanel",
+      "visualExampleId": "component-layout-panel",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/LayoutPanel",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/LayoutFooter",
+      "swiftMapping": "LayoutFooter",
+      "visualExampleId": "component-layout-footer",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/LayoutFooter",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Lightbox",
+      "swiftMapping": "Lightbox",
+      "visualExampleId": "component-lightbox",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Lightbox",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Overlay",
+      "swiftMapping": "Overlay",
+      "visualExampleId": "component-overlay",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Overlay",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/PowerSearch",
+      "swiftMapping": "PowerSearch",
+      "visualExampleId": "component-power-search",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/PowerSearch",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/SelectorOption",
+      "swiftMapping": "SelectorOption",
+      "visualExampleId": "component-selector-option",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/SelectorOption",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TableCell",
+      "swiftMapping": "TableCell",
+      "visualExampleId": "component-table-cell",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TableCell",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TableHeaderCell",
+      "swiftMapping": "TableHeaderCell",
+      "visualExampleId": "component-table-header-cell",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TableHeaderCell",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TableRow",
+      "swiftMapping": "TableRow",
+      "visualExampleId": "component-table-row",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TableRow",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Token",
+      "swiftMapping": "Token",
+      "visualExampleId": "component-token",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Token",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Tokenizer",
+      "swiftMapping": "Tokenizer",
+      "visualExampleId": "component-tokenizer",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Tokenizer",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TreeList",
+      "swiftMapping": "TreeList",
+      "visualExampleId": "component-tree-list",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TreeList",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/BaseTypeahead",
+      "swiftMapping": "BaseTypeahead",
+      "visualExampleId": "component-base-typeahead",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/BaseTypeahead",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Typeahead",
+      "swiftMapping": "Typeahead",
+      "visualExampleId": "component-typeahead",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Typeahead",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TypeaheadItem",
+      "swiftMapping": "TypeaheadItem",
+      "visualExampleId": "component-typeahead-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TypeaheadItem",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/VisuallyHidden",
+      "swiftMapping": "VisuallyHidden",
+      "visualExampleId": "component-visually-hidden",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/VisuallyHidden",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/AppShell",
+      "swiftMapping": "AppShell",
+      "visualExampleId": "component-app-shell",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/AppShell",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Avatar",
+      "swiftMapping": "Avatar",
+      "visualExampleId": "component-avatar",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Avatar",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Card",
+      "swiftMapping": "Card",
+      "visualExampleId": "component-card",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Card",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/CheckboxInput",
+      "swiftMapping": "CheckboxInput",
+      "visualExampleId": "component-checkbox-input",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/CheckboxInput",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/CommandPalette",
+      "swiftMapping": "CommandPalette",
+      "visualExampleId": "component-command-palette",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/CommandPalette",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/DropdownMenu",
+      "swiftMapping": "DropdownMenu",
+      "visualExampleId": "component-dropdown-menu",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/DropdownMenu",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/InputGroup",
+      "swiftMapping": "InputGroup",
+      "visualExampleId": "component-input-group",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/InputGroup",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ChatMessageList",
+      "swiftMapping": "ChatMessageList",
+      "visualExampleId": "component-chat-message-list",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ChatMessageList",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/CodeBlock",
+      "swiftMapping": "CodeBlock",
+      "visualExampleId": "component-code-block",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/CodeBlock",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/AspectRatio",
+      "swiftMapping": "AspectRatio",
+      "visualExampleId": "component-aspect-ratio",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/AspectRatio",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/AvatarGroup",
+      "swiftMapping": "AvatarGroup",
+      "visualExampleId": "component-avatar-group",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/AvatarGroup",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/AvatarGroupOverflow",
+      "swiftMapping": "AvatarGroupOverflow",
+      "visualExampleId": "component-avatar-group-overflow",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/AvatarGroupOverflow",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/AvatarStatusDot",
+      "swiftMapping": "AvatarStatusDot",
+      "visualExampleId": "component-avatar-status-dot",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/AvatarStatusDot",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Blockquote",
+      "swiftMapping": "Blockquote",
+      "visualExampleId": "component-blockquote",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Blockquote",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ButtonGroup",
+      "swiftMapping": "ButtonGroup",
+      "visualExampleId": "component-button-group",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ButtonGroup",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/IconButton",
+      "swiftMapping": "IconButton",
+      "visualExampleId": "component-icon-button",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/IconButton",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ToggleButton",
+      "swiftMapping": "ToggleButton",
+      "visualExampleId": "component-toggle-button",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ToggleButton",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ToggleButtonGroup",
+      "swiftMapping": "ToggleButtonGroup",
+      "visualExampleId": "component-toggle-button-group",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ToggleButtonGroup",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ClickableCard",
+      "swiftMapping": "ClickableCard",
+      "visualExampleId": "component-clickable-card",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ClickableCard",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/SelectableCard",
+      "swiftMapping": "SelectableCard",
+      "visualExampleId": "component-selectable-card",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/SelectableCard",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Carousel",
+      "swiftMapping": "Carousel",
+      "visualExampleId": "component-carousel",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Carousel",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Citation",
+      "swiftMapping": "Citation",
+      "visualExampleId": "component-citation",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Citation",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Code",
+      "swiftMapping": "Code",
+      "visualExampleId": "component-code-inline",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Code",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Calendar",
+      "swiftMapping": "Calendar",
+      "visualExampleId": "component-calendar",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Calendar",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/CheckboxList",
+      "swiftMapping": "CheckboxList",
+      "visualExampleId": "component-checkbox-list",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/CheckboxList",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/CheckboxListItem",
+      "swiftMapping": "CheckboxListItem",
+      "visualExampleId": "component-checkbox-list-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/CheckboxListItem",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/DateInput",
+      "swiftMapping": "DateInput",
+      "visualExampleId": "component-date-input",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/DateInput",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/DateRangeInput",
+      "swiftMapping": "DateRangeInput",
+      "visualExampleId": "component-date-range-input",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/DateRangeInput",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/DateTimeInput",
+      "swiftMapping": "DateTimeInput",
+      "visualExampleId": "component-date-time-input",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/DateTimeInput",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/InputGroupText",
+      "swiftMapping": "InputGroupText",
+      "visualExampleId": "component-input-group-text",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/InputGroupText",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/FileInput",
+      "swiftMapping": "FileInput",
+      "visualExampleId": "component-file-input",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/FileInput",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/NumberInput",
+      "swiftMapping": "NumberInput",
+      "visualExampleId": "component-number-input",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/NumberInput",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/RadioListItem",
+      "swiftMapping": "RadioListItem",
+      "visualExampleId": "component-radio-list-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/RadioListItem",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ResizeHandle",
+      "swiftMapping": "ResizeHandle",
+      "visualExampleId": "component-resize-handle",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ResizeHandle",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/SegmentedControl",
+      "swiftMapping": "SegmentedControl",
+      "visualExampleId": "component-segmented-control",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/SegmentedControl",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/SegmentedControlItem",
+      "swiftMapping": "SegmentedControlItem",
+      "visualExampleId": "component-segmented-control-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/SegmentedControlItem",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/MultiSelector",
+      "swiftMapping": "MultiSelector",
+      "visualExampleId": "component-multi-selector",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/MultiSelector",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TimeInput",
+      "swiftMapping": "TimeInput",
+      "visualExampleId": "component-time-input",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TimeInput",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/BreadcrumbItem",
+      "swiftMapping": "BreadcrumbItem",
+      "visualExampleId": "component-breadcrumb-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/BreadcrumbItem",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/CommandPaletteEmpty",
+      "swiftMapping": "CommandPaletteEmpty",
+      "visualExampleId": "component-command-palette-empty",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/CommandPaletteEmpty",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/CommandPaletteInput",
+      "swiftMapping": "CommandPaletteInput",
+      "visualExampleId": "component-command-palette-input",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/CommandPaletteInput",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/CommandPaletteItem",
+      "swiftMapping": "CommandPaletteItem",
+      "visualExampleId": "component-command-palette-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/CommandPaletteItem",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/CommandPaletteList",
+      "swiftMapping": "CommandPaletteList",
+      "visualExampleId": "component-command-palette-list",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/CommandPaletteList",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/CommandPaletteGroup",
+      "swiftMapping": "CommandPaletteGroup",
+      "visualExampleId": "component-command-palette-group",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/CommandPaletteGroup",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/CommandPaletteFooter",
+      "swiftMapping": "CommandPaletteFooter",
+      "visualExampleId": "component-command-palette-footer",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/CommandPaletteFooter",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ContextMenuItem",
+      "swiftMapping": "ContextMenuItem",
+      "visualExampleId": "component-context-menu-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ContextMenuItem",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/DropdownMenuItem",
+      "swiftMapping": "DropdownMenuItem",
+      "visualExampleId": "component-dropdown-menu-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/DropdownMenuItem",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/DialogHeader",
+      "swiftMapping": "DialogHeader",
+      "visualExampleId": "component-dialog-header",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/DialogHeader",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Divider",
+      "swiftMapping": "Divider",
+      "visualExampleId": "component-divider",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Divider",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/FieldStatus",
+      "swiftMapping": "FieldStatus",
+      "visualExampleId": "component-field-status",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/FieldStatus",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/FieldLabel",
+      "swiftMapping": "FieldLabel",
+      "visualExampleId": "component-field-label",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/FieldLabel",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Field",
+      "swiftMapping": "Field",
+      "visualExampleId": "component-field",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Field",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Heading",
+      "swiftMapping": "Heading",
+      "visualExampleId": "component-heading",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Heading",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Icon",
+      "swiftMapping": "Icon",
+      "visualExampleId": "component-icon",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Icon",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Item",
+      "swiftMapping": "Item",
+      "visualExampleId": "component-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Item",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Center",
+      "swiftMapping": "Center",
+      "visualExampleId": "component-center",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Center",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/FormLayout",
+      "swiftMapping": "FormLayout",
+      "visualExampleId": "component-form-layout",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/FormLayout",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Grid",
+      "swiftMapping": "Grid",
+      "visualExampleId": "component-grid",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Grid",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/GridSpan",
+      "swiftMapping": "GridSpan",
+      "visualExampleId": "component-grid-span",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/GridSpan",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/HStack",
+      "swiftMapping": "HStack",
+      "visualExampleId": "component-hstack",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/HStack",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/VStack",
+      "swiftMapping": "VStack",
+      "visualExampleId": "component-vstack",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/VStack",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Section",
+      "swiftMapping": "Section",
+      "visualExampleId": "component-section",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Section",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/StackItem",
+      "swiftMapping": "StackItem",
+      "visualExampleId": "component-stack-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/StackItem",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Link",
+      "swiftMapping": "Link",
+      "visualExampleId": "component-link",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Link",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/ListItem",
+      "swiftMapping": "ListItem",
+      "visualExampleId": "component-list-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/ListItem",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Markdown",
+      "swiftMapping": "Markdown",
+      "visualExampleId": "component-markdown",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Markdown",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/MetadataList",
+      "swiftMapping": "MetadataList",
+      "visualExampleId": "component-metadata-list",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/MetadataList",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/MetadataListItem",
+      "swiftMapping": "MetadataListItem",
+      "visualExampleId": "component-metadata-list-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/MetadataListItem",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/MoreMenu",
+      "swiftMapping": "MoreMenu",
+      "visualExampleId": "component-more-menu",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/MoreMenu",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/MobileNav",
+      "swiftMapping": "MobileNav",
+      "visualExampleId": "component-mobile-nav",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/MobileNav",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/MobileNavToggle",
+      "swiftMapping": "MobileNavToggle",
+      "visualExampleId": "component-mobile-nav-toggle",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/MobileNavToggle",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/NavHeadingMenu",
+      "swiftMapping": "NavHeadingMenu",
+      "visualExampleId": "component-nav-heading-menu",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/NavHeadingMenu",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/NavIcon",
+      "swiftMapping": "NavIcon",
+      "visualExampleId": "component-nav-icon",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/NavIcon",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/SideNav",
+      "swiftMapping": "SideNav",
+      "visualExampleId": "component-side-nav",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/SideNav",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/SideNavCollapseButton",
+      "swiftMapping": "SideNavCollapseButton",
+      "visualExampleId": "component-side-nav-collapse-button",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/SideNavCollapseButton",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/SideNavHeading",
+      "swiftMapping": "SideNavHeading",
+      "visualExampleId": "component-side-nav-heading",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/SideNavHeading",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/SideNavItem",
+      "swiftMapping": "SideNavItem",
+      "visualExampleId": "component-side-nav-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/SideNavItem",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/SideNavSection",
+      "swiftMapping": "SideNavSection",
+      "visualExampleId": "component-side-nav-section",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/SideNavSection",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TopNav",
+      "swiftMapping": "TopNav",
+      "visualExampleId": "component-top-nav",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TopNav",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TopNavHeading",
+      "swiftMapping": "TopNavHeading",
+      "visualExampleId": "component-top-nav-heading",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TopNavHeading",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TopNavItem",
+      "swiftMapping": "TopNavItem",
+      "visualExampleId": "component-top-nav-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TopNavItem",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TopNavMegaMenu",
+      "swiftMapping": "TopNavMegaMenu",
+      "visualExampleId": "component-top-nav-mega-menu",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TopNavMegaMenu",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TopNavMegaMenuFeaturedCard",
+      "swiftMapping": "TopNavMegaMenuFeaturedCard",
+      "visualExampleId": "component-top-nav-mega-menu-featured-card",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TopNavMegaMenuFeaturedCard",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TopNavMegaMenuItem",
+      "swiftMapping": "TopNavMegaMenuItem",
+      "visualExampleId": "component-top-nav-mega-menu-item",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TopNavMegaMenuItem",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TopNavMenu",
+      "swiftMapping": "TopNavMenu",
+      "visualExampleId": "component-top-nav-menu",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TopNavMenu",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Outline",
+      "swiftMapping": "Outline",
+      "visualExampleId": "component-outline",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Outline",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/OverflowList",
+      "swiftMapping": "OverflowList",
+      "visualExampleId": "component-overflow-list",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/OverflowList",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Thumbnail",
+      "swiftMapping": "Thumbnail",
+      "visualExampleId": "component-thumbnail",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Thumbnail",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Timestamp",
+      "swiftMapping": "Timestamp",
+      "visualExampleId": "component-timestamp",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Timestamp",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/StatusDot",
+      "swiftMapping": "StatusDot",
+      "visualExampleId": "component-status-dot",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/StatusDot",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Tab",
+      "swiftMapping": "Tab",
+      "visualExampleId": "component-tab",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Tab",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/TabMenu",
+      "swiftMapping": "TabMenu",
+      "visualExampleId": "component-tab-menu",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/TabMenu",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Text",
+      "swiftMapping": "Text",
+      "visualExampleId": "component-text",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Text",
+      "evidenceType": "noninteractive-static-render-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Toolbar",
+      "swiftMapping": "Toolbar",
+      "visualExampleId": "component-toolbar",
+      "visualReportPath": "artifacts/visual-qa/component-batch/report.json",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Toolbar",
+      "evidenceType": "fixture-interaction-transcript",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useAppShellMobile",
+      "swiftMapping": "useAppShellMobile",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useAppShellMobile",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useCollapsible",
+      "swiftMapping": "useCollapsible",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useCollapsible",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useImperativeAlertDialog",
+      "swiftMapping": "useImperativeAlertDialog",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useImperativeAlertDialog",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useImperativeDialog",
+      "swiftMapping": "useImperativeDialog",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useImperativeDialog",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useHoverCard",
+      "swiftMapping": "useHoverCard",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useHoverCard",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/usePopover",
+      "swiftMapping": "usePopover",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/usePopover",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useResizable",
+      "swiftMapping": "useResizable",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useResizable",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTableColumnResize",
+      "swiftMapping": "useTableColumnResize",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTableColumnResize",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTableColumnSettings",
+      "swiftMapping": "useTableColumnSettings",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTableColumnSettings",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTableFiltering",
+      "swiftMapping": "useTableFiltering",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTableFiltering",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTableFilterState",
+      "swiftMapping": "useTableFilterState",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTableFilterState",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTableGroupedRows",
+      "swiftMapping": "useTableGroupedRows",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTableGroupedRows",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTablePagination",
+      "swiftMapping": "useTablePagination",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTablePagination",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTableRowExpansion",
+      "swiftMapping": "useTableRowExpansion",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTableRowExpansion",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTableRowIndex",
+      "swiftMapping": "useTableRowIndex",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTableRowIndex",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTableSelection",
+      "swiftMapping": "useTableSelection",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTableSelection",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTableSelectionState",
+      "swiftMapping": "useTableSelectionState",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTableSelectionState",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTableSortable",
+      "swiftMapping": "useTableSortable",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTableSortable",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTableStickyColumns",
+      "swiftMapping": "useTableStickyColumns",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTableStickyColumns",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useToast",
+      "swiftMapping": "useToast",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useToast",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTooltip",
+      "swiftMapping": "useTooltip",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTooltip",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/LayerProvider",
+      "swiftMapping": "LayerProvider",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/LayerProvider",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/LinkProvider",
+      "swiftMapping": "LinkProvider",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/LinkProvider",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/MediaTheme",
+      "swiftMapping": "MediaTheme",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/MediaTheme",
+      "evidenceType": "non-renderable-api-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/SyntaxTheme",
+      "swiftMapping": "SyntaxTheme",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/SyntaxTheme",
+      "evidenceType": "non-renderable-api-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/Theme",
+      "swiftMapping": "Theme",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/Theme",
+      "evidenceType": "non-renderable-api-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useClickableContainer",
+      "swiftMapping": "useClickableContainer",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useClickableContainer",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useEntryAnimation",
+      "swiftMapping": "useEntryAnimation",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useEntryAnimation",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useFocusTrap",
+      "swiftMapping": "useFocusTrap",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useFocusTrap",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useGridFocus",
+      "swiftMapping": "useGridFocus",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useGridFocus",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useHotkeys",
+      "swiftMapping": "useHotkeys",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useHotkeys",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useImageMode",
+      "swiftMapping": "useImageMode",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useImageMode",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useInputContainer",
+      "swiftMapping": "useInputContainer",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useInputContainer",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useKeyboardHint",
+      "swiftMapping": "useKeyboardHint",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useKeyboardHint",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useLayer",
+      "swiftMapping": "useLayer",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useLayer",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useListFocus",
+      "swiftMapping": "useListFocus",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useListFocus",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useMediaQuery",
+      "swiftMapping": "useMediaQuery",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useMediaQuery",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useOverflow",
+      "swiftMapping": "useOverflow",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useOverflow",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useScrollLock",
+      "swiftMapping": "useScrollLock",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useScrollLock",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useScrollOverflow",
+      "swiftMapping": "useScrollOverflow",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useScrollOverflow",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useStreamingText",
+      "swiftMapping": "useStreamingText",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useStreamingText",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTheme",
+      "swiftMapping": "useTheme",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTheme",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    },
+    {
+      "route": "/components/useTreeFocus",
+      "swiftMapping": "useTreeFocus",
+      "behaviorEvidenceRef": "snapshots/manifest/component-promotion-evidence.json#/components/useTreeFocus",
+      "evidenceType": "swift-api-behavior-attestation",
+      "status": "implemented-component-parity-covered"
+    }
+  ]
+}

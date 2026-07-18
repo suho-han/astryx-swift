@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "publicRoute": {
+    "route": "/themes",
+    "sourceUrl": "https://astryx.atmeta.com/themes",
+    "swiftMapping": "Theme/ThemeVariant"
+  },
+  "packageScope": {
+    "scope": "built-in Astryx theme packages only",
+    "version": "0.1.3",
+    "sourceRegistry": "snapshots/tokens/themes.json",
+    "packagePins": "package.json devDependencies",
+    "tokenFiles": "snapshots/tokens/generated-values.<theme-id>.json"
+  },
+  "builtInThemes": [
+    {
+      "id": "neutral",
+      "displayName": "Neutral",
+      "packageName": "@astryxdesign/theme-neutral",
+      "importPath": "@astryxdesign/theme-neutral/theme.css",
+      "version": "0.1.3",
+      "generatedTokenFile": "snapshots/tokens/generated-values.neutral.json",
+      "tokenSnapshotFile": "snapshots/tokens/tokens.neutral.json",
+      "swiftEnumPrefix": "Neutral",
+      "lightVariant": "neutralLight",
+      "darkVariant": "neutralDark",
+      "generatedTokenSnapshot": {
+        "byteLength": 34278,
+        "sha256": "addee371b252a350c18484792e2151f99975fda65d19646dbbd60a62386e685a"
+      },
+      "tokenSnapshot": {
+        "byteLength": 46332,
+        "sha256": "0068e0e01dd915fdfacc032e84254a920c6fba16cd689a7043ed785323d5ea4c"
+      }
+    },
+    {
+      "id": "stone",
+      "displayName": "Stone",
+      "packageName": "@astryxdesign/theme-stone",
+      "importPath": "@astryxdesign/theme-stone/theme.css",
+      "version": "0.1.3",
+      "generatedTokenFile": "snapshots/tokens/generated-values.stone.json",
+      "tokenSnapshotFile": "snapshots/tokens/tokens.stone.json",
+      "swiftEnumPrefix": "Stone",
+      "lightVariant": "stoneLight",
+      "darkVariant": "stoneDark",
+      "generatedTokenSnapshot": {
+        "byteLength": 33598,
+        "sha256": "a0b5d2afe10859f9dfd98f04f25e659a642d79f0c24d64a2dfa013f9143058de"
+      },
+      "tokenSnapshot": {
+        "byteLength": 45266,
+        "sha256": "e6ebce1758e3b03ff4d93c90ceb12a9e384a7f8c9f87c172caef4809e0fb64c7"
+      }
+    },
+    {
+      "id": "gothic",
+      "displayName": "Gothic",
+      "packageName": "@astryxdesign/theme-gothic",
+      "importPath": "@astryxdesign/theme-gothic/theme.css",
+      "version": "0.1.3",
+      "generatedTokenFile": "snapshots/tokens/generated-values.gothic.json",
+      "tokenSnapshotFile": "snapshots/tokens/tokens.gothic.json",
+      "swiftEnumPrefix": "Gothic",
+      "lightVariant": "gothicLight",
+      "darkVariant": "gothicDark",
+      "generatedTokenSnapshot": {
+        "byteLength": 33402,
+        "sha256": "9b39d7da708b4683e66b92853b90f60463052677b19307e0f6a5ea1c218767be"
+      },
+      "tokenSnapshot": {
+        "byteLength": 43155,
+        "sha256": "e1b7b374af7c1908781be0f273a6613fe84adf03e4ecacde48a3081e2492e9e6"
+      }
+    },
+    {
+      "id": "matcha",
+      "displayName": "Matcha",
+      "packageName": "@astryxdesign/theme-matcha",
+      "importPath": "@astryxdesign/theme-matcha/theme.css",
+      "version": "0.1.3",
+      "generatedTokenFile": "snapshots/tokens/generated-values.matcha.json",
+      "tokenSnapshotFile": "snapshots/tokens/tokens.matcha.json",
+      "swiftEnumPrefix": "Matcha",
+      "lightVariant": "matchaLight",
+      "darkVariant": "matchaDark",
+      "generatedTokenSnapshot": {
+        "byteLength": 33342,
+        "sha256": "6b6d4ff7ac6c9a4e4d0638fb8af31ede434c5a4300e6f6e0c5600e8d6a7efdf1"
+      },
+      "tokenSnapshot": {
+        "byteLength": 45415,
+        "sha256": "c5e0a8c78125f46d8a664f55161978264b7808418837998494f9c489395eb5ec"
+      }
+    },
+    {
+      "id": "y2k",
+      "displayName": "Y2K",
+      "packageName": "@astryxdesign/theme-y2k",
+      "importPath": "@astryxdesign/theme-y2k/theme.css",
+      "version": "0.1.3",
+      "generatedTokenFile": "snapshots/tokens/generated-values.y2k.json",
+      "tokenSnapshotFile": "snapshots/tokens/tokens.y2k.json",
+      "swiftEnumPrefix": "Y2K",
+      "lightVariant": "y2kLight",
+      "darkVariant": "y2kDark",
+      "generatedTokenSnapshot": {
+        "byteLength": 33298,
+        "sha256": "f298993758308db26a443c49497fe5684e4807fa2b5f7eccc529498b0988a723"
+      },
+      "tokenSnapshot": {
+        "byteLength": 45297,
+        "sha256": "57ed8f12256a87977dd0d7101da9f7641f6044056abc5a27722b824a4cfc8d44"
+      }
+    },
+    {
+      "id": "butter",
+      "displayName": "Butter",
+      "packageName": "@astryxdesign/theme-butter",
+      "importPath": "@astryxdesign/theme-butter/theme.css",
+      "version": "0.1.3",
+      "generatedTokenFile": "snapshots/tokens/generated-values.butter.json",
+      "tokenSnapshotFile": "snapshots/tokens/tokens.butter.json",
+      "swiftEnumPrefix": "Butter",
+      "lightVariant": "butterLight",
+      "darkVariant": "butterDark",
+      "generatedTokenSnapshot": {
+        "byteLength": 33578,
+        "sha256": "1395b5f8839f2c31eb30a314304c57fe95bc4e5aa156dbe75356628206dc0422"
+      },
+      "tokenSnapshot": {
+        "byteLength": 45333,
+        "sha256": "1cd41448cba07240f8d1ae91481f933f412a03fe2d506a5c0c1e0d850efc6b39"
+      }
+    },
+    {
+      "id": "chocolate",
+      "displayName": "Chocolate",
+      "packageName": "@astryxdesign/theme-chocolate",
+      "importPath": "@astryxdesign/theme-chocolate/theme.css",
+      "version": "0.1.3",
+      "generatedTokenFile": "snapshots/tokens/generated-values.chocolate.json",
+      "tokenSnapshotFile": "snapshots/tokens/tokens.chocolate.json",
+      "swiftEnumPrefix": "Chocolate",
+      "lightVariant": "chocolateLight",
+      "darkVariant": "chocolateDark",
+      "generatedTokenSnapshot": {
+        "byteLength": 33474,
+        "sha256": "36420d85e0eb885be09c1272ccdc16ccb9464c8148f8802634b7b35f72e6e748"
+      },
+      "tokenSnapshot": {
+        "byteLength": 45147,
+        "sha256": "b8f314f37c05891f3746e460610df92c548688bbb7790afcf0569ae9d0206b42"
+      }
+    }
+  ],
+  "validRenderingPairs": [
+    {
+      "id": "neutral-light",
+      "themeId": "neutral",
+      "renderingScheme": "light",
+      "theme": "neutralLight",
+      "snapshotSuffix": "neutralLight"
+    },
+    {
+      "id": "neutral-dark",
+      "themeId": "neutral",
+      "renderingScheme": "dark",
+      "theme": "neutralDark",
+      "snapshotSuffix": "neutralDark"
+    },
+    {
+      "id": "stone-light",
+      "themeId": "stone",
+      "renderingScheme": "light",
+      "theme": "stoneLight",
+      "snapshotSuffix": "stoneLight"
+    },
+    {
+      "id": "stone-dark",
+      "themeId": "stone",
+      "renderingScheme": "dark",
+      "theme": "stoneDark",
+      "snapshotSuffix": "stoneDark"
+    },
+    {
+      "id": "gothic-light",
+      "themeId": "gothic",
+      "renderingScheme": "light",
+      "theme": "gothicLight",
+      "snapshotSuffix": "gothicLight"
+    },
+    {
+      "id": "gothic-dark",
+      "themeId": "gothic",
+      "renderingScheme": "dark",
+      "theme": "gothicDark",
+      "snapshotSuffix": "gothicDark"
+    },
+    {
+      "id": "matcha-light",
+      "themeId": "matcha",
+      "renderingScheme": "light",
+      "theme": "matchaLight",
+      "snapshotSuffix": "matchaLight"
+    },
+    {
+      "id": "matcha-dark",
+      "themeId": "matcha",
+      "renderingScheme": "dark",
+      "theme": "matchaDark",
+      "snapshotSuffix": "matchaDark"
+    },
+    {
+      "id": "y2k-light",
+      "themeId": "y2k",
+      "renderingScheme": "light",
+      "theme": "y2kLight",
+      "snapshotSuffix": "y2kLight"
+    },
+    {
+      "id": "y2k-dark",
+      "themeId": "y2k",
+      "renderingScheme": "dark",
+      "theme": "y2kDark",
+      "snapshotSuffix": "y2kDark"
+    },
+    {
+      "id": "butter-light",
+      "themeId": "butter",
+      "renderingScheme": "light",
+      "theme": "butterLight",
+      "snapshotSuffix": "butterLight"
+    },
+    {
+      "id": "butter-dark",
+      "themeId": "butter",
+      "renderingScheme": "dark",
+      "theme": "butterDark",
+      "snapshotSuffix": "butterDark"
+    },
+    {
+      "id": "chocolate-light",
+      "themeId": "chocolate",
+      "renderingScheme": "light",
+      "theme": "chocolateLight",
+      "snapshotSuffix": "chocolateLight"
+    },
+    {
+      "id": "chocolate-dark",
+      "themeId": "chocolate",
+      "renderingScheme": "dark",
+      "theme": "chocolateDark",
+      "snapshotSuffix": "chocolateDark"
+    }
+  ],
+  "futureWork": {
+    "customThemeProviderParity": "future work; not claimed by this contract",
+    "publicThemesGalleryParity": "future work; not claimed by this contract",
+    "publicSiteProviderDocumentationParity": "future work; not claimed by this contract"
+  },
+  "claimBoundary": "Implemented only for built-in package registry, generated token files, Swift Theme/ThemeVariant identities, and 14 valid light/dark rendering pairs. It does not claim public-site custom theme, provider, or gallery parity."
+}

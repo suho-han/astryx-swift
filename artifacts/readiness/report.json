@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-07-16T18:05:00Z",
+  "team_run": "execute-the-approved-ralplan-p-a21979f9",
+  "overall_readiness": "UNVERIFIED",
+  "readiness_pass": false,
+  "publish_deferred": true,
+  "publish_executed": false,
+  "required_pass_condition": "Both iOS 17.x and macOS 14 consumer smoke results must pass with build success, canonical remote SHA, existing PNG evidence, positive dimensions, and non-degraded pixel evidence.",
+  "failure_policy": {
+    "layout_only_passes": false,
+    "degraded_evidence_passes": false,
+    "missing_png_passes": false,
+    "zero_dimension_passes": false,
+    "missing_platform_passes": false
+  },
+  "remote": {
+    "status": "failed",
+    "command": "git ls-remote https://github.com/suho-han/astryx-swift.git main",
+    "canonical_url": "https://github.com/suho-han/astryx-swift.git",
+    "remote_main_sha": "ca06c470a072d43341af86867bf50206290c9005",
+    "local_head_sha": "f0575307a86743195e5ad33ead1af177099165e9",
+    "matches_local_head": false
+  },
+  "docs": {
+    "status": "passed",
+    "ci_badge_present": true,
+    "canonical_url_present": true,
+    "placeholder_install_url_absent": true,
+    "exact_button_example_present": true,
+    "neutral_light_theme_present": true,
+    "files": [
+      "README.md",
+      "docs/getting-started.md"
+    ]
+  },
+  "consumer_smoke": {
+    "status": "unverified",
+    "report": "artifacts/readiness/consumer-smoke/report.json",
+    "ios17": {
+      "status": "unavailable",
+      "build_success": false,
+      "non_degraded_pixel_evidence": false,
+      "reason": "No available iOS 17.x simulator was found."
+    },
+    "macos14": {
+      "status": "environment_mismatch",
+      "host_runtime": "26.6",
+      "required_runtime": "macOS 14.x host",
+      "build_success": true,
+      "test_success": true,
+      "non_degraded_pixel_evidence": true,
+      "renderer": "imageRenderer",
+      "evidence_file": "artifacts/readiness/consumer-smoke/evidence/macos/render-evidence.json"
+    },
+    "self_test": "passed"
+  },
+  "landing": {
+    "status": "passed",
+    "routes": [
+      "/",
+      "/compare"
+    ],
+    "validate_landing_script_present": true,
+    "a11y_report": "artifacts/readiness/landing-a11y/report.json",
+    "responsive_screenshots": "artifacts/readiness/landing-responsive/"
+  },
+  "deployment_config": {
+    "status": "passed",
+    "workflow_path": ".github/workflows/deploy-viewer.yml",
+    "trigger": "workflow_dispatch",
+    "vite_public_base": "/astryx-swift/",
+    "vite_config_reads_public_base_env": true,
+    "copies_404_fallback": true,
+    "uploads_pages_artifact": true,
+    "publishes_pages": false
+  },
+  "commands": [
+    {"command": "node --check scripts/consumer-smoke.mjs && node --check viewer/scripts/validate-landing.mjs", "status": "passed"},
+    {"command": "node scripts/consumer-smoke.mjs --self-test", "status": "passed"},
+    {"command": "node scripts/consumer-smoke.mjs", "status": "failed_expected_unverified", "summary": "Remote SHA mismatch, no iOS 17 simulator, and host is macOS 26.6 instead of macOS 14.x; macOS smoke build/test and non-degraded pixel evidence passed."},
+    {"command": "swift test", "status": "passed", "summary": "Executed 61 XCTest tests with 0 failures; Swift Testing reported 0 tests in 0 suites passed."},
+    {"command": "node scripts/verify-zero-dep.mjs", "status": "passed"},
+    {"command": "npm run manifest:validate", "status": "passed", "summary": "Manifest validation passed for 198 examples."},
+    {"command": "cd viewer && npm run build", "status": "passed"},
+    {"command": "cd viewer && npm run validate", "status": "passed", "summary": "Viewer validation passed for 198 examples."},
+    {"command": "cd viewer && npm run validate:landing", "status": "passed", "summary": "Landing validation passed with 24 checks."},
+    {"command": "cd viewer && VITE_PUBLIC_BASE=/astryx-swift/ npm run build", "status": "passed"},
+    {"command": "cd viewer && npm run validate:landing", "status": "passed", "summary": "Pages-base landing validation passed with 24 checks."}
+  ],
+  "status_doc": {
+    "path": "CONTEXT/status.md",
+    "updated": true
+  }
+}

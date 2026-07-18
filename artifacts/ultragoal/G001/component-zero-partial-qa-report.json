@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "api-package-test-report",
+  "goalId": "G001",
+  "status": "passed",
+  "e2eStatus": "passed",
+  "redTeamStatus": "passed",
+  "evidence": "Leader-run verification plus read-only adversarial audit prove the zero-partial component promotion. Commands passed: manifest validation, component promotion evidence regeneration, viewer validation, AstryftPhase3ContractTests, generator/validator node syntax checks, site-inventory validation, and scoped whitespace check. Direct audit shows 196 implemented routes, zero currentSwiftApiMappings, zero remainingPartialRoutes, and all 41 nonvisual routes carry source-backed Swift declaration evidence plus Swift contract test verification command evidence.",
+  "artifactRefs": [
+    {"id":"verification-report","kind":"api-package-test-report","path":"artifacts/ultragoal/G001/component-zero-partial-verification-report.json","description":"Leader-run command and invariant evidence for zero-partial component parity."},
+    {"id":"promotion-evidence","kind":"api-evidence-ledger","path":"snapshots/manifest/component-promotion-evidence.json","description":"196-route component promotion evidence with visual and source-backed nonvisual routes."},
+    {"id":"component-contract","kind":"api-contract","path":"snapshots/manifest/component-parity-contract.json","description":"Component parity contract recording all-components-passed and zero partial mappings."},
+    {"id":"site-inventory","kind":"api-contract","path":"snapshots/manifest/site-inventory.json","description":"Implemented inventory rows with visual refs for renderables and API source/behavior refs for nonvisual routes."},
+    {"id":"validator","kind":"api-validator-source","path":"snapshots/manifest/validate-site-inventory.mjs","description":"Validator enforcing visual evidence and API-only evidence boundaries."}
+  ],
+  "contractCoverage": [
+    {"id":"component-zero-partial","contractRef":"G001 objective","obligation":"Partial component count must be zero with every public /components route implemented.","status":"covered","surfaceEvidenceRefs":["contract-summary","inventory-summary"],"adversarialCaseRefs":["partial-leftover","count-mismatch"]},
+    {"id":"renderable-visual-gate","contractRef":"component promotion evidence contract","obligation":"Renderable routes must keep React-vs-Swift visual evidence and fixture behavior/static evidence.","status":"covered","surfaceEvidenceRefs":["validator-source","promotion-ledger"],"adversarialCaseRefs":["fake-visual","missing-visual"]},
+    {"id":"nonvisual-api-gate","contractRef":"component promotion evidence contract","obligation":"behaviorOnly/nonRenderable routes must use source-backed API evidence and no fake visual evidence.","status":"covered","surfaceEvidenceRefs":["validator-source","promotion-ledger","swift-test-command"],"adversarialCaseRefs":["nonvisual-with-visual","missing-source-backed-api"]},
+    {"id":"verification-gates","contractRef":"G001 verification requirements","obligation":"Run manifest, site inventory, Swift tests, viewer validation, evidence generation, syntax checks, and whitespace checks.","status":"covered","surfaceEvidenceRefs":["verification-report"],"adversarialCaseRefs":["stale-generated-evidence"]}
+  ],
+  "surfaceEvidence": [
+    {"id":"verification-report","contractRef":"G001 verification requirements","surface":"api","invocation":"artifacts/ultragoal/G001/component-zero-partial-verification-report.json records the leader-run commands and outputs.","verdict":"passed","artifactRefs":["verification-report"]},
+    {"id":"contract-summary","contractRef":"component-parity-contract.json","surface":"api","invocation":"Direct Node audit over component-parity-contract.json.","verdict":"passed: implemented=196, currentSwiftApiMappings=0, remainingPartialRoutes=0, status=all-components-passed","artifactRefs":["component-contract"]},
+    {"id":"inventory-summary","contractRef":"site-inventory.json","surface":"api","invocation":"Direct Node audit over site-inventory.json component rows.","verdict":"passed: component partial rows=0","artifactRefs":["site-inventory"]},
+    {"id":"validator-source","contractRef":"validate-site-inventory.mjs","surface":"api","invocation":"Read validator component promotion branch.","verdict":"passed: validator rejects fake visual refs, stale report/source hashes, unsupported evidence types, renderability mismatches, missing API source evidence, and missing Swift verification command evidence.","artifactRefs":["validator"]},
+    {"id":"promotion-ledger","contractRef":"component-promotion-evidence.json","surface":"api","invocation":"Direct Node audit over component-promotion-evidence.json.","verdict":"passed: total=196, passed=196, interactive=57, static=98, swiftApiBehavior=38, nonRenderableApi=3, nonvisual bad=[]","artifactRefs":["promotion-evidence"]},
+    {"id":"swift-test-command","contractRef":"nonvisual API verification","surface":"api","invocation":"swift test --filter AstryftPhase3ContractTests","verdict":"passed: 8 tests, 0 failures","artifactRefs":["verification-report"]}
+  ],
+  "adversarialCases": [
+    {"id":"partial-leftover","contractRef":"G001 objective","scenario":"A component route remains partial or currentSwiftApiMappings is non-empty after all-components-passed.","expectedBehavior":"Validator and audit fail unless partial rows and currentSwiftApiMappings are zero.","verdict":"passed","artifactRefs":["component-contract","site-inventory"]},
+    {"id":"count-mismatch","contractRef":"component parity counts","scenario":"Evidence summary, contract counts, and inventory route states diverge.","expectedBehavior":"site-inventory validator fails on mismatch.","verdict":"passed","artifactRefs":["validator","component-contract","promotion-evidence","site-inventory"]},
+    {"id":"fake-visual","contractRef":"renderable visual gate","scenario":"A renderable route cites a missing or stale visual report row.","expectedBehavior":"Validator re-hashes visual reports and requires 14 passing rows at 1280x960 for each visual route.","verdict":"passed","artifactRefs":["validator","promotion-evidence"]},
+    {"id":"missing-visual","contractRef":"renderable visual gate","scenario":"A renderable implemented route uses API-only evidence or omits visual refs.","expectedBehavior":"Validator accepts visual evidence types only for renderable rows and checks exact inventory visual evidence refs.","verdict":"passed","artifactRefs":["validator","site-inventory"]},
+    {"id":"nonvisual-with-visual","contractRef":"nonvisual API gate","scenario":"A behaviorOnly/nonRenderable route includes visualReportPath, visualExampleId, controls, transcript, or supportedPairs > 0.","expectedBehavior":"Validator rejects API-only evidence with any visual/fixture fields or supportedPairs other than 0.","verdict":"passed","artifactRefs":["validator","promotion-evidence"]},
+    {"id":"missing-source-backed-api","contractRef":"nonvisual API gate","scenario":"A behaviorOnly/nonRenderable route has prose-only attestation without source declaration or Swift verification command evidence.","expectedBehavior":"Generator and validator require API source evidence, source hash/proofPattern, and swift test verification command evidence.","verdict":"passed","artifactRefs":["validator","promotion-evidence","site-inventory"]},
+    {"id":"stale-generated-evidence","contractRef":"generated evidence freshness","scenario":"component-promotion-evidence.json is stale after source or report changes.","expectedBehavior":"Regeneration and validator hash checks catch stale source/report evidence.","verdict":"passed","artifactRefs":["verification-report","validator"]}
+  ],
+  "blockers": []
+}

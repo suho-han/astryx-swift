@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goalId": "G002",
+  "reviewAgent": "12-G002InventoryClosureReview",
+  "architectureStatus": "CLEAR",
+  "productStatus": "CLEAR",
+  "codeStatus": "CLEAR",
+  "recommendation": "APPROVE",
+  "evidence": [
+    "Scoped validator explicitly enforces the stated per-state mapping, Swift-evidence, rationale, and implementation/parity invariants.",
+    "The inventory locks 20 docs, 196 components, 42 templates, and 1 theme route with G002 ownership, derived kind/renderability, and no full-parity claim.",
+    "Validator constants and checks pin sitemap, baseline report, template snapshot byte lengths/hashes, package versions, exact route membership, and template reconciliation (42/34/32/10).",
+    "Parent focused checks passed: node --check snapshots/manifest/validate-site-inventory.mjs; npm run site-inventory:validate; npm run manifest:validate; scoped git diff --check."
+  ],
+  "commands": [
+    "agent://12-G002InventoryClosureReview",
+    "node --check snapshots/manifest/validate-site-inventory.mjs",
+    "npm run site-inventory:validate",
+    "npm run manifest:validate",
+    "git diff --check -- package.json snapshots/manifest/site-inventory.json snapshots/manifest/validate-site-inventory.mjs snapshots/manifest/astryx-sitemap.xml snapshots/manifest/astryx-templates-page.json CONTEXT/status.md"
+  ],
+  "blockers": []
+}

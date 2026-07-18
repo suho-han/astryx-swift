@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "kind": "ai-slop-cleanup-report",
+  "goalId": "G001",
+  "scope": "final behavior-only/non-renderable component promotion changed files",
+  "changedFiles": [
+    "snapshots/manifest/generate-component-promotion-evidence.mjs",
+    "snapshots/manifest/validate-site-inventory.mjs",
+    "snapshots/manifest/component-promotion-evidence.json",
+    "snapshots/manifest/component-parity-contract.json",
+    "snapshots/manifest/site-inventory.json",
+    "CONTEXT/status.md"
+  ],
+  "checks": [
+    "No fake visual evidence added for behaviorOnly or nonRenderable routes.",
+    "Renderable routes remain gated by visual report and fixture transcript/static attestation validation.",
+    "API-only evidence types are limited to behaviorOnly and nonRenderable rows and require exact Swift public API evidence.",
+    "API-only evidence is source-backed with Swift declaration path, symbol, proof pattern, source hash, and Swift contract verification command evidence.",
+    "No fallback/no-op implementation or dead alias introduced in the promotion scripts.",
+    "No broad parity claim beyond the locked public component route contract was added to status notes."
+  ],
+  "blockingFindings": [],
+  "advisoryFindings": [],
+  "verdict": "passed"
+}

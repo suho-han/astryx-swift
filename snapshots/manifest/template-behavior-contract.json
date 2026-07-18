@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "scope": "Behavior gate definitions for all 42 public Astryx /templates routes",
+  "ownerBatch": "Phase6-template-promotion-gates",
+  "claimBoundary": "Defines route-level behavior gates only; no route may be promoted to implemented until its gate has passing executable evidence or a noninteractive attestation.",
+  "routeCounts": {
+    "total": 42,
+    "interactive": 19,
+    "staticNoninteractive": 23
+  },
+  "acceptedStatuses": [
+    "defined-not-yet-passing",
+    "passed",
+    "not-applicable"
+  ],
+  "routes": [
+    {
+      "route": "/templates/ai-chat",
+      "swiftMapping": "AIChatTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/ai-chat"
+    },
+    {
+      "route": "/templates/ai-chat-landing",
+      "swiftMapping": "AIChatLandingTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/ai-chat-landing"
+    },
+    {
+      "route": "/templates/dashboard",
+      "swiftMapping": "DashboardTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/dashboard"
+    },
+    {
+      "route": "/templates/login",
+      "swiftMapping": "LoginTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/login"
+    },
+    {
+      "route": "/templates/library",
+      "swiftMapping": "LibraryTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/library"
+    },
+    {
+      "route": "/templates/centered-hero",
+      "swiftMapping": "CenteredHeroTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/centered-hero"
+    },
+    {
+      "route": "/templates/payment-form",
+      "swiftMapping": "PaymentFormTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/payment-form"
+    },
+    {
+      "route": "/templates/classic-gallery",
+      "swiftMapping": "ClassicGalleryTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/classic-gallery"
+    },
+    {
+      "route": "/templates/contact-form",
+      "swiftMapping": "ContactFormTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/contact-form"
+    },
+    {
+      "route": "/templates/documentation",
+      "swiftMapping": "DocumentationTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/documentation"
+    },
+    {
+      "route": "/templates/documentation-design",
+      "swiftMapping": "DocumentationDesignTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/documentation-design"
+    },
+    {
+      "route": "/templates/documentation-technical",
+      "swiftMapping": "DocumentationTechnicalTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/documentation-technical"
+    },
+    {
+      "route": "/templates/file-explorer",
+      "swiftMapping": "FileExplorerTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/file-explorer"
+    },
+    {
+      "route": "/templates/gallery-hero",
+      "swiftMapping": "GalleryHeroTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/gallery-hero"
+    },
+    {
+      "route": "/templates/table-grouped",
+      "swiftMapping": "TableGroupedTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/table-grouped"
+    },
+    {
+      "route": "/templates/ide",
+      "swiftMapping": "IDETemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/ide"
+    },
+    {
+      "route": "/templates/incident-console",
+      "swiftMapping": "IncidentConsoleTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/incident-console"
+    },
+    {
+      "route": "/templates/kanban-board",
+      "swiftMapping": "KanbanBoardTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/kanban-board"
+    },
+    {
+      "route": "/templates/login-card",
+      "swiftMapping": "LoginCard",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/login-card"
+    },
+    {
+      "route": "/templates/login-split",
+      "swiftMapping": "LoginSplitTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/login-split"
+    },
+    {
+      "route": "/templates/login-sso",
+      "swiftMapping": "LoginSSOTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/login-sso"
+    },
+    {
+      "route": "/templates/table-page-chart",
+      "swiftMapping": "TablePageChartTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/table-page-chart"
+    },
+    {
+      "route": "/templates/messaging-shell",
+      "swiftMapping": "MessagingShellTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/messaging-shell"
+    },
+    {
+      "route": "/templates/mixed-gallery",
+      "swiftMapping": "MixedGalleryTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/mixed-gallery"
+    },
+    {
+      "route": "/templates/detail-page",
+      "swiftMapping": "DetailPageTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/detail-page"
+    },
+    {
+      "route": "/templates/table-page-heatmap-status",
+      "swiftMapping": "TablePageHeatmapStatusTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/table-page-heatmap-status"
+    },
+    {
+      "route": "/templates/editor",
+      "swiftMapping": "EditorTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/editor"
+    },
+    {
+      "route": "/templates/dashboard-portfolio",
+      "swiftMapping": "DashboardPortfolioTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/dashboard-portfolio"
+    },
+    {
+      "route": "/templates/product-detail",
+      "swiftMapping": "ProductDetailTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/product-detail"
+    },
+    {
+      "route": "/templates/product-gallery",
+      "swiftMapping": "ProductGalleryTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/product-gallery"
+    },
+    {
+      "route": "/templates/table-page",
+      "swiftMapping": "TablePageTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/table-page"
+    },
+    {
+      "route": "/templates/settings-dialog",
+      "swiftMapping": "SettingsDialogTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/settings-dialog"
+    },
+    {
+      "route": "/templates/settings",
+      "swiftMapping": "SettingsForm",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/settings"
+    },
+    {
+      "route": "/templates/settings-sidebar",
+      "swiftMapping": "SettingsSidebarTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/settings-sidebar"
+    },
+    {
+      "route": "/templates/shell-nav",
+      "swiftMapping": "ShellNavTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/shell-nav"
+    },
+    {
+      "route": "/templates/table-page-shoe-store-heatmap",
+      "swiftMapping": "TablePageShoeStoreHeatmapTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/table-page-shoe-store-heatmap"
+    },
+    {
+      "route": "/templates/side-gallery",
+      "swiftMapping": "SideGalleryTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/side-gallery"
+    },
+    {
+      "route": "/templates/shell-side-nav",
+      "swiftMapping": "ShellSideNavTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/shell-side-nav"
+    },
+    {
+      "route": "/templates/table",
+      "swiftMapping": "TableTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/table"
+    },
+    {
+      "route": "/templates/theme-showcase",
+      "swiftMapping": "ThemeShowcaseTemplate",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/theme-showcase"
+    },
+    {
+      "route": "/templates/shell-top-nav",
+      "swiftMapping": "ShellTopNavTemplate",
+      "behaviorSurface": "static-noninteractive",
+      "requiredGate": "noninteractive-static-render-attestation",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/shell-top-nav"
+    },
+    {
+      "route": "/templates/form-two-column",
+      "swiftMapping": "TwoColumnForm",
+      "behaviorSurface": "interactive-fixture-required",
+      "requiredGate": "fixture-interaction-transcript",
+      "currentStatus": "passed",
+      "evidenceRef": "snapshots/manifest/template-behavior-evidence.json#/templates/form-two-column"
+    }
+  ],
+  "evidencePath": "snapshots/manifest/template-behavior-evidence.json"
+}

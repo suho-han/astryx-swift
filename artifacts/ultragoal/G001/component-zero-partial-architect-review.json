@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "kind": "architect-review",
+  "goalId": "G001",
+  "architectureStatus": "CLEAR",
+  "productStatus": "CLEAR",
+  "codeStatus": "CLEAR",
+  "recommendation": "APPROVE",
+  "evidence": "Architecture: component promotion evidence now has two explicit paths: renderable routes require visual reports, fixture transcript/static attestation, report hash validation, 14 passing rows, and 1280x960 React/Swift dimensions; behaviorOnly/nonRenderable routes require API-only evidence with no visual fields, exact Swift public API, Swift source declaration path/proofPattern/sourceSha256, and behavior/API verification command evidence. Product: component parity contract records 196 implemented routes, zero current mappings, status all-components-passed, and non-goals are bounded to the locked public component route contract. Code: generator fails closed when source or verification evidence is missing; validator rejects unsupported evidence types, type/renderability mismatches, fake visual refs, stale report/source hashes, and count mismatches. Verification report records manifest, evidence generation, viewer validation, Swift contract tests, node syntax checks, site inventory validation, and whitespace checks as passed.",
+  "commands": [
+    "read artifacts/ultragoal/G001/component-zero-partial-review-request.md",
+    "read snapshots/manifest/generate-component-promotion-evidence.mjs:137-220",
+    "read snapshots/manifest/validate-site-inventory.mjs:790-1030",
+    "read artifacts/ultragoal/G001/component-zero-partial-verification-report.json"
+  ],
+  "blockers": []
+}

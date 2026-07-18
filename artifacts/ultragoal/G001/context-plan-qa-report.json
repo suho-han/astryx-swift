@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "summary": "Read-only QA/red-team passed for G001 context plan persistence.",
+  "contractCoverage": [
+    {
+      "contract": "Approved Astryx public-site parity plan exists under CONTEXT.",
+      "status": "passed",
+      "evidence": ["CONTEXT/astryx-site-parity-plan.md:1", "CONTEXT/status.md:115"]
+    },
+    {
+      "contract": "Plan references the approved ralplan artifact.",
+      "status": "passed",
+      "evidence": ["CONTEXT/astryx-site-parity-plan.md:5", "CONTEXT/status.md:114"]
+    },
+    {
+      "contract": "Plan states Phase 0 inventory lock first.",
+      "status": "passed",
+      "evidence": ["CONTEXT/astryx-site-parity-plan.md:6", "CONTEXT/astryx-site-parity-plan.md:42-50"]
+    },
+    {
+      "contract": "CONTEXT/status.md records user approval and Phase 0-only scope.",
+      "status": "passed",
+      "evidence": ["CONTEXT/status.md:116", "CONTEXT/status.md:117"]
+    }
+  ],
+  "adversarialCases": [
+    {"case": "Missing plan path", "status": "passed"},
+    {"case": "Missing approval", "status": "passed"},
+    {"case": "Accidental full-parity claim", "status": "passed"},
+    {"case": "Product-source mutation requirement", "status": "passed"}
+  ],
+  "blockers": [],
+  "source": "subagent 4-G001ContextPlanQA"
+}

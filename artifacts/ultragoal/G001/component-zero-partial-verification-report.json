@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "kind": "api-package-test-report",
+  "goalId": "G001",
+  "verifiedAt": "2026-07-18",
+  "commands": [
+    {"command":"swift test --filter AstryftPhase3ContractTests","status":"passed","observedOutput":"AstryftPhase3ContractTests executed 8 tests with 0 failures."},
+    {"command":"npm run component-promotion:evidence -- --no-build","status":"passed","observedOutput":"Component promotion evidence generated: 198 passed, 57 interactive, 98 static, 40 Swift API/behavior, 3 non-renderable API, 198 total."},
+    {"command":"npm run site-inventory:validate","status":"passed","observedOutput":"Site inventory validation passed: 21 docs, 198 components, 42 templates, 1 themes."},
+    {"command":"npm run manifest:validate","status":"passed","observedOutput":"Manifest validation passed for 198 examples."},
+    {"command":"node --check snapshots/manifest/validate-site-inventory.mjs","status":"passed"},
+    {"command":"node --check snapshots/manifest/generate-component-promotion-evidence.mjs","status":"passed"},
+    {"command":"git diff --check -- Sources/Astryft/Complex/Phase3Advanced.swift Tests/AstryftTests/AstryftPhase3ContractTests.swift docs/internationalization.md snapshots/manifest/astryx-sitemap.xml snapshots/manifest/site-inventory.json snapshots/manifest/docs-parity-contract.json snapshots/manifest/component-parity-contract.json snapshots/manifest/component-promotion-evidence.json snapshots/manifest/validate-site-inventory.mjs CONTEXT/status.md","status":"passed"},
+    {"command":"node nonvisual evidence audit","status":"passed","observedOutput":"43 nonvisual routes include sourceReferences, sourceSha256/proofPattern, and swift test --filter AstryftPhase3ContractTests verificationCommands; bad=[]."}
+  ],
+  "assertions": {
+    "sitemapSnapshot": {"locCount":274,"docs":21,"components":198,"templates":42,"themes":1},
+    "componentCoverage": {"implemented":198},
+    "currentSwiftApiMappings": 0,
+    "promotionStatus": "all-components-passed",
+    "remainingPartialRoutes": 0,
+    "evidenceSummary": {"total":198,"passed":198,"interactive":57,"staticNoninteractive":98,"swiftApiBehavior":40,"nonRenderableApi":3},
+    "nonVisualEvidence": {"routes":43,"sourceBacked":true,"verificationCommand":"swift test --filter AstryftPhase3ContractTests"},
+    "docsCoverage": {"implementedDocMirrors":21,"addedRoute":"/docs/internationalization"},
+    "addedComponentHooks": ["/components/useTableGroupedRows", "/components/useTableRowIndex"]
+  },
+  "blockers": []
+}

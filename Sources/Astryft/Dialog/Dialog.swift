@@ -154,10 +154,10 @@ public struct Dialog<Content: SwiftUI.View>: SwiftUI.View {
             .frame(maxWidth: variant == .fullscreen ? .infinity : width, maxHeight: maxHeight)
             .background(theme.astryftColor("--color-background-popover", fallback: .clear))
             .overlay(
-                SwiftUI.RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                SwiftUI.RoundedRectangle(cornerRadius: cornerRadius, style: .circular)
                     .stroke(theme.astryftColor("--color-border", fallback: .secondary.opacity(0.25)), lineWidth: theme.astryftBorderWidth())
             )
-            .clipShape(SwiftUI.RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+            .clipShape(SwiftUI.RoundedRectangle(cornerRadius: cornerRadius, style: .circular))
             .shadow(radius: variant == .fullscreen ? 0 : 16, y: variant == .fullscreen ? 0 : 8)
             .padding(variant == .fullscreen ? 0 : theme.spacing(.four, fallback: 16))
     }

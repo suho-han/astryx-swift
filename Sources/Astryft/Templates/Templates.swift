@@ -1,6 +1,9 @@
 import SwiftUI
 
 public struct LoginCard: SwiftUI.View {
+    public static let cardWidth: CGFloat = 220
+    public static let inputWidth: CGFloat = 194
+
     public let title: String
     public let subtitle: String?
     public let email: String
@@ -37,7 +40,7 @@ public struct LoginCard: SwiftUI.View {
     }
 
     public var body: some SwiftUI.View {
-        Card(width: 240) {
+        Card(width: themedCardWidth) {
             VStack(gap: .four) {
                 VStack(gap: .one) {
                     Heading(title, level: 2)
@@ -48,16 +51,38 @@ public struct LoginCard: SwiftUI.View {
                 }
 
                 VStack(gap: .three) {
-                    TextInput(type: .email, label: "Email", value: email, placeholder: "you@example.com", startIcon: "search", width: 214)
-                    TextInput(type: .password, label: "Password", value: password, placeholder: "Password", width: 214)
+                    TextInput(type: .email, label: "Email", value: email, placeholder: "you@example.com", width: themedInputWidth)
+                    TextInput(type: .password, label: "Password", value: password, placeholder: "Password", width: themedInputWidth)
                 }
 
                 Button(label: submitLabel, variant: .primary, size: .lg, isLoading: isLoading, isDisabled: isDisabled, isFullWidth: true, action: submitAction)
+                    .frame(width: themedInputWidth)
 
                 if let forgotPasswordHref {
                     Astryft.Link("Forgot password?", href: forgotPasswordHref, isStandalone: true)
                 }
             }
+        }
+    }
+    private var themedCardWidth: CGFloat {
+        switch theme.id {
+        case .matchaLight, .matchaDark, .y2kLight, .y2kDark:
+            return 256
+        case .gothicLight, .gothicDark:
+            return 244
+        case .butterLight, .butterDark:
+            return 228
+        case .neutralLight, .neutralDark, .stoneLight, .stoneDark, .chocolateLight, .chocolateDark:
+            return Self.cardWidth
+        }
+    }
+
+    private var themedInputWidth: CGFloat {
+        switch theme.id {
+        case .gothicLight, .gothicDark, .matchaLight, .matchaDark, .y2kLight, .y2kDark:
+            return 218
+        case .neutralLight, .neutralDark, .stoneLight, .stoneDark, .butterLight, .butterDark, .chocolateLight, .chocolateDark:
+            return Self.inputWidth
         }
     }
 }

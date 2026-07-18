@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "phase": 3,
+  "pairPolicy": {
+    "source": "snapshots/manifest/theme-pairs.json",
+    "requiredPairCount": 14,
+    "requireEveryExampleAcrossAllPairs": true
+  },
+  "includedAcceptedCandidates": [
+    {
+      "candidate": "AlertDialog",
+      "exampleID": "alert-dialog-warning"
+    },
+    {
+      "candidate": "Banner",
+      "exampleID": "banner-info"
+    },
+    {
+      "candidate": "Breadcrumbs",
+      "exampleID": "breadcrumbs-project"
+    },
+    {
+      "candidate": "Collapsible",
+      "exampleID": "collapsible-details"
+    },
+    {
+      "candidate": "EmptyState",
+      "exampleID": "empty-state-inbox"
+    },
+    {
+      "candidate": "Kbd",
+      "exampleID": "kbd-shortcut"
+    },
+    {
+      "candidate": "List",
+      "exampleID": "list-activity"
+    },
+    {
+      "candidate": "Pagination",
+      "exampleID": "pagination-middle"
+    },
+    {
+      "candidate": "Popover",
+      "exampleID": "popover-help"
+    },
+    {
+      "candidate": "ProgressBar",
+      "exampleID": "progress-bar-upload"
+    },
+    {
+      "candidate": "RadioList",
+      "exampleID": "radio-list-plan"
+    },
+    {
+      "candidate": "Selector",
+      "exampleID": "selector-region"
+    },
+    {
+      "candidate": "Skeleton",
+      "exampleID": "skeleton-card"
+    },
+    {
+      "candidate": "Slider",
+      "exampleID": "slider-volume"
+    },
+    {
+      "candidate": "Spinner",
+      "exampleID": "spinner-loading"
+    },
+    {
+      "candidate": "Switch",
+      "exampleID": "switch-notifications"
+    },
+    {
+      "candidate": "TabList",
+      "exampleID": "tab-list-settings"
+    },
+    {
+      "candidate": "Table",
+      "exampleID": "table-invoices"
+    },
+    {
+      "candidate": "TextArea",
+      "exampleID": "text-area-comment"
+    },
+    {
+      "candidate": "Toast",
+      "exampleID": "toast-success"
+    },
+    {
+      "candidate": "Tooltip",
+      "exampleID": "tooltip-save"
+    }
+  ],
+  "deferredCandidates": [
+    {
+      "candidate": "PricingTable",
+      "reason": "G001 deferred; no G002-approved public Swift API/static fixture for Phase 3 snapshot coverage."
+    },
+    {
+      "candidate": "SettingsPage",
+      "reason": "G001 deferred; no G002-approved public Swift API/static fixture for Phase 3 snapshot coverage."
+    },
+    {
+      "candidate": "SignupCard",
+      "reason": "G001 deferred; no G002-approved public Swift API/static fixture for Phase 3 snapshot coverage."
+    }
+  ]
+}

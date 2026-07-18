@@ -10,7 +10,11 @@
     "tokens:compare": "node snapshots/tokens/reextract-raw.mjs && node snapshots/tokens/compare-tokens.mjs",
     "tokens:verify": "npm run tokens:extract && npm run tokens:generate && npm run tokens:generate-theme-model && npm run tokens:compare",
     "tokens:neutral-baseline": "node snapshots/tokens/neutral-baseline.mjs",
-    "manifest:validate": "node snapshots/manifest/validate-manifest.mjs"
+    "manifest:validate": "node snapshots/manifest/validate-manifest.mjs",
+    "site-inventory:validate": "node snapshots/manifest/validate-site-inventory.mjs",
+    "template-behavior:evidence": "node snapshots/manifest/generate-template-behavior-evidence.mjs",
+    "component-promotion:evidence": "node snapshots/manifest/generate-component-promotion-evidence.mjs",
+    "visual:qa": "node viewer/scripts/capture-react-fixtures.mjs"
   },
   "devDependencies": {
     "@astryxdesign/core": "0.1.3",

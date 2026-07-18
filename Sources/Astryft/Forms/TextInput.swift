@@ -166,10 +166,10 @@ public struct TextInput: SwiftUI.View {
         .frame(minHeight: theme.astryftSize(size.elementToken, fallback: 32))
         .background(theme.astryftColor("--color-background-surface", fallback: .clear))
         .overlay(
-            SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-element", fallback: 10), style: .continuous)
+            SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-element", fallback: 10), style: .circular)
                 .stroke(borderColor, lineWidth: theme.astryftBorderWidth())
         )
-        .clipShape(SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-element", fallback: 10), style: .continuous))
+        .clipShape(SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-element", fallback: 10), style: .circular))
         .opacity(isDisabled ? 0.64 : 1)
         .disabled(isDisabled || isLoading)
         .help(disabledMessage ?? "")
@@ -228,7 +228,7 @@ public struct TextInput: SwiftUI.View {
 
     private var borderColor: SwiftUI.Color {
         guard let status else {
-            return theme.astryftColor("--color-border", fallback: .secondary.opacity(0.25))
+            return theme.astryftColor("--color-border-emphasized", fallback: .secondary.opacity(0.25))
         }
 
         return statusInputColor(for: status.type)

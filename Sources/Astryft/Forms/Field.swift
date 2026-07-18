@@ -48,15 +48,31 @@ public struct FieldStatus: SwiftUI.View {
                 .font(.system(size: theme.astryftSize("--text-supporting-size", fallback: 12), weight: .regular))
                 .foregroundStyle(statusForegroundColor)
                 .padding(.horizontal, theme.spacing(.two, fallback: 8))
-                .padding(.vertical, theme.spacing(.one, fallback: 4))
+                .padding(.vertical, theme.spacing(.two, fallback: 8))
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(statusBackgroundColor)
-                .overlay(
-                    SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-inner", fallback: 6), style: .continuous)
-                        .stroke(statusBorderColor, lineWidth: theme.astryftBorderWidth())
-                )
-                .clipShape(SwiftUI.RoundedRectangle(cornerRadius: theme.astryftRadius("--radius-inner", fallback: 6), style: .continuous))
+                .clipShape(statusShape)
                 .padding(.top, variant == .detached ? theme.spacing(.one, fallback: 4) : 0)
+        }
+    }
+
+    private var statusShape: some SwiftUI.Shape {
+        if variant == .attached {
+            SwiftUI.UnevenRoundedRectangle(
+                topLeadingRadius: 0,
+                bottomLeadingRadius: theme.astryftRadius("--radius-element", fallback: 10),
+                bottomTrailingRadius: theme.astryftRadius("--radius-element", fallback: 10),
+                topTrailingRadius: 0,
+                style: .continuous
+            )
+        } else {
+            SwiftUI.UnevenRoundedRectangle(
+                topLeadingRadius: theme.astryftRadius("--radius-inner", fallback: 6),
+                bottomLeadingRadius: theme.astryftRadius("--radius-inner", fallback: 6),
+                bottomTrailingRadius: theme.astryftRadius("--radius-inner", fallback: 6),
+                topTrailingRadius: theme.astryftRadius("--radius-inner", fallback: 6),
+                style: .continuous
+            )
         }
     }
 
@@ -165,9 +181,9 @@ public struct FieldLabel: SwiftUI.View {
                 .font(.system(size: theme.astryftSize("--text-label-size", fallback: 14), weight: .medium))
 
             if isRequired {
-                SwiftUI.Text("Required")
+                SwiftUI.Text("· Required")
                     .font(.system(size: theme.astryftSize("--text-supporting-size", fallback: 12), weight: .regular))
-                    .foregroundStyle(theme.astryftColor("--color-error", fallback: .red))
+                    .foregroundStyle(theme.astryftColor("--color-text-secondary", fallback: .secondary))
             } else if isOptional {
                 SwiftUI.Text("Optional")
                     .font(.system(size: theme.astryftSize("--text-supporting-size", fallback: 12), weight: .regular))
@@ -237,7 +253,7 @@ public struct Field<Content: SwiftUI.View>: SwiftUI.View {
     }
 
     public var body: some SwiftUI.View {
-        SwiftUI.VStack(alignment: .leading, spacing: theme.spacing(.one, fallback: 4)) {
+        SwiftUI.VStack(alignment: .leading, spacing: 0) {
             FieldLabel(
                 label: label,
                 inputID: inputID,
@@ -254,10 +270,12 @@ public struct Field<Content: SwiftUI.View>: SwiftUI.View {
                     .font(.system(size: theme.astryftSize("--text-supporting-size", fallback: 12), weight: .regular))
                     .foregroundStyle(theme.astryftColor("--color-text-secondary", fallback: .secondary))
                     .accessibilityIdentifier(descriptionID ?? "")
+                    .padding(.top, theme.spacing(.one, fallback: 4))
             }
 
             content
                 .disabled(isDisabled)
+                .padding(.top, theme.spacing(.one, fallback: 4))
 
             if let status {
                 FieldStatus(status, variant: statusVariant)
