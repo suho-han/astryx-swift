@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "validate": "node scripts/validate-viewer.mjs"
+    "validate": "node scripts/validate-viewer.mjs",
+    "validate:landing": "node scripts/validate-landing.mjs"
   },
   "dependencies": {
     "@astryxdesign/core": "0.1.3",
