@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-16T17:41:00Z",
+  "generated_at": "2026-07-16T17:46:10Z",
   "team_task": "task-3",
   "lane": "lane-c",
   "overall_readiness": "UNVERIFIED",
@@ -19,8 +19,8 @@
     "command": "git ls-remote https://github.com/suho-han/astryx-swift.git main",
     "canonical_url": "https://github.com/suho-han/astryx-swift.git",
     "remote_main_sha": "ca06c470a072d43341af86867bf50206290c9005",
-    "local_head_sha": "ca06c470a072d43341af86867bf50206290c9005",
-    "matches_local_head": true
+    "local_head_sha_observed_before_worker_changes": "ca06c470a072d43341af86867bf50206290c9005",
+    "matches_local_head_observed_before_worker_changes": true
   },
   "docs": {
     "status": "fail",
@@ -71,6 +71,7 @@
     "workflow_path": ".github/workflows/deploy-viewer.yml",
     "trigger": "workflow_dispatch",
     "vite_public_base": "/astryx-swift/",
+    "vite_config_reads_public_base_env": true,
     "copies_404_fallback": true,
     "uploads_pages_artifact": true,
     "publishes_pages": false,
@@ -78,17 +79,17 @@
     "review_passed": true
   },
   "static_pages_smoke": {
-    "status": "fail",
+    "status": "pass",
     "build_command": "cd viewer && VITE_PUBLIC_BASE=/astryx-swift/ npm run build",
     "build_status": "pass",
     "fallback_copy_check": "pass",
-    "base_asset_check": "fail",
+    "base_asset_check": "pass",
     "observed_index_asset_prefixes": [
-      "/assets/index-CO4Rjw36.js",
-      "/assets/index-p8x-EBbG.css"
+      "/astryx-swift/assets/index-BH3OkhOC.js",
+      "/astryx-swift/assets/index-p8x-EBbG.css"
     ],
     "expected_asset_prefix": "/astryx-swift/assets/",
-    "summary": "The current viewer build does not yet honor VITE_PUBLIC_BASE; project-site asset URLs remain root-relative."
+    "summary": "Built viewer artifact uses the GitHub Pages project base and copied 404.html matches index.html."
   },
   "commands": [
     {"command": "node scripts/verify-zero-dep.mjs", "status": "pass", "summary": "Zero-dependency verification passed."},
@@ -96,9 +97,15 @@
     {"command": "swift test", "status": "pass", "summary": "Executed 50 XCTest tests with 0 failures; Swift Testing reported 0 tests in 0 suites passed."},
     {"command": "npm run manifest:validate", "status": "pass", "summary": "Manifest validation passed for 4 examples."},
     {"command": "cd viewer && npm ci", "status": "pass", "summary": "Viewer dependencies installed; npm warned fsevents install script was blocked."},
-    {"command": "cd viewer && npm run build", "status": "pass", "summary": "Vite production build completed."},
+    {"command": "cd viewer && npm run build", "status": "pass", "summary": "Default Vite production build completed after VITE_PUBLIC_BASE support was added."},
+    {"command": "cd viewer && VITE_PUBLIC_BASE=/astryx-swift/ npm run build", "status": "pass", "summary": "Pages-base Vite production build completed."},
+    {"command": "cd viewer && node -e pages artifact check", "status": "pass", "summary": "Built index references /astryx-swift/assets/ and copied 404.html matches index.html."},
     {"command": "cd viewer && npm run validate", "status": "fail", "summary": "Viewer validation failed because generated Swift snapshots are absent from snapshots/out."},
     {"command": "npm run visual:qa -- --example button-primary --themeVariant neutralLight --scheme light --no-build", "status": "fail", "summary": "npm reported Missing script: visual:qa."}
   ],
-  "status_doc": "CONTEXT/status.md"
+  "status_doc": {
+    "path": "CONTEXT/status.md",
+    "worker_3_update": "not_modified_after_continue_request",
+    "reason": "Leader-owned status checkpoint was not overwritten while finishing Lane C."
+  }
 }
