@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/suho-han/astryx-swift.git",
+  "branch": "main",
+  "checkedAt": "2026-07-16T17:49:54.602Z",
+  "localHead": "ca06c470a072d43341af86867bf50206290c9005",
+  "remoteHead": "ca06c470a072d43341af86867bf50206290c9005",
+  "status": "passed",
+  "checks": {
+    "unauthenticatedLsRemote": true,
+    "localHeadAvailable": true,
+    "remoteMatchesLocalHead": true
+  },
+  "commands": {
+    "remote": {
+      "command": "git ls-remote https://github.com/suho-han/astryx-swift.git main",
+      "ok": true,
+      "status": 0,
+      "signal": null,
+      "stdout": "ca06c470a072d43341af86867bf50206290c9005\trefs/heads/main",
+      "stderr": ""
+    },
+    "local": {
+      "command": "git rev-parse HEAD",
+      "ok": true,
+      "status": 0,
+      "signal": null,
+      "stdout": "ca06c470a072d43341af86867bf50206290c9005",
+      "stderr": ""
+    }
+  }
+}

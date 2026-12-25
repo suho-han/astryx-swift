@@ -4,10 +4,10 @@ Astryft is a SwiftUI package. Phase 2 targets iOS 17+ and macOS 14+ with a zero 
 
 ## Add the package
 
-In Xcode, add this repository as a Swift Package dependency, then add the `Astryft` product to your app target. In `Package.swift`, the package dependency looks like this once the repository has a remote URL:
+In Xcode, add the canonical public repository URL as a Swift Package dependency, then add the `Astryft` product to your app target. Astryft is still pre-release for this readiness milestone: `0.0.0` remains acceptable project metadata, but consumers should pin the public `main` branch until a semver tag exists.
 
 ```swift
-.package(url: "https://example.com/astryx-swift.git", from: "0.0.0")
+.package(url: "https://github.com/suho-han/astryx-swift.git", branch: "main")
 ```
 
 Then depend on the product:
@@ -32,11 +32,9 @@ struct ContentView: View {
     var body: some View {
         Astryft.VStack(gap: .four) {
             Heading("Welcome", level: 2)
-            Astryft.Button(label: "Continue", variant: .primary) {
-                // Handle action.
-            }
+            Astryft.Button(label: "Continue", action: {})
         }
-        .astryftTheme(.stoneLight)
+        .astryftTheme(.neutralLight)
     }
 }
 ```

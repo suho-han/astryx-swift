@@ -1,0 +1,13 @@
+{
+  "component" : "Astryft.Button",
+  "degraded" : false,
+  "example" : "Astryft.Button(label: \"Continue\", action: {})",
+  "height" : 192,
+  "platform" : "macos",
+  "pngPath" : "\/Users\/suhohan\/Projects\/astryx-swift\/.gjc\/_session-019f5fbc-921f-7000-8e69-ec39e90b225f\/state\/team\/execute-the-approved-ralplan-p-a21979f9\/worktrees\/worker-1\/artifacts\/readiness\/consumer-smoke\/evidence\/macos\/button-primary.png",
+  "renderer" : "imageRenderer",
+  "scale" : 2,
+  "schemaVersion" : 1,
+  "themeVariant" : "neutralLight",
+  "width" : 480
+}
